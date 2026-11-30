@@ -181,8 +181,10 @@ stored once by hash. Nothing on it is a recording: if Python cannot start the
 page says so and prints nothing. **No step asks a model anything**; where a
 lesson is about what a model proposes, the reader types the proposal, because a
 canned model answer is the substitution §4 forbids. Each lesson's *In your IDE*
-tab gives the same steps as one lab.py file, the lesson skill to link or copy, and
-`lesson.py`. **The lab page is the lesson.** A function listed in
+tab (violet, so it is seen) stands on its own: the lesson in brief (risk, control,
+what the steps do), then clone, link the skill, ask the agent or run `lesson.py`,
+and the steps as one downloadable lab.py with what it prints. `build_lab.py --check`
+runs that lab.py in a fresh checkpoint exactly as the tab says. **The lab page is the lesson.** A function listed in
 `exercises/labs.py` has no lesson pages any more: `site/lessons/<id>.html` are
 generated redirects to the lab, and the lesson's
 own parts — why it matters, risk and control, the idea, Day 0/1/2, your turn,

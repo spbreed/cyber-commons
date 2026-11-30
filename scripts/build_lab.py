@@ -207,6 +207,25 @@ def run_problems() -> list[str]:
                 if out != st["expect"]:
                     bad.append(f"{sid} step {i} ({st['title']}): printed\n"
                                f"    {out!r}\n  expected\n    {st['expect']!r}")
+            # The IDE tab's route, run the way it tells the reader to: the
+            # whole lab.py, next to the checkpoint, from that folder. Each step
+            # passing alone does not prove the file does — a later step that
+            # rebinds a name an earlier one needs would pass here and fail there.
+            code = lab_py(lab)
+            if code:
+                # A fresh tree, as the reader gets: the step runner above has
+                # already written its database into `root`, and memory steps
+                # then printed every row twice.
+                root = checkpoint(sid, Path(tmp) / "ide" / sid)
+                (root / "lab.py").write_text(code, encoding="utf8")
+                env2 = {k: v for k, v in env.items() if k != "PYTHONPATH"}
+                r2 = subprocess.run([sys.executable, "lab.py"], cwd=root, env=env2,
+                                    capture_output=True, text=True, timeout=300)
+                want = "".join(st["expect"] for st in steps)
+                if r2.returncode or r2.stdout != want:
+                    bad.append(f"{sid}: lab.py, run as the IDE tab says, "
+                               f"{'failed' if r2.returncode else 'printed something else'}"
+                               f"\n{(r2.stderr or r2.stdout)[-600:]}")
     return bad
 
 
@@ -285,6 +304,19 @@ section.lab{border:1px solid var(--line);border-radius:14px;background:#fff;marg
 .modes{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:#f6f8fa;margin-left:auto}
 .modes button{font:inherit;font-size:13.5px;border:0;background:transparent;padding:4px 12px;border-radius:7px;color:var(--text-faint);cursor:pointer}
 .modes button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(13,27,38,.1)}
+/* The IDE route was a grey word beside a white pill and readers did not see
+   it. Its own hue (violet; cyan is the browser, amber is reserved for the
+   adversary) and weight, pressed or not. */
+.modes button[data-m=ide]{color:#5b21b6;font-weight:700;background:#ede9fe;margin-left:2px}
+.modes button[data-m=ide][aria-pressed=true]{background:#5b21b6;color:#fff}
+.modes button[data-m=run][aria-pressed=true]{color:#0e7490;font-weight:700}
+html.js section.lab[data-mode=ide] .lab-head .links{display:none}
+.ide .brief{border:1px solid #ddd6fe;background:#f5f3ff;border-radius:12px;padding:14px 16px;margin-bottom:6px}
+.ide .brief p{color:var(--text)}
+.ide .rc2{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:15.5px}
+.ide .rc2 dt{font-weight:700;color:#5b21b6}.ide .rc2 dd{margin:0}
+.ide ol.what{margin:0 0 4px;padding-left:22px;font-size:15.5px}
+.ide .dl{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:8px;padding:5px 12px;background:#5b21b6;color:#fff;cursor:pointer}
 /* the sequence: lanes and numbered arrows */
 .seq{padding:16px 22px 6px;border-bottom:1px solid var(--line-soft);background:#fcfdfe}
 .lanes,.srow{display:grid;grid-template-columns:30px repeat(var(--n),minmax(0,1fr))}
@@ -595,6 +627,11 @@ function progress(sid, i, n){
 function hud(){ var st = load(), el = document.querySelector(".lab-hud"); if (!st || !el) return;
   el.textContent = st.done.length + " of " + %(total)d + " labs done"; }
 document.addEventListener("click", function(e){
+  var dl = e.target.closest && e.target.closest(".ide .dl");
+  if (dl) { var pre = dl.closest(".ide").querySelector(".labpy pre");
+    var u = URL.createObjectURL(new Blob([pre.textContent], {type: "text/x-python"}));
+    var a = document.createElement("a"); a.href = u; a.download = dl.dataset.name; document.body.appendChild(a);
+    a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 1000); }
   if (e.target.closest && e.target.closest(".ide .copy")) { var st = load(); if (st) { badge(st, "local", "Took it local"); store(st); } } });
 
 function copyable(){
@@ -674,38 +711,65 @@ def step_html(sid: str, i: int, st: dict, n: int) -> str:
             f'<ul>{say}</ul></div><div class="cell">{cell}</div></li>')
 
 
-def ide_html(sid: str, title: str, lab: dict) -> str:
+def ide_html(sid: str, s: dict, lab: dict) -> str:
+    """The IDE route, complete on its own.
+
+    It used to say "the same Python as the steps above" while the IDE tab hid
+    those steps, began at linking a skill with no clone before it, and told
+    the reader to save lab.py by hand. Now the lesson in brief sits at the
+    top, every command a reader needs is here in the order they type it, and
+    `build_lab.py --check` runs that lab.py the way step 5 says to.
+    """
+    title = s["title"]
     name = LS.skill_name(sid, title)
     skill_md = (ROOT / "lesson-skills" / name / "SKILL.md").read_text(encoding="utf8")
     audits = LS.audits_of(sid)
-    code = "".join(f"# step {i}: {st['title']}\n{st['code']}\n"
-                   for i, st in enumerate(lab["steps"], 1) if "code" in st)
+    code = lab_py(lab)
+    expect = "".join(st.get("expect", "") for st in lab["steps"] if "code" in st)
+    brief = []  # the goal is already the line under the title
+    if s.get("risk") or s.get("control"):
+        brief.append('<dl class="rc2">'
+                     + (f"<dt>Risk</dt><dd>{E(s['risk'])}</dd>" if s.get("risk") else "")
+                     + (f"<dt>Control</dt><dd>{E(s['control'])}</dd>" if s.get("control") else "")
+                     + "</dl>")
+    brief.append("<p><b>What the steps do:</b></p><ol class=\"what\">"
+                 + "".join(f"<li>{E(st['title'])}</li>" for st in lab["steps"]) + "</ol>")
+    n = iter(range(1, 20))
     parts = [
-        "<h3>1 · Link this lesson's skill into your AI tool</h3>",
+        '<div class="brief"><h3>This lesson in brief</h3>' + "".join(brief) + "</div>",
+        f"<h3>{next(n)} · Get the code (once, for every lesson)</h3>",
+        "<p>You need git and Python 3.10 or newer. The last line checks your "
+        "machine and tells you how to fix anything missing.</p>",
+        blk(f"git clone {R.CLONE}\ncd {R.NAME}\npython3 scripts/doctor.py\n"),
+        f"<h3>{next(n)} · Link this lesson's skill into your AI tool</h3>",
         "<p>Claude Code, Codex, Cursor, Gemini, Copilot and others. It links the "
         "skill; it does not copy it, so a fix reaches you on your next pull.</p>",
         blk(f"python3 scripts/install_skills.py --all --lessons {sid}\n"),
-        "<h3>2 · Ask your agent to do the lesson</h3>",
-        f"<p>Type <code>/{E(name)}</code>, or just ask it to “do {sid}”. It gets the "
-        f"code as it stood at the end of {sid}, runs it, and tells you what happened.</p>",
-        "<h3>3 · No agent? Run the same thing from a terminal</h3>",
+        f"<h3>{next(n)} · Ask your agent to do the lesson</h3>",
+        f"<p>Restart your agent in the <code>{R.NAME}</code> folder. Type "
+        f"<code>/{E(name)}</code>, or ask it to “do {sid}”. It gets the code as it "
+        f"stood at the end of {sid}, runs it, and tells you what happened.</p>",
+        f"<h3>{next(n)} · No agent? Run the same thing from a terminal</h3>",
+        f"<p>Runs the lesson's tests and prints what they found, then questions "
+        f"for you to answer.</p>",
         blk(f"python3 scripts/lesson.py {sid}\n"),
     ]
     if code:
         parts += [
-            "<h3>4 · Run this page's steps on your computer</h3>",
-            f"<p>The same Python as the steps above. Get the code as it stood at "
-            f"the end of {sid}, save the steps as <code>lab.py</code> in that "
-            f"folder, and run it.</p>",
-            blk(f"python3 scripts/checkpoint.py --at {sid} --out work/{sid}/cybertravels\n"
-                f"cd work/{sid}\npython3 lab.py\n"),
-            f'<details><summary>lab.py, every step of {sid}</summary>{blk(code)}</details>',
+            f"<h3>{next(n)} · Run the lab steps yourself</h3>",
+            f"<p>The Python from the browser tab, as one file. Get the code as it "
+            f"stood at the end of {sid}, put <code>lab.py</code> next to it, and run it.</p>",
+            blk(f"python3 scripts/checkpoint.py --at {sid} --out work/{sid}/cybertravels\n"),
+            f'<p><button type="button" class="dl" data-name="lab.py">Download lab.py</button> '
+            f'and save it in <code>work/{sid}/</code>, or copy it from below.</p>',
+            f'<details><summary>lab.py, every step of {sid}</summary>{blk(code, "labpy")}</details>',
+            blk(f"cd work/{sid}\npython3 lab.py\n"),
+            "<p>It prints:</p>", blk(expect, "expect"),
         ]
     parts += [
-        f"<h3>{5 if code else 4} · Copy the skill itself</h3>",
+        f"<h3>{next(n)} · Optional: copy the skill instead of linking it</h3>",
         f"<p>The lesson skill is a folder with one <code>SKILL.md</code>. Paste it "
-        f"into your tool's skills folder as <code>{E(name)}/SKILL.md</code> if you "
-        f"would rather not link it.</p>",
+        f"into your tool's skills folder as <code>{E(name)}/SKILL.md</code>.</p>",
         f'<details><summary>lesson-skills/{E(name)}/SKILL.md</summary>{blk(skill_md)}</details>',
     ]
     if audits:
@@ -714,6 +778,12 @@ def ide_html(sid: str, title: str, lab: dict) -> str:
         parts.append(f"<p>It calls the audit skill {links}, which needs a model. "
                      f"Your agent is one.</p>")
     return '<div class="ide">' + "".join(parts) + "</div>"
+
+
+def lab_py(lab: dict) -> str:
+    """The lab's Python as one file — shared by the page and the check that runs it."""
+    return "".join(f"# step {i}: {st['title']}\n{st['code']}\n"
+                   for i, st in enumerate(lab["steps"], 1) if "code" in st)
 
 
 def section(track: dict, s: dict, tid: str) -> str:
@@ -729,7 +799,7 @@ def section(track: dict, s: dict, tid: str) -> str:
             f'<span class="tag dim">{E(track["id"])} · {E(track["title"].split(" — ")[0])}</span>'
             f'<span class="modes" role="group" aria-label="Where to run it">'
             f'<button type="button" data-m="run" aria-pressed="true">In your browser</button>'
-            f'<button type="button" data-m="ide" aria-pressed="false">In your IDE</button></span></div>'
+            f'<button type="button" data-m="ide" aria-pressed="false"><span aria-hidden="true">⌨ </span>In your IDE</button></span></div>'
             f'<h2>{E(s["title"])}</h2><p>{E(lab["goal"])}</p>'
             f'<div class="links"><a href="#lesson">Full walkthrough ↓</a>'
             '</div></div>')
@@ -746,7 +816,7 @@ def section(track: dict, s: dict, tid: str) -> str:
            f'{rows}</div>{bar}<ol class="steps">{steps}</ol></div>')
     return (f'<section class="lab" id="{sid}" data-tree="{tid}" data-mode="run" '
             f'aria-label="{sid} {E(s["title"])}">{head}{run}'
-            f'{ide_html(sid, s["title"], lab)}{lesson_html(sid)}</section>')
+            f'{ide_html(sid, s, lab)}{lesson_html(sid)}</section>')
 
 
 def lesson_html(sid: str) -> str:
@@ -969,7 +1039,7 @@ def main() -> int:
         if stale or drift:
             return 1
         print(f"ok: the lab is current, and all {n} Python steps in "
-              f"{len(LAB)} lessons print what they say, each at its own checkpoint")
+              f"{len(LAB)} lessons print what they say, each at its own checkpoint, and so does every lesson's lab.py run as the IDE tab says")
         return 0
     PYDIR.mkdir(parents=True, exist_ok=True)
     for p in [*OUT.glob("*.html"), *PYDIR.glob("*.py"), OLD_BUNDLE]:

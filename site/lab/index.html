@@ -70,6 +70,19 @@ section.lab{border:1px solid var(--line);border-radius:14px;background:#fff;marg
 .modes{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:#f6f8fa;margin-left:auto}
 .modes button{font:inherit;font-size:13.5px;border:0;background:transparent;padding:4px 12px;border-radius:7px;color:var(--text-faint);cursor:pointer}
 .modes button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(13,27,38,.1)}
+/* The IDE route was a grey word beside a white pill and readers did not see
+   it. Its own hue (violet; cyan is the browser, amber is reserved for the
+   adversary) and weight, pressed or not. */
+.modes button[data-m=ide]{color:#5b21b6;font-weight:700;background:#ede9fe;margin-left:2px}
+.modes button[data-m=ide][aria-pressed=true]{background:#5b21b6;color:#fff}
+.modes button[data-m=run][aria-pressed=true]{color:#0e7490;font-weight:700}
+html.js section.lab[data-mode=ide] .lab-head .links{display:none}
+.ide .brief{border:1px solid #ddd6fe;background:#f5f3ff;border-radius:12px;padding:14px 16px;margin-bottom:6px}
+.ide .brief p{color:var(--text)}
+.ide .rc2{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 10px;font-size:15.5px}
+.ide .rc2 dt{font-weight:700;color:#5b21b6}.ide .rc2 dd{margin:0}
+.ide ol.what{margin:0 0 4px;padding-left:22px;font-size:15.5px}
+.ide .dl{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:8px;padding:5px 12px;background:#5b21b6;color:#fff;cursor:pointer}
 /* the sequence: lanes and numbered arrows */
 .seq{padding:16px 22px 6px;border-bottom:1px solid var(--line-soft);background:#fcfdfe}
 .lanes,.srow{display:grid;grid-template-columns:30px repeat(var(--n),minmax(0,1fr))}
