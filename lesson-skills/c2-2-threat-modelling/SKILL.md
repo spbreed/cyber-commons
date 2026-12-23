@@ -15,7 +15,7 @@ metadata:
 
 # C2.2 — Threat modelling
 
-The model layer is the one place where the same input legitimately produces different output, which makes every naive experiment on it unrepeatable. Method is not a formality here; it is the only thing separating a finding from a coincidence.
+A threat model written in a workshop describes the system as it was that day. Then somebody adds an endpoint in the course of ordinary work, and the document still describes the old system. Nobody notices, because an out-of-date threat model looks exactly like a current one. Read it out of the code instead, and a change shows up as a change.
 
 ## When to use this
 

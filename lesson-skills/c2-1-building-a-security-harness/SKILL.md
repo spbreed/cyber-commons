@@ -15,7 +15,7 @@ metadata:
 
 # C2.1 — Building a security harness
 
-A research function that produces papers is a cost centre with good intentions. One that produces controls somebody else deploys is a capability, and the difference is decided at scoping, not at publication.
+A model reviews a pull request, then you ask the same model whether its review was right. It agrees with itself. Nothing crashes, the log looks clean, and the mistake is found later by whoever merged the code. A reviewer you can trust needs a second check that is not the reviewer, and a limit that makes it stop.
 
 ## When to use this
 

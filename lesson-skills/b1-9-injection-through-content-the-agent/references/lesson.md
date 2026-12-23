@@ -27,7 +27,7 @@ driven by the principal's request, never by content the agent read. It does not
 depend on recognising the attack, which is why it survives wordings nobody
 thought of. B2.6 builds it as a control; this lesson is the risk it closes.
 
-Function C builds an entire security pipeline on agents that read untrusted
+Track C builds an entire security pipeline on agents that read untrusted
 code for a living. It inherits this risk in full, and being a security tool
 grants no exemption.
 

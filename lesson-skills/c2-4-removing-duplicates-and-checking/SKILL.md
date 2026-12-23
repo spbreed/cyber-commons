@@ -15,7 +15,7 @@ metadata:
 
 # C2.4 — Removing duplicates and checking findings
 
-The corpus is a write surface. Training data, a RAG index and an agent's memory are three versions of the same problem: text somebody else authored, read back later as fact, long after anyone remembers where it came from.
+Three tools find the same bug and file three tickets. A fourth ticket describes a bug in a function that does not exist. All four are neatly written, so somebody has to open each one to find out. Do that for long enough and people stop reading the queue, and the real bug waits there with the rest.
 
 ## When to use this
 

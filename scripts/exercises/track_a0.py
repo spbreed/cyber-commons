@@ -149,7 +149,7 @@ _NINE = D.grid([
    + D.box(66, 96, 108, 26, "final result", colour=_C), "t9"),
         "Drawn in A1.0 — four agents", colour=_C),
 ], caption="The nine words for an agent. Each card's footer names the lesson "
-           "in Function A where you build it; section 3 names the file it "
+           "in Track A where you build it; section 3 names the file it "
            "ends up in and the lesson that attacks it.")
 
 
@@ -174,25 +174,25 @@ not a product.
 ### Who it is for
 
 Five roles, and each one has a whole function written for it. You need one of
-them, not five — and everybody starts in Function A, which builds the system
+them, not five — and everybody starts in Track A, which builds the system
 the other five ask their questions of.
 
 - **Anyone who has never shipped an agent**, including all five roles below.
   You build CyberTravels' platform end to end before a single control is
-  argued about. → Function A.
+  argued about. → Track A.
 - **A security architect or product engineer** asked whether an agentic feature
-  is safe to ship, who needs a component map before a control list. → Function B.
+  is safe to ship, who needs a component map before a control list. → Track B.
 - **An application security engineer or penetration tester** who already runs
   SAST, DAST and manual testing, and now has to review code an agent wrote and
-  test a system that answers differently each time. → Function C.
+  test a system that answers differently each time. → Track C.
 - **A red team operator or AI security researcher** attacking a system with no
   fixed response, who has to report a result that survives being run again.
-  → Function D.
+  → Track D.
 - **A SOC analyst, detection engineer or incident responder** whose thresholds
   were tuned against a person doing twelve things an hour, now watching an agent
-  do fourteen hundred. → Function E.
+  do fourteen hundred. → Track E.
 - **A GRC lead, risk owner or somebody in the CISO's office** who has to say in
-  writing whether the estate is under control, and be right. → Function F.
+  writing whether the estate is under control, and be right. → Track F.
 
 This page asks for nothing but a computer. From A1.0 on, a lesson assumes you
 can read a Python function — not that you can write one, and not that you have
@@ -610,7 +610,7 @@ plan to finish this commons.
          "3. **What this lesson is** — the plain description, and the Day "
          "table.\n"
          "4. **The framework** — the concept and its diagram, plus in "
-         "Functions E and F an *anchor* line saying which part of that "
+         "Tracks E and F an *anchor* line saying which part of that "
          "function's single argument the lesson moves. This always comes "
          "before any code: teaching the how before the why is the most common "
          "way a good lesson lands badly.\n"
@@ -638,8 +638,8 @@ plan to finish this commons.
          "engineer who shipped it. One system, every lesson. That is a "
          "deliberate cost — a lesson could always find a sharper example of "
          "its own idea — and the payoff is cumulative: the refund limit an "
-         "attacker walks past in Function B is the one a detection watches in "
-         "Function E and a report counts in Function F.\n\n"
+         "attacker walks past in Track B is the one a detection watches in "
+         "Track E and a report counts in Track F.\n\n"
          "### The three questions every page answers\n\n"
          "Day 0, Day 1 and Day 2 appear in a table on every lesson about the "
          "system. They are **not** a maturity model and not a timeline — Day "
@@ -854,7 +854,7 @@ plan to finish this commons.
  "concept": """
 Nine words carry most conversations about agents, and most arguments about
 agent security are two people using one of them for different things. This
-lesson fixes the nine before Function A builds them, so that when A1.2 says
+lesson fixes the nine before Track A builds them, so that when A1.2 says
 *MCP server* or A1.6 says *A2A* you already know what the box is.
 
 They are not nine separate ideas. They stack:
@@ -876,7 +876,7 @@ They are not nine separate ideas. They stack:
   another's.
 
 That last point is the reason for the list. Each of the nine is a component
-you build in Function A and a surface an attacker reaches for in Function B, so
+you build in Track A and a surface an attacker reaches for in Track B, so
 learning them once, here, is learning the map both functions are drawn on.
 
 Three of them are also **open standards** — MCP, A2A and the Agent Skills
@@ -892,7 +892,7 @@ portable in the same way.
   ("html", _NINE),
   ("md", "## 3 · Where each one lives, and where it goes wrong\n\n"
          "Every one of the nine is a real file in CyberTravels by the end of "
-         "Function A, and every one has a lesson in Function B or D about "
+         "Track A, and every one has a lesson in Track B or D about "
          "breaking it. The right-hand column is the reason the commons "
          "teaches the words at all."),
   ("html", D.table(
@@ -926,7 +926,7 @@ portable in the same way.
       "agents in <code>agents/</code>",
       "B1.11 — one compromised agent among several that trust each other"]],
     caption="Paths are under <code>cybertravels/</code> except for skills. "
-            "A file that appears later than Function A is named for where "
+            "A file that appears later than Track A is named for where "
             "the guardrail ends up, not where it starts.")),
  ],
  "challenge": "This is a short written exercise. It takes five minutes, you do "

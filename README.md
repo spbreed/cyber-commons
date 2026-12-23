@@ -159,10 +159,10 @@ failures happen in the seams.
 
 **Doing a function, or running it for other people?** There is a
 [course guide for each of the six](https://cybercommons.ai/guide/index.html).
-Each opens as a brochure — overview, highlights, what you will learn, the
-curriculum chapter by chapter, who it is for, what is included — and can be
-**exported as a PDF** from the page (or with your browser's Print, Save as PDF).
-Under the brochure is the run sheet: every lesson's risk, control and measure,
+Each opens with an overview, what you will learn, the chapters, who it is for
+and what is included, and can be
+**saved as a PDF** from the page (or with your browser's Print, Save as PDF).
+Under that is the run sheet: every lesson's risk, control and measure,
 the skill it runs and what that skill prints, the pitfalls, and a quick check.
 Each chapter begins with a link to its place in the guide. They serve both readers — the blocks marked *For a room* are the
 only parts a solo reader skips.

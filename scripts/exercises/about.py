@@ -18,7 +18,7 @@ ABOUT: dict[str, str] = {
 """,
 
 "A0.1": """
-**What it covers.** The nine words most talk about agents turns on — harness, memory and state, RAG, MCP, skills, guardrails, evals, A2A and multi-agent — drawn on one page, placed in the CyberTravels file where Function A builds each, and paired with the lesson that attacks it.
+**What it covers.** The nine words most talk about agents turns on — harness, memory and state, RAG, MCP, skills, guardrails, evals, A2A and multi-agent — drawn on one page, placed in the CyberTravels file where Track A builds each, and paired with the lesson that attacks it.
 
 **Why a security engineer needs it.** Each of the nine is a component to one person and an attack surface to another, and a review where two people mean different things by "harness" argues about two different files. The control it builds is: a shared vocabulary tied to real code, so a finding names a component rather than a word.
 
@@ -199,14 +199,14 @@ This is a **control** lesson: it builds the mechanism, then breaks it, so you ca
 
 }
 
-# The lessons added with the five-phase Function E restructure — see
+# The lessons added with the five-phase Track E restructure — see
 # about_new.py, kept separate for the same reason framing_new.py is.
 from .about_new import ABOUT as _NEW      # noqa: E402
 for _k, _v in _NEW.items():
     assert _k not in ABOUT, f"{_k} already has an entry"
     ABOUT[_k] = _v
 
-# Function D rebuild.
+# Track D rebuild.
 from .framing_d import ABOUT as _C_ABOUT  # noqa: E402
 ABOUT.update(_C_ABOUT)
 
@@ -255,10 +255,10 @@ ABOUT.update({
  "A2.4": """
 **What it covers.** The three surfaces of one agentic run that can be scored separately — the tool-call trajectory, the answer, and the answers no recorded truth reaches — and which of the three actually needs a model. Exact-match tool-call accuracy against the two weaker matchers that score higher on the same runs, output accuracy with unscoreable runs kept out of the denominator, and a model used as judge with a rubric, an `undetermined` verdict and a validation pass against the labelled subset.
 
-**Why a security engineer needs it.** Every later function quotes an agent number at somebody: a recall figure in Function C, an attack success rate in D, a detection rate in E, a control indicator in F. All of them are this lesson's problem in a different costume — a rate is not a measurement until the matcher, the denominator and, where a model graded it, the judge's agreement with ground truth are stated beside it. The control it builds is the habit of publishing those three before the number they qualify.
+**Why a security engineer needs it.** Every later function quotes an agent number at somebody: a recall figure in Track C, an attack success rate in D, a detection rate in E, a control indicator in F. All of them are this lesson's problem in a different costume — a rate is not a measurement until the matcher, the denominator and, where a model graded it, the judge's agreement with ground truth are stated beside it. The control it builds is the habit of publishing those three before the number they qualify.
 """,
 
- "A2.5": "The handover into Function B. Every component built in this function "
+ "A2.5": "The handover into Track B. Every component built in this function "
          "re-read as an attack surface, every control re-read as something with "
          "a bypass, and the agent's blast radius measured as the number the "
          "next function argues with.",
@@ -360,7 +360,7 @@ ABOUT.update({
           "still reports as compliant.",
 })
 
-# Function C, rewired onto the pipeline the reader builds in cybertravels/appsec/.
+# Track C, rewired onto the pipeline the reader builds in cybertravels/appsec/.
 # Each entry names the stage's mechanism and what that stage is allowed to
 # claim, because by B the reader has a pipeline and the question is what its
 # output means.
@@ -453,7 +453,7 @@ ABOUT.update({
           "seen before trusting its output.",
 })
 
-# Function D, rewired onto cybertravels/redteam/. Each entry names what the
+# Track D, rewired onto cybertravels/redteam/. Each entry names what the
 # lesson builds and the claim it is allowed to make, because by C the reader
 # has a running system and the question is what an attack result means.
 ABOUT.update({
@@ -510,7 +510,7 @@ ABOUT.update({
           "A test that passes both ways is testing the weather.",
 })
 
-# Function E, rewired onto cybertravels/soc/. Each entry names the mechanism
+# Track E, rewired onto cybertravels/soc/. Each entry names the mechanism
 # and the stage of the incident clock it sits on.
 ABOUT.update({
  "E1.0": "The SOC as one system with a clock, and the observation the whole "
@@ -623,7 +623,7 @@ ABOUT.update({
          "than excusing it.",
 })
 
-# Function F, rewired onto cybertravels/governance/ — the package that
+# Track F, rewired onto cybertravels/governance/ — the package that
 # measures the controls the other functions built, by calling them.
 ABOUT.update({
  "F1.0": "Governance stated as a table rather than a value: each property a "

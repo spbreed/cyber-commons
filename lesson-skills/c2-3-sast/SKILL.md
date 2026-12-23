@@ -15,7 +15,7 @@ metadata:
 
 # C2.3 — SAST: rules, then a model
 
-Weight access changes what you can see and what you can change. It turns questions about behaviour into questions about mechanism — and it is also how a supply-chain attacker turns a helpful model into a specifically unhelpful one.
+The scan finishes with no findings, and it is telling the truth: nothing in the code matched a rule. But one function never checks who owns the booking it returns. That bug is a missing line, and a rule cannot match a line that is not there. Before you trust a clean scan, know what it cannot see.
 
 ## When to use this
 

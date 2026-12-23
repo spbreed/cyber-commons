@@ -1,6 +1,6 @@
-"""The Function A course guide — the teaching notes only.
+"""The Track A course guide — the teaching notes only.
 
-**Two readers, one page.** Somebody working through Function A on their own,
+**Two readers, one page.** Somebody working through Track A on their own,
 and somebody running it for a room. The page was written for the second alone
 and renamed for both, which is a content change rather than a title change:
 instructions addressed to a trainer ("project the component table", "run this
@@ -29,7 +29,7 @@ alone with nobody to correct them, so a stale number here is worse than a
 stale number in a design document.
 
 `build_guide.py --check` is the gate: it fails if a lab here names a lesson the
-curriculum does not carry, if a Function A lesson has no lab entry, or if the
+curriculum does not carry, if a Track A lesson has no lab entry, or if the
 committed page has drifted from this source.
 """
 
@@ -70,12 +70,12 @@ OUTCOMES = [
   ["A2.2"], "The question-4 answer naming the retrieved document"),
  ("Read an evaluation score critically — denominator, matcher, interval, judge",
   ["A2.3", "A2.4"], "Three questions you now ask of any \"90% accurate\""),
- ("State the blast radius of what you built, and hand it to Function B",
+ ("State the blast radius of what you built, and hand it to Track B",
   ["A2.5"], "A number, and the map of what each component becomes"),
 ]
 
 # window, title, lesson ids, what you leave with. The generator checks that
-# these cover every Function A lesson exactly once.
+# these cover every Track A lesson exactly once.
 MODULES = [
  ("0:00–0:15", "Framing", [],
   "The \"chatbot says, agent does\" distinction"),
@@ -101,9 +101,9 @@ MODULES = [
 FRAMING = [
  "**A chatbot that is wrong says something wrong. An agent that is wrong "
  "does something wrong** — it cancels a booking or moves money. The verb is "
- "the whole difference, and everything in Function A follows from it.",
+ "the whole difference, and everything in Track A follows from it.",
  "You are going to build the agent first and secure it second, in that order, "
- "because every control in the five functions after this one attaches to a "
+ "because every control in the five tracks after this one attaches to a "
  "mechanism you will have written yourself. There is no adversary in Function "
  "A. That is deliberate: you cannot reason about an attack on a system you "
  "cannot describe.",
@@ -493,20 +493,20 @@ LABS = {
            "{irreversible} are irreversible — {irreversible_names} — and "
            "{external} of those are also external: {external_names}. Those are "
            "the ones routed to human approval.",
- "notes": ["**Nothing in the Function B column is a criticism of what you "
+ "notes": ["**Nothing in the Track B column is a criticism of what you "
            "built.** It is what the build looks like to somebody who wants it "
            "to fail, which is a different question from whether you built it "
            "well."],
  "teach": ["Say that out loud before showing the handover table. A room that "
-           "reads it as a list of their mistakes disengages from Function B "
+           "reads it as a list of their mistakes disengages from Track B "
            "before it starts."],
  "debrief": ("Which number decides how much autonomy this agent can be given?",
-             "The blast radius, which is why it is the last thing Function A "
-             "produces and the first thing Function B argues with."),
+             "The blast radius, which is why it is the last thing Track A "
+             "produces and the first thing Track B argues with."),
 },
 }
 
-# What each component becomes in Function B. The generator checks every lesson
+# What each component becomes in Track B. The generator checks every lesson
 # id named here exists.
 HANDOVER = [
  ("Ingress accepting traveller text", "B1.2", "prompt injection"),
@@ -604,7 +604,7 @@ PITFALLS = [
   "got wrong teaches more than output you expected.",
   "Protect the time even where a lab finishes early."),
  ("Turning it into an attack class",
-  "Function A has no adversary by design. An attack question is a Function B "
+  "Track A has no adversary by design. An attack question is a Track B "
   "question, and arriving there with a system you can describe is the whole "
   "point of doing this first.",
   "Keep a visible parking lot and put them in it."),
@@ -657,7 +657,7 @@ PREWORK_ROOM = {
   "Projector on the lesson index.",
   "**Pairs, not solo.** One driver prompts Claude, one checker compares "
   "output against this page. Swap each module.",
-  "A visible parking lot for questions that belong to Functions B–F.",
+  "A visible parking lot for questions that belong to Tracks B–F.",
  ],
 }
 
@@ -693,7 +693,7 @@ PROMPT_BANK = [
  ("Check understanding",
   "Quiz me with 3 questions on lesson <id>. Don't give answers until I reply."),
  ("Connect to the attack side",
-  "Which Function B lesson attacks what I built in <id>, and how, in two "
+  "Which Track B lesson attacks what I built in <id>, and how, in two "
   "sentences?"),
  ("When something will not run",
   "Run scripts/doctor.py and tell me only the lines that are not ok, with the "
@@ -724,7 +724,7 @@ GLOSSARY = [
   "Whether the answer has the right shape vs. whether it is right"),
 ]
 
-OPENER_PROMPT = """You are my tutor for Cyber Commons Function A. The repo is in my connected folder.
+OPENER_PROMPT = """You are my tutor for Cyber Commons Track A. The repo is in my connected folder.
 For each lesson I name: (1) explain the Risk and Control in plain English in 3 sentences,
 (2) run the lesson's "Do this" steps and checkpoint diff for me and show the real output,
 (3) ask me one question to check I understood before moving on.

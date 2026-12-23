@@ -1,4 +1,4 @@
-"""Function D as a hands-on lab: one red-team lifecycle, one stage per lesson.
+"""Track D as a hands-on lab: one red-team lifecycle, one stage per lesson.
 
 Same contract as `lab_a.py`. Each lab drives the module its lesson adds under
 `cybertravels/redteam/`, the way `cybertravels/tests/smoke_test.py` does.

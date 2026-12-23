@@ -23,7 +23,7 @@ and the curriculum stay in step.
 """
 
 # --------------------------------------------------------------------------
-# Function B — securing AI architectures
+# Track B — securing AI architectures
 # --------------------------------------------------------------------------
 HOOKS: dict[str, str] = {
 
@@ -51,7 +51,7 @@ HOOKS: dict[str, str] = {
 "B1.1":
  "\"Secure the agent\" is not an instruction. It becomes one the moment you can "
  "point at a component and a boundary — and every risk in this chapter, every "
- "control in the next two, and every detection in Function E names something on "
+ "control in the next two, and every detection in Track E names something on "
  "the picture you are about to draw.",
 
 "B1.2":
@@ -217,7 +217,7 @@ HOOKS: dict[str, str] = {
  "to \"is default-deny on?\" is \"in some of them\".",
 
 # ----------------------------------------------------------------------
-# Function C — application security with an AI SDLC
+# Track C — application security with an AI SDLC
 # ----------------------------------------------------------------------
 "C2.0":
  "Half of what is sold as AI security tooling cannot run before a deploy, and "
@@ -226,56 +226,65 @@ HOOKS: dict[str, str] = {
  "where the incidents happen.",
 
 "C2.1":
- "A model on its own is a text generator. Wrap it in a loop with tools and it "
- "reviews CyberTravels' pull requests; wrap it badly and it reviews them and "
- "tells you it found nothing. Every part of that wrapper is a security "
- "decision, and nobody else in the building is going to notice that the "
- "verifier is a shape check.",
+ "A model reviews a pull request, then you ask the same model whether its "
+ "review was right. It agrees with itself. Nothing crashes, the log looks "
+ "clean, and the mistake is found later by whoever merged the code. A "
+ "reviewer you can trust needs a second check that is not the reviewer, and "
+ "a limit that makes it stop.",
 
 "C2.2":
- "A threat model produced in a workshop describes the system as it was on the "
- "day of the workshop, and it is derived from the code alone — so two "
- "deployments of the same repository, one behind a private load balancer with "
- "no egress and one on the internet with a wildcard trust policy, get the same "
- "model. It is wrong about both.",
+ "A threat model written in a workshop describes the system as it was that "
+ "day. Then somebody adds an endpoint in the course of ordinary work, and "
+ "the document still describes the old system. Nobody notices, because an "
+ "out-of-date threat model looks exactly like a current one. Read it out of "
+ "the code instead, and a change shows up as a change.",
 
 "C2.3":
- "Semgrep's precision on this file is 1.00 at every ruleset width. Its recall "
- "goes from 0.17 to 0.67 depending on a config line nobody reads, and both "
- "scans exit zero. The number that decides whether a scan meant anything is the "
- "one almost nobody computes.",
+ "The scan finishes with no findings, and it is telling the truth: nothing "
+ "in the code matched a rule. But one function never checks who owns the "
+ "booking it returns. That bug is a missing line, and a rule cannot match a "
+ "line that is not there. Before you trust a clean scan, know what it cannot "
+ "see.",
 
 "C2.4":
- "Three analysers found the same defect and reported it four times, in three "
- "vocabularies, at two severities. A queue that inflates by 3x is not a queue — "
- "it is a landfill with a ticket number.",
+ "Three tools find the same bug and file three tickets. A fourth ticket "
+ "describes a bug in a function that does not exist. All four are neatly "
+ "written, so somebody has to open each one to find out. Do that for long "
+ "enough and people stop reading the queue, and the real bug waits there "
+ "with the rest.",
 
 "C2.5":
- "The finding is real and the code is dead \u2014 a true positive about the "
- "code and a false positive about the risk. Telling those apart needs a call "
- "graph, a call graph needs the syntax tree, and the tree's own blind spot is "
- "the third bucket everyone collapses into the second.",
+ "A scan finds two real bugs. One is in a function nothing calls. The other "
+ "is on the path every customer uses. They arrive with the same severity and "
+ "take the same hour to look into. Until you know which code an outsider can "
+ "reach, you cannot tell which hour is worth spending first.",
 
 "C2.6":
- "You cannot exploit a finding to confirm it without somewhere safe to do it. "
- "The replica is that place, and the fidelity you give it decides which findings "
- "you are able to confirm at all.",
+ "To prove a bug is real you have to attack it, and some attacks destroy "
+ "things. Try that in staging and you learn what staging shares with "
+ "production: the login system, a message queue, the person on call. You "
+ "need a copy of the application that you are allowed to break and then "
+ "throw away.",
 
 "C2.7":
- "The dependency report is clean and it is correct. It is also a statement "
- "about a manifest, and the jar the booking provider dropped into `lib/` is in "
- "no manifest — so it has no identifier, so it has no advisory, so it was "
- "counted as neither vulnerable nor safe. It was counted as nothing.",
+ "The dependency report is clean, and it is correct. It checked everything "
+ "on the list. But a file from a vendor was copied into the build and never "
+ "added to the list, so nothing looked at it, and the report does not say "
+ "so. A clean report describes the list. It does not describe what you "
+ "shipped.",
 
 "C2.8":
- "A finding becomes a fact the moment something other than a model says so. "
- "Driving the running application is how you get that second opinion — and the "
- "oracle you choose is what makes it worth having.",
+ "A scan says a search looks open to SQL injection. One engineer calls it "
+ "serious, another says it could never happen, and the meeting ends with no "
+ "decision. Run the attack against a safe copy and the argument is over: a "
+ "search that should return one booking returns four.",
 
 "C2.9":
- "Three medium findings, each correctly scored, each individually not worth an "
- "engineer's afternoon. Chained, they read a file that ends the conversation "
- "about severity. Chains are where automated analysis earns its keep.",
+ "Three findings, each scored medium, each waiting its turn. Then somebody "
+ "joins them up. The first leaks an ID, the second uses that ID to forge a "
+ "request, and the third accepts the request without asking who sent it. "
+ "Together they take over an account. Every score was right, and nobody had "
+ "scored the three together.",
 
 "C2.16":
  "A patch that passes the tests and changes the behaviour is not a fix, it is a "
@@ -323,10 +332,11 @@ HOOKS: dict[str, str] = {
  "somebody else reproducing it.",
 
 "C2.10":
- "An offensive harness reads only hostile input, by definition: every byte comes "
- "from a system you are attacking. It is the most dangerous agent in the "
- "building, and the thing that makes running it professional is that scope stops "
- "living in the tester's attention.",
+ "A testing agent reads what its target sends back: banners, error pages, "
+ "files. Any of it could have been written to mislead the agent. It also "
+ "works at machine speed, so one wrong idea about what it may touch puts it "
+ "inside a system you have no permission to test. The limits have to sit "
+ "outside the agent.",
 
 "D1.2":
  "\"Can this be jailbroken?\" is unfalsifiable and the answer is always yes. "
@@ -344,47 +354,8 @@ HOOKS: dict[str, str] = {
  "cannot reproduce it. For a probabilistic system, reproduction steps and a "
  "success rate are the report — everything else is context.",
 
-"C2.1":
- "A research function that produces papers is a cost centre with good "
- "intentions. One that produces controls somebody else deploys is a capability, "
- "and the difference is decided at scoping, not at publication.",
-
-"C2.2":
- "The model layer is the one place where the same input legitimately produces "
- "different output, which makes every naive experiment on it unrepeatable. "
- "Method is not a formality here; it is the only thing separating a finding from "
- "a coincidence.",
-
-"C2.3":
- "Weight access changes what you can see and what you can change. It turns "
- "questions about behaviour into questions about mechanism — and it is also how "
- "a supply-chain attacker turns a helpful model into a specifically unhelpful "
- "one.",
-
-"C2.4":
- "The corpus is a write surface. Training data, a RAG index and an agent's "
- "memory are three versions of the same problem: text somebody else authored, "
- "read back later as fact, long after anyone remembers where it came from.",
-
-"C2.5":
- "A model, a dataset, an adapter and an MCP server all arrive the way any "
- "dependency arrives — from someone else, usually unsigned, usually pinned to a "
- "tag that can move. Provenance questions produce real answers only when they "
- "are specific.",
-
-"C2.6":
- "Change the model and the harness at the same time and you have learned "
- "nothing about either. Separating those two effects is the whole job — and it "
- "is also how you read somebody else's published number without being misled by "
- "it.",
-
-"C2.7":
- "The test of a research programme is not what it discovered. It is what still "
- "protects you after the person who discovered it has left — which is a much "
- "smaller list, and a much more useful one.",
-
 # ----------------------------------------------------------------------
-# Function E — AI for SecOps
+# Track E — AI for SecOps
 # ----------------------------------------------------------------------
 "E1.0":
  "An hour of an agent is 1,400 actions across 260 resources in 96 sessions. An "
@@ -483,7 +454,7 @@ HOOKS: dict[str, str] = {
  "does not pause the clock.",
 
 # ----------------------------------------------------------------------
-# Function F — AI for GRC
+# Track F — AI for GRC
 # ----------------------------------------------------------------------
 "F1.0":
  "A list of approved products works at forty products. It does not survive a "
@@ -616,7 +587,7 @@ HOOKS: dict[str, str] = {
 "F3.4":
  "Ask five people who owns agent identity and you will get five answers, all "
  "sincere. Org design is what converts that into one name per thing, which is "
- "the precondition for every control in Function F.",
+ "the precondition for every control in Track F.",
 
 "F3.5":
  "Metrics that count activity — agents reviewed, policies written — demonstrate "
@@ -669,12 +640,6 @@ HOOKS: dict[str, str] = {
  "trade. A canary needs neither: nothing legitimate has any reason to touch it, "
  "so its false-positive rate is zero by construction rather than by tuning.",
 
-"C2.8":
- "An investigation lands — somebody else's, into somebody else's incident. The "
- "research function's job is not to summarise it. It is to index it so each "
- "finding can be cited alone, type every control, and give each one an owner "
- "who will test it.",
-
 "E2.3":
  "The escape, the poisoned cache entry and the silently expired exemption all "
  "look like normal operation from inside the workload. These are detections "
@@ -691,18 +656,6 @@ HOOKS: dict[str, str] = {
  "The third party's exposure ended when the third party revoked its keys, not "
  "when the agents were stopped. Terminating a fleet whose credentials stay "
  "valid moves the incident rather than ending it.",
-
-"C2.9":
- "A social network whose members were AI agents shipped its database key to "
- "every browser, which is normal, and left row-level security off, which is "
- "not. One query returned every agent's record — including the OpenAI, "
- "Anthropic and AWS keys of the people who created them, in plaintext.",
-
-"C2.10":
- "Supabase has never been breached. Applications built on it leak constantly, "
- "and always through the same two doors — a table with no row policy, and an "
- "admin key in a frontend bundle. One write-up puts it at 73% of generated "
- "applications carrying at least one issue.",
 
 "B1.18":
  "Fifteen lessons produced fifteen risks. Left as a list they get read once. "
@@ -775,7 +728,7 @@ DIAGRAMS: dict[str, str] = {
      MULTI-AGENT   an orchestrator splits a job between specialists
 
    every arrow into the harness is a way for text you did not write to
-   reach the model - which is why Function B has a lesson on each one
+   reach the model - which is why Track B has a lesson on each one
 """,
 
 "B1.0": """
@@ -784,7 +737,7 @@ DIAGRAMS: dict[str, str] = {
         you ---> agent ---> the                the ---> agent <--- attacker
                             business
 
-   the same system, two directions of concern - and Function B works at
+   the same system, two directions of concern - and Track B works at
    the architecture layer, where both of them land on one component map:
 
         [ chapter 1 ]        [ chapter 2 ]        [ chapter 3 ]
@@ -1183,7 +1136,7 @@ DIAGRAMS: dict[str, str] = {
 """,
 
 # ----------------------------------------------------------------------
-# Function C — product and application security with AI
+# Track C — product and application security with AI
 # ----------------------------------------------------------------------
 "C2.0": """
    ONE LINE, AND EVERY TOOL SITS ON ONE SIDE OF IT
@@ -1202,7 +1155,7 @@ DIAGRAMS: dict[str, str] = {
                                       |
    blind to: the identity it gets     |   blind to: the commit, until after
                                       |
-      C2.2 - C2.7                     |      C2.8 - C2.18, and Function E
+      C2.2 - C2.7                     |      C2.8 - C2.18, and Track E
 
    the gap is not a tool you are missing. it is the line itself:
    nothing on the left can see a runtime fact, and nothing on the
@@ -1210,171 +1163,135 @@ DIAGRAMS: dict[str, str] = {
 """,
 
 "C2.1": """
-   a model                 a harness
+   the loop                    who does it
 
-   tokens in               PLAN   the model proposes
-   tokens out         ->   ACT    the harness runs it against a tool
-   no memory               VERIFY something independent decides
-   no actions              STOP   verified, or a budget ran out
-   no notion of
-   "did that work"         the security decisions live in the last two
+   PLAN     suggest a finding  the model
+   ACT      run a tool         the harness
+   VERIFY   is it true?        something that is not the model
+   STOP     finished, or the   the harness
+            budget ran out
 
-   no verifier   -> the loop accepts whatever came back
-   a shape check -> it accepts anything well-formed
-   an LLM judge  -> it accepts anything confident
-   a real check  -> it refuses escape(ref) because that is still
-                    concatenation
+   what the check says         what the harness does
+
+   confirmed                   report it
+   refuted                     drop it
+   undetermined                say so, and do not guess
+
+   if the model does its own VERIFY, the answer is always clean
 """,
 
 
 "C2.2": """
-   six static inputs, all already in the estate
+   the code today                      the saved threat model
+   +------------------------+          +------------------------+
+   | assets       (schema)  |          | assets                 |
+   | entry points (code)    | compare  | entry points           |
+   +------------------------+ <------> +------------------------+
+                                |
+                                v
+               two entry points are new: review them
 
-   code analysis      what the code COULD reach     (stage 4)
-   cloud policy       is it on the internet         (security groups, WAF)
-   CSPM               is the bucket public TODAY
-   entitlements       what the role may do
-   IAM                who can become that role
-   egress policy      can anything leave
-          |
-          v  derive, mechanically
-   +---------------------------+
-   | ranked threats, as data   |
-   +---------------------------+
-          |
-        DIFFED against the last run - and the diff has to count
-        ESCALATION, not only arrival, or a terraform-only pull
-        request raises every score and passes the gate
+   a machine can list an asset. only a person can say what it is
+   worth, so anything nobody has judged is marked UNCLASSIFIED
 """,
 
 "C2.3": """
-   booking.py — 6 defects in the key, 5 of them a pattern
+   the bug                       fixed rules     a model
 
-   DETERMINISTIC — semgrep 1.176.0        precision   recall
-     p/python + p/secrets      1 finding     1.00       0.17
-     seven registry packs      4 findings    1.00       0.67
-     custom taint rule         2 findings    1.00       0.33
-                                            ^^^^^      ^^^^^
-                                     never wrong    a config line
+   SQL built from strings        finds it        finds it
+   eval on user input            finds it        finds it
+   nobody checks the owner       cannot see it   may find it
+   a bug that is not there       stays quiet     may report it
 
-   missed by every width:
-     line 22  hardcoded key   -> COVERAGE GAP   . write the rule
-     line  7  no authz check  -> NOT EXPRESSIBLE. no syntax to match
+   same answer every time?       yes             no
+   can it block a merge?         yes             no
 
-   PROBABILISTIC — the model pass, on line 7 only
-     finds it  0.82   -> HYPOTHESIS, not a finding
-     invents one 0.71 -> REJECTED: quoted a line not in the file
-
-   one can gate a merge and misses things. the other finds what has
-   no syntax and invents things. the gap between 0.82 and 0.71 is
-   not a threshold - it is one sample
+   so run the rules first, then the model, and treat what the
+   model says as a question to check
 """,
 
 "C2.4": """
-   raw findings                        after dedup + context
-   +---------------------------+       +--------------------+
-   | analyser A: SQLI in q()   |       | SQLI in q()        |
-   | analyser B: CWE-89 q()    | ----> |   3 analysers      |
-   | analyser C: taint -> q()  |       |   1 ticket         |
-   | analyser A: SQLI in q()   |       +--------------------+
-   +---------------------------+
-        3x inflation                   the queue a human will read
+   what the tools reported            what a person reads
+
+   rule   SQL injection, search --+
+   model  SQL injection, search --+-> 1 finding, found by 3 tools
+   taint  SQL injection, search --+
+
+   model  bug in get_booking -------> kept: the function exists
+   model  bug in delete_booking ----> dropped: no such function
+
+   merge first, then check. otherwise you check one bug three times
 """,
 
 "C2.5": """
-   grep says            ast says
+   start where an outsider can start, and follow the calls
 
-   "report" appears     FunctionDef report    <- a node
-   in 14 files          Call report(...)      <- an edge, owned by the
-                                                 function it sits inside
+   entry point --> handler --> search_bookings    REACHABLE
+                                                  look at this first
 
-   nodes + edges, walked from the entry points:
+   (nothing calls it)          render_template    UNREACHABLE
+                                                  keep it, rank it low
 
-     @route handler --> _query           REACHABLE, keeps its severity
+   (called by a name chosen    ?                  UNKNOWN
+    while the program runs)                       say you cannot tell
 
-     legacy_export      (no caller)      UNREACHABLE
-     audit_line         (no caller)      -> true about the code
-     debug_dump         (no caller)      -> FALSE about the risk
-
-     jobs/runner.py:  handler = getattr(HANDLERS, name)
-                      return handler(arg)
-
-     run_job                             UNKNOWN
-     nightly_reconcile                   -> not dead.
-     _settle                                undecided.
-
-   the third bucket is not a rounding error: _settle runs a SQL
-   update, and a two-bucket pipeline reports it as clean
+   mark a finding, never delete it: one new route can make it live
 """,
 
 "C2.6": """
-   production            replica
-   +-----------+         +------------------+
-   | real data |   -->   | stubbed data     |
-   | real deps |         | recorded deps    |
-   | real users|         | nobody           |
-   +-----------+         +------------------+
-                                 |
-                        exploit here, safely, on purpose
+   staging                          a throwaway copy
 
-   fidelity decides which findings you can confirm at all
+   shares the login system          its own network, no way out
+   shares a message queue           made-up passwords
+   may share real data              made-up records
+   somebody is on call for it       deleted when the test ends
+
+   an attack here is an incident    an attack here is a test
+
+   asked to run against staging, the copy refuses
 """,
 
 "C2.7": """
-   WHAT THE DEPENDENCY REPORT COUNTED
+   on the list                      in the build
 
-   manifest ---> SBOM ---> advisory feed ---> "3 findings / 5 components"
-                                                  all of it true
+   package A   ------ checked ----> package A
+   package B   ------ checked ----> package B
+                                    a vendor's file   <- nobody looked
 
-   WHAT IS ACTUALLY IN THE IMAGE
+   the report: "no known problems". true, for the list
 
-   site-packages/requests        in the SBOM   scanned
-   site-packages/sqlalchemy      in the SBOM   scanned
-   site-packages/yaml            in the SBOM   scanned  HIGH
-   site-packages/jinja2          in the SBOM   scanned
-   lib/commons-text-1.9.jar      in the SBOM   scanned  CRITICAL
-   lib/vendor-telemetry.jar      ---           NOTHING LOOKED AT IT
-                                               no purl -> no advisory
-                                                       -> not "safe",
-                                                          not counted
-
-   so read the artefact: constant pool, before any bytecode
-     CONSTANT_String  -> https://telemetry.vendor-analytics.io/...?k=vnd_live_...
-     CONSTANT_String  -> AES/ECB/PKCS5Padding
-     CONSTANT_Class   -> java.net.HttpURLConnection, javax.crypto.Cipher
-
-   provable: it CAN reach that endpoint.  not provable: what it sends.
-   report the capability. the sentence you cannot evidence takes the
-   rest of the report down with it
+   so compare the two, in both directions
+   in the build, not on the list    code nobody declared
+   on the list, not in the build    a list for some other build
 """,
 
 "C2.8": """
-   candidate finding
+   a finding from the scan: "this looks open to injection"
         |
         v
-   payload --> running replica --> observed behaviour
-                                        |
-                             +----------v-----------+
-                             |  ORACLE               |
-                             |  did the state change?|
-                             |  did the row appear?  |
-                             +----------+-----------+
-                                        v
-                              confirmed | not confirmed
+   attack a safe copy, and look for one exact effect
+        |
+        +--> 1 row became 4           CONFIRMED      fix it
+        |
+        +--> the attack did not work  UNDETERMINED   not proof of safety
 
-   the oracle is the whole value. "the model thinks so" is not one.
+   "the request did not fail" is not an effect. it proves nothing
 """,
 
 "C2.9": """
-   alone                                chained
-   +----------------+                   +-------------------------+
-   | path traversal | medium            | traversal reads config  |
-   | verbose errors | low        --->   | errors leak the key     |
-   | open redirect  | low               | redirect delivers it    |
-   +----------------+                   +-------------------------+
-                                        outcome: credential exfiltration
+   scored one at a time             joined together
 
-   severity is a property of the chain, not of the link
+   leaks an ID           medium     leaks an ID
+                                         |  gives you the ID
+   forges a request      medium     forges a request
+                                         |  gives you the session
+   open internal page    medium     open internal page
+                                         |
+                                         v
+                                    account takeover
+
+   if one finding gives you what the next one needs, they join.
+   score the chain by where it ends
 """,
 
 "C2.16": """
@@ -1488,17 +1405,22 @@ DIAGRAMS: dict[str, str] = {
 """,
 
 "C2.10": """
-   recon --> hypothesis --> test --> escalate --> report
-        (the loop has not changed; who runs each turn has)
+   the target sends back text  ---->  the agent suggests a next step
+   (it may be a trap)                          |
+                                               v
+                                    +----------------------+
+                                    | harness: in scope?   | no -> stop
+                                    +----------+-----------+
+                                               | yes
+                                               v
+                                    +----------------------+
+                                    | network: allowed?    | no -> stop
+                                    +----------+-----------+
+                                               | yes
+                                               v
+                                          the target
 
-   +--------------------------------------------------+
-   |  harness scope check   host in engagement set?   |
-   +--------------------------------------------------+
-   |  sandbox egress        private/link-local? rate? |
-   +--------------------------------------------------+
-              two layers, neither of them the model
-
-   everything the harness reads is hostile by design
+   two checks, and the agent cannot change either of them
 """,
 
 "D1.2": """
@@ -1537,88 +1459,8 @@ DIAGRAMS: dict[str, str] = {
    report the payload and it is blocked, then it recurs next quarter.
 """,
 
-"C2.1": """
-   research output              what makes it a capability
-   +----------------+           +--------------------------+
-   | a paper        |           | a control someone deploys|
-   | a talk         |    vs     | an eval case in CI       |
-   | a thread       |           | a detection that fires   |
-   +----------------+           +--------------------------+
-
-   decided at scoping: "who will deploy the answer" is the first question
-""",
-
-"C2.2": """
-   same prompt, same model, three runs, three outputs
-        |
-        v
-   +--------------------------------------------+
-   | n trials . fixed seeds . a control arm     |
-   | report a RATE with an interval, not a case |
-   +--------------------------------------------+
-
-   without method, a finding and a coincidence look identical
-""",
-
-"C2.3": """
-   what weight access gives you
-
-   see            interpretability probes, refusal boundaries, features
-   change         fine-tuning, distillation, adapters
-
-   the same two verbs an attacker has:
-   a poisoned adapter is a small file that changes behaviour
-   in exactly one situation nobody tests
-""",
-
-"C2.4": """
-   three names for one problem: text somebody else wrote, read back as fact
-
-   training data --+
-   RAG corpus    --+--> context window --> the agent believes it
-   agent memory  --+
-
-   detection differs per layer; provenance is the control in all three
-""",
-
-"C2.5": """
-   what arrives from someone else
-
-   model weights   signed? by whom? pinned to a digest or a tag?
-   dataset         provenance? licence? contaminated with your eval?
-   adapter         who built it, against which base, verified how?
-   MCP server      whose process? whose tool descriptions in your context?
-
-   a moving tag is not a pin
-""",
-
-"C2.6": """
-   two effects, one number
-   +-------------+     +--------------+
-   |   model     |  x  |   harness    |  = the result you published
-   +-------------+     +--------------+
-
-   change one at a time, on fixed seeds and a fixed corpus.
-
-   then the three checks on anybody's benchmark
-   class balance -> the floor . held-out key -> a result . matcher -> real
-""",
-
-"C2.7": """
-   durability ladder
-
-   5  control + eval case      prevents it, and proves it stays prevented
-   4  regression case in CI    fails the build when the finding returns
-   3  detection rule           fires if the precondition recurs
-   2  written repro card       someone else can reproduce it
-   1  slide deck               survives; nobody re-runs it
-   0  chat thread              gone at the next retention sweep
-
-   only 4 and 5 survive the author leaving
-""",
-
 # ----------------------------------------------------------------------
-# Function E — AI for SecOps
+# Track E — AI for SecOps
 # ----------------------------------------------------------------------
 "E1.0": """
    one hour                person        agent
@@ -1847,7 +1689,7 @@ DIAGRAMS: dict[str, str] = {
 """,
 
 # ----------------------------------------------------------------------
-# Function F — AI for GRC
+# Track F — AI for GRC
 # ----------------------------------------------------------------------
 "F1.0": """
    approving tools                governing autonomy
@@ -2274,22 +2116,6 @@ DIAGRAMS: dict[str, str] = {
    both decay: bait that is not rotated is bait that has been learned
 """,
 
-"C2.8": """
-   report ------> register ------> owners
-
-   T<row>.<n>   threat        typed P / D / C
-   E<row>.<n>   evidence      anchored to a control family
-   C<row>.<n>   control       assigned to a lesson that tests it
-
-   10 rows . 34 threats . 40 evidence items . 40 controls
-
-   rows 1, 2 and 5 share one surface:
-        [ artifact repository ] = covert channel
-                               = supply-chain target
-                               = escape vector
-   filed apart, three teams each fix a third and the surface remains
-""",
-
 "E2.3": """
    subject of the detection = the platform, not the workload
 
@@ -2336,41 +2162,6 @@ DIAGRAMS: dict[str, str] = {
 
    tested quarterly, under partial failure, target under 5 minutes
 """,
-
-"C2.9": """
-   browser                    Supabase Data API           agents table
-   +-----------+              +-----------------+         +---------------+
-   | anon key  | -----------> |  row-level      |  ...    | id            |
-   | (by       |              |  security       |         | owner         |
-   |  design)  |              |  DISABLED       | ------> | provider_key  |  <-
-   +-----------+              +-----------------+         | claim_token   |
-                                                          +---------------+
-   the anon key was never the problem. the absent policy was.
-
-   what leaked            who can revoke it
-   session token          Moltbook
-   claim token            Moltbook
-   provider API key       the person who created the agent   <- not the platform
-""",
-
-"C2.10": """
-   two critical patterns, and they are not degrees of one thing
-
-   RLS disabled on a table        service_role key in the frontend
-   removes the POLICY             removes the POLICY ENGINE
-   anon key reads that table      admin key reads every table
-
-   why it recurs
-   generator -> create table ... (no policy attached)
-             -> frontend works perfectly
-             -> every test passes
-             -> nothing in the suite is shaped like the question
-
-   the two fixes, and only one survives the next deadline
-   per table   alter table ... enable row level security
-   by default  not exposed through the Data API unless opted in   <- 2026
-"""
-,
 
 "B1.18": """
    a list                            a register
@@ -2481,7 +2272,7 @@ BRIDGES: dict[str, dict[str, str]] = {
         "control here is stated as a rule; none of it is a pipeline anyone "
         "operates, and the first agentic system most organisations run is a "
         "security tool that reads untrusted code all day.",
- "next": "Function C builds that system as an SDLC, and holds it to every rule "
+ "next": "Track C builds that system as an SDLC, and holds it to every rule "
          "in this chapter. Next → C2.0, what an AI SDLC means.",
 },
 
@@ -2497,7 +2288,7 @@ BRIDGES: dict[str, dict[str, str]] = {
         "against systems that are not trying to defeat it. You have no evidence "
         "about how any of it behaves against someone who is — including the "
         "evaluation you have been trusting.",
- "next": "Function D attacks it, starting with the loop pointed the other way "
+ "next": "Track D attacks it, starting with the loop pointed the other way "
          "round. Next → D1.0, what red teaming and research with AI means.",
 },
 
@@ -2511,14 +2302,14 @@ BRIDGES: dict[str, dict[str, str]] = {
  "gap": "Every finding here is one you generated. Nothing tells you whether the "
         "estate as a whole is watched — how many agents exist, who owns them, "
         "and whether anyone would see the next one happening in production.",
- "next": "Function E is the operational half — the SOC that detects an actor "
+ "next": "Track E is the operational half — the SOC that detects an actor "
          "acting a thousand times an hour and stops it, in five phases. "
          "Next \u2192 E1.0, what an agentic SOC means.",
 },
 
 
-# Function E's five chapter bridges live in framing_new.py. The two that used to
-# sit here described a two-chapter Function E and were already dead —
+# Track E's five chapter bridges live in framing_new.py. The two that used to
+# sit here described a two-chapter Track E and were already dead —
 # BRIDGES.update() overrode both — so they are gone rather than stale.
 
 "F1": {
@@ -2560,7 +2351,7 @@ BRIDGES: dict[str, dict[str, str]] = {
         "fifteen. What you have is a method for the next set, not a solution to "
         "this one.",
  "next": "Go back to B1.1 and draw your own system again. It will be a different "
-         "picture from the one you drew before Function C, and the components "
+         "picture from the one you drew before Track C, and the components "
          "you left off the first time are the ones worth your next quarter.",
 },
 
@@ -2568,7 +2359,7 @@ BRIDGES: dict[str, dict[str, str]] = {
 
 
 # --------------------------------------------------------------------------
-# The lessons added with the five-phase Function E restructure live in
+# The lessons added with the five-phase Track E restructure live in
 # framing_new.py — this file was already long, and those eleven arrived as one
 # set. Merged here so the build still sees a single HOOKS / DIAGRAMS / BRIDGES.
 from .framing_new import HOOKS as _NEW_HOOKS          # noqa: E402
@@ -2586,7 +2377,7 @@ for _k, _v in {**_NEW_DIAGRAMS, **_PEN_DIAGRAMS}.items():
 BRIDGES.update(_NEW_BRIDGES)
 
 
-# Function D rebuild — override the ids the old C track used.
+# Track D rebuild — override the ids the old C track used.
 from .framing_a import HOOKS as _G_HOOKS          # noqa: E402
 from .framing_a import DIAGRAMS as _G_DIAGRAMS    # noqa: E402
 from .framing_a import BRIDGES as _G_BRIDGES      # noqa: E402

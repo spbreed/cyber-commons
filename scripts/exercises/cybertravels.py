@@ -59,7 +59,7 @@ DOWNSTREAM = {
  "local filesystem": "Alex's laptop, when CyberTravels runs locally",
 }
 
-# The one picture. Every risk in Function B names a component from it.
+# The one picture. Every risk in Track B names a component from it.
 #
 # It is HTML rather than a line drawing on purpose. The reader has to hold
 # thirteen components at once here, and the *kind* of each one is what the rest
@@ -238,7 +238,7 @@ GROUNDING: dict[str, str] = {
 "A0.1": "All nine words are CyberTravels files: the loop in `runtime.py`, memory "
         "in `memory.py`, retrieval in `knowledge/retriever.py`, two MCP servers, "
         "A2A in `a2a/protocol.py`, and an orchestrator routing between four "
-        "agents. Function A is where you write each of them.",
+        "agents. Track A is where you write each of them.",
 "B1.0": "CyberTravels is the system. Everything after this lesson names one of its "
         "boxes.",
 "B1.1": "The generic names on this map have CyberTravels names too: ingress is "
@@ -476,33 +476,6 @@ GROUNDING: dict[str, str] = {
         "specific sentence that triggered it.",
 
 # ---- C2 · research -------------------------------------------------------
-"C2.1": "Research at CyberTravels is judged on how much of it becomes a control "
-        "somebody else operates — not on how interesting the finding was.",
-"C2.2": "“CyberTravels refunded a booking when I asked” is one attempt. The rate, "
-        "with an interval, is what changes when the provenance control ships and "
-        "what tells you the change was real.",
-"C2.3": "CyberTravels can run an open-weight model locally and probe it without "
-        "limit. So can an attacker. The asymmetry people expect here does not "
-        "exist, which is the argument for the commons.",
-"C2.4": "The vector store behind the RAG Advisor is a write surface. Anything "
-        "ingested once is read back as fact long after anyone remembers where it "
-        "came from. R12.",
-"C2.5": "The third-party MCP server, the model, the OCR library and the adapter "
-        "all arrived from somebody else, usually unsigned, usually pinned to a "
-        "tag that can move. R4.",
-"C2.6": "Change CyberTravels' model and its review harness in the same week and "
-        "CyberTravels has learned nothing about either.",
-"C2.7": "The finding about the refund path is worth what still protects "
-        "CyberTravels after the person who found it has left — which is a much "
-        "shorter list than the backlog.",
-"C2.8": "Read as a story about an AI lab it is a curiosity. Read as a list of "
-        "preconditions, eight of the nine are already true inside CyberTravels.",
-"C2.9": "A platform whose members were agents shipped its database key to every "
-        "browser and left row-level security off. CyberTravels' vector store and "
-        "CRM sit behind the same kind of API.",
-"C2.10": "The class behind Moltbook, and the one a generated scaffold at "
-         "CyberTravels lands in by default: a table with no row policy, and an "
-         "admin key in a frontend bundle.",
 
 # ---- E1 · the agentic SOC, detection -------------------------------------
 "E1.0": "CyberTravels' SOC was built for people. One hour of the Workflow Agent "
@@ -670,7 +643,7 @@ GROUNDING: dict[str, str] = {
 }
 
 
-# The lessons added with the five-phase Function E restructure — see
+# The lessons added with the five-phase Track E restructure — see
 # about_new.py, kept separate for the same reason framing_new.py is.
 from .about_new import CYBERTRAVELS as _NEW      # noqa: E402
 for _k, _v in _NEW.items():
@@ -679,7 +652,7 @@ for _k, _v in _NEW.items():
 
 
 
-# Function D rebuild.
+# Track D rebuild.
 from .framing_d import GROUNDING as _C_GROUND  # noqa: E402
 GROUNDING.update(_C_GROUND)
 
@@ -694,7 +667,7 @@ GROUNDING.update({
          "the picture you are about to make true on your own machine.",
  "A1.1": "The loop is `cybertravels/runtime.py`. `execute_tool` is the line "
          "where the model stops proposing and CyberTravels' own code starts "
-         "deciding — every control in Function B attaches to it.",
+         "deciding — every control in Track B attaches to it.",
  "A1.2": "CyberTravels has two resource servers: `mcp/internal_server.py` for "
          "bookings and payments, and `mcp/vendor_server.py`, which is a travel "
          "vendor's process running on CyberTravels' host.",
@@ -719,7 +692,7 @@ GROUNDING.update({
          "anybody adding a trace, and the first disputed cancellation is where "
          "that is discovered.",
  "A2.1": "`cybertravels/observability.py`. Every span carries the trace id that "
-         "joins it to the audit row, which is the join Function E's detections "
+         "joins it to the audit row, which is the join Track E's detections "
          "are written against.",
  "A2.2": "CyberTravels' audit table is append-only and every row carries the "
          "`human => agent` chain. The fourth question — what motivated the "
@@ -734,12 +707,12 @@ GROUNDING.update({
           "leaving the traveller holding two.",
 
  "A2.5": "The same CyberTravels architecture from A1.0, re-read by somebody who "
-         "wants it to fail. Every row in that table is a lesson in Function B, "
+         "wants it to fail. Every row in that table is a lesson in Track B, "
          "by id.",
 })
 
 
-# ------------------------------------------------- Function B, rewired to G
+# ------------------------------------------------- Track B, rewired to G
 # These lessons no longer describe a system — they change the one the reader
 # built. The grounding line names the file their checkpoint contains and the
 # lesson that put it there, so "add the control" is a diff rather than advice.
@@ -873,8 +846,8 @@ GROUNDING.update({
 })
 
 
-# ---------------------------------------- Function C, rewired onto the tree
-# Function B added controls to the product. Function C adds the pipeline that
+# ---------------------------------------- Track C, rewired onto the tree
+# Track B added controls to the product. Track C adds the pipeline that
 # reviews it — `cybertravels/appsec/`, one stage per lesson — and every lesson
 # runs against the real corpus in `tools/` and `agents/` rather than a fixture.
 # Which is why the grounding lines below can name a row of LABELS.md: these
@@ -990,7 +963,7 @@ GROUNDING.update({
           "between them and a slice holding one of the pair cannot show it. "
           "`slice_ratio()` is the Day 2 number: a stage that claims to cut "
           "context and hands over 90% of the file is a stage nobody measured.",
- "C2.18": "`appsec/attest.py` binds every control claim in Functions A and B "
+ "C2.18": "`appsec/attest.py` binds every control claim in Tracks A and B "
           "to one `deployment_id`, with an evidence URI a PASS cannot be "
           "issued without. Two controls are **capped at PARTIAL** and will "
           "raise if you try to pass them — sandbox egress is enforced outside "
@@ -1005,7 +978,7 @@ GROUNDING.update({
 })
 
 
-# ----------------------------------------- Function D, rewired onto the tree
+# ----------------------------------------- Track D, rewired onto the tree
 # B built the pipeline that reviews CyberTravels. C attacks the running system
 # — and the first thing it builds is not an attack, it is the arithmetic that
 # decides whether an attack result means anything. `cybertravels/redteam/`.
@@ -1090,7 +1063,7 @@ GROUNDING.update({
 })
 
 
-# ----------------------------------------- Function E, rewired onto the tree
+# ----------------------------------------- Track E, rewired onto the tree
 # D1.11 said a finding ends in a control the SOC runs. `cybertravels/soc/` is
 # where that lands, and it imports from `cybertravels/redteam/` rather than
 # restating it — two teams computing the same number separately is how they
@@ -1256,8 +1229,8 @@ GROUNDING.update({
 })
 
 
-# ----------------------------------------- Function F, rewired onto the tree
-# `cybertravels/governance/` measures the controls Functions A to E actually
+# ----------------------------------------- Track F, rewired onto the tree
+# `cybertravels/governance/` measures the controls Tracks A to E actually
 # built, by calling them. A register that asserts is a register; one that
 # imports the thing it is asserting about is evidence.
 GROUNDING.update({
@@ -1330,7 +1303,7 @@ GROUNDING.update({
           "holding. `delivered()` goes and looks. Both sides agreed every one "
           "of these in a meeting and neither had a deliverable, which is why "
           "the artefact column exists rather than a status column.",
- "F1.13": "The number. `measure()` walks the controls Functions A to E built "
+ "F1.13": "The number. `measure()` walks the controls Tracks A to E built "
           "and calls each one — B2.1's approvers, B3.1's default-deny, B3.2's "
           "empty environment, B3.9's expiry, C2.3's five findings, D1.9's "
           "coverage, E1.1's matrix. Add a credential to "

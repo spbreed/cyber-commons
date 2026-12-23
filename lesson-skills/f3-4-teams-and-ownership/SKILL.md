@@ -15,7 +15,7 @@ metadata:
 
 # F3.4 — Teams and ownership
 
-Ask five people who owns agent identity and you will get five answers, all sincere. Org design is what converts that into one name per thing, which is the precondition for every control in Function F.
+Ask five people who owns agent identity and you will get five answers, all sincere. Org design is what converts that into one name per thing, which is the precondition for every control in Track F.
 
 ## When to use this
 

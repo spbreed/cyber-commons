@@ -15,7 +15,7 @@ metadata:
 
 # C2.6 — A safe copy to test in
 
-Change the model and the harness at the same time and you have learned nothing about either. Separating those two effects is the whole job — and it is also how you read somebody else's published number without being misled by it.
+To prove a bug is real you have to attack it, and some attacks destroy things. Try that in staging and you learn what staging shares with production: the login system, a message queue, the person on call. You need a copy of the application that you are allowed to break and then throw away.
 
 ## When to use this
 

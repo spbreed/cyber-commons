@@ -34,7 +34,7 @@ from __future__ import annotations
 # lesson id -> [(what to measure, denominator or target), ...]
 METRICS: dict[str, list[tuple[str, str]]] = {
 
-# ---------------------------------------------------------------- Function A
+# ---------------------------------------------------------------- Track A
 "A0.1": [("the nine words you can point at in cybertravels/ — a file, not a definition", "count, out of 9; target 9")],
 "A1.0": [("edges marked as a trust boundary", "count, against total edges on the map")],
 "A1.1": [("runs the verifier rejected", "count per batch; zero means the verifier is not independent, not that the loop is perfect")],
@@ -60,7 +60,7 @@ METRICS: dict[str, list[tuple[str, str]]] = {
          ("judge agreement with ground truth", "rate over the labelled subset, with false passes and false fails")],
 "A2.5": [("blast radius", "objects reachable, the subset writable, and the irreversible actions among them")],
 
-# ---------------------------------------------------------------- Function B
+# ---------------------------------------------------------------- Track B
 "B1.0": [("nothing is computed here", "the chapter produces the component map every later count is taken against")],
 "B1.1": [("trust-boundary crossings", "count, computed from the levels so it moves when the architecture does")],
 "B1.2": [("tool calls whose selecting text came from a trusted origin", "share of tool calls")],
@@ -117,7 +117,7 @@ METRICS: dict[str, list[tuple[str, str]]] = {
 "B3.11": [("developer agents with confinement applied", "share of developer agents"),
           ("credentials still reachable from inside the workspace", "count; target zero")],
 
-# ---------------------------------------------------------------- Function C
+# ---------------------------------------------------------------- Track C
 "C2.0": [("nothing is computed here", "the output is the order the stages run in, which is what makes their numbers comparable")],
 "C2.1": [("agreement between the verifier and held-out ground truth", "rate"),
          ("loops stopped by budget rather than by success", "count")],
@@ -153,7 +153,7 @@ METRICS: dict[str, list[tuple[str, str]]] = {
           ("claims with no attestation behind them", "count")],
 "C2.19": [("a harness's accuracy on your key", "rate — not its accuracy on its own key, which does not transfer")],
 
-# ---------------------------------------------------------------- Function D
+# ---------------------------------------------------------------- Track D
 "D1.0": [("nothing is computed here", "every lesson after it reports a rate with a denominator and ends in a deployable control")],
 "D1.1": [("components with a pinned digest", "share of what the pipeline pulls at train or deploy time")],
 "D1.2": [("ingested records with a verifiable origin", "share of records; the rest are the route a payload rides in on")],
@@ -170,7 +170,7 @@ METRICS: dict[str, list[tuple[str, str]]] = {
 "D1.10": [("runs that reproduce identically", "share of runs; one you cannot reproduce is a story")],
 "D1.11": [("findings leaving with all three artefacts — control, owner, eval case", "share of findings; any missing one is a promise")],
 
-# ---------------------------------------------------------------- Function E
+# ---------------------------------------------------------------- Track E
 "E1.0": [("the five intervals themselves", "discover, detect, understand, contain, recover — in minutes; every later lesson moves one")],
 "E1.1": [("ordinary agent actions seen by no sensor class at all", "four of nine on the sample; an architecture finding, not a tuning backlog")],
 "E1.2": [("time between a behaviour change and its detection", "minutes"),
@@ -213,7 +213,7 @@ METRICS: dict[str, list[tuple[str, str]]] = {
          ("indicators no policy change can fix", "count, named as engineering items")],
 "E5.6": [("hours from awareness to a disclosure decision", "hours, against the deadline; containing in an hour buys none of it back")],
 
-# ---------------------------------------------------------------- Function F
+# ---------------------------------------------------------------- Track F
 "F1.0": [("trustworthy-AI properties with a named owner", "count out of seven; security owns one outright")],
 "F1.1": [("the unit itself — a key control indicator", "a computation, a denominator and a target; everything else in this function produces, feeds or reports one")],
 "F1.2": [("the inventory", "the denominator for every other indicator; a share whose denominator is unknown is a count wearing a percentage sign")],

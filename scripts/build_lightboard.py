@@ -583,8 +583,8 @@ def read_aloud_problems(lines: list[str]) -> list[str]:
 def overview_script(fid: str, title: str, counts: dict) -> str:
     """One recording per course guide, made with that guide open on screen.
 
-    It walks the page in the order the page runs — cover, overview, highlights,
-    what you will learn, curriculum, then where to start — and each stage
+    It walks the page in the order the page runs — cover, overview, what you
+    will learn, chapters, then back to the start button — and each stage
     direction says where to scroll and what to point at. The earlier version
     followed the shape of a lesson script instead (why, what you do, what comes
     out), which meant the narration and the page showed the same material in
@@ -625,7 +625,7 @@ def overview_script(fid: str, title: str, counts: dict) -> str:
          *O["what"])
 
     beat("4 · THE NUMBERS",
-         "Scroll to Highlights. Touch each big number as you say it.",
+         "Scroll back to the line under the title. Point at each number as you say it.",
          f"There are {n_les} lessons, in {n_ch} {chap_word}.",
          f"You run {P['skills']} skills on your own computer.",
          f"Reading the lessons takes about {P['minutes']} minutes. "
@@ -643,14 +643,14 @@ def overview_script(fid: str, title: str, counts: dict) -> str:
             f"{cid} has {n} {'lesson' if n == 1 else 'lessons'}. "
             f"{O['chapters'][cid]}")
     beat("6 · THE CHAPTERS",
-         "Scroll to Curriculum. Point at each chapter card as you name it.",
+         "Scroll to Chapters. Point at each chapter as you name it.",
          f"There {'is' if n_ch == 1 else 'are'} {n_ch} {chap_word}.",
          *chap_lines)
 
     beat("7 · WHERE TO START",
-         "Scroll to the end and point at the start button.",
+         "Scroll back to the top and point at the start button.",
          O["start"],
-         "You can save this guide as a PDF. Use the buttons at the top.")
+         "You can save this guide as a PDF. Use the button at the top.")
 
     problems = read_aloud_problems([t for _, k, t in rows if k == "say"])
     if problems:
@@ -730,11 +730,11 @@ built an agent:
 |---|---|---|
 | 1 | **A1.0** | the front door — what an agent is, and that you are about to build one |
 | 2 | **A0.0** | the commons itself: the six functions, which one is your chair, and your machine |
-| 3 | **B1.0** | Function B, and CyberTravels read adversarially. The one that has to land |
-| 4 | **C2.0** | Function C — the AI SDLC |
-| 5 | **D1.0** | Function D — red teaming agents, not models |
-| 6 | **E1.0** | Function E — the SOC |
-| 7 | **F1.0** | Function F — governance |
+| 3 | **B1.0** | Track B, and CyberTravels read adversarially. The one that has to land |
+| 4 | **C2.0** | Track C — the AI SDLC |
+| 5 | **D1.0** | Track D — red teaming agents, not models |
+| 6 | **E1.0** | Track E — the SOC |
+| 7 | **F1.0** | Track F — governance |
 
 Say the ground rules once, in those {n_orient}, and never again. Every lesson after
 them assumes you said it.

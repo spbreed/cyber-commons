@@ -68,6 +68,7 @@ Rules, each one here because breaking it made a lesson worse:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -137,13 +138,15 @@ PART_SOURCE = {
 # lists the template's sections in bold ("<strong>What you just proved</strong>")
 # and, once it stopped rendering that section, `>What you just proved<` found
 # the list item and reported the page as carrying a section it does not.
-# What a Function A lab page folds, per declared part, by the fold's heading.
-LAB_FOLD = {
-    "idea":        "The idea",
-    "riskcontrol": "Risk and control",
-    "days":        "Day 0, 1 and 2",
-    "turn":        "Your turn",
-    "bridge":      "Where this leaves you",
+# What a lab page shows, per declared part, in the order it is read.
+LAB_PARTS = {
+    "why":         "<h2>Why it matters</h2>",
+    "riskcontrol": '<dl class="rc">',
+    "lab":         "<h2>Try it</h2>",
+    "idea":        "<h2>The idea</h2>",
+    "days":        '<h2 id="measure">',
+    "turn":        "<h2>Your turn</h2>",
+    "bridge":      "<h2>Where this leaves you</h2>",
 }
 
 PAGE_MARK = {
@@ -222,13 +225,39 @@ def check_anchor(sid, fn, page, problems, seen_anchors):
 
 
 
+def duplicate_keys() -> list[str]:
+    """A dict key written twice in a source module.
+
+    Python keeps the last one and says nothing. Ten lessons (C2.1-C2.10)
+    published an opening and a diagram about some other topic this way: the
+    right text was in framing.py all along, hidden by a later entry with the
+    same id, and every other gate passed because a hook was present.
+    """
+    found = []
+    for path in sorted((Path(__file__).parent / "exercises").glob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Dict):
+                continue
+            seen: dict[object, int] = {}
+            for key in node.keys:
+                if not isinstance(key, ast.Constant):
+                    continue
+                if key.value in seen:
+                    found.append(
+                        f"scripts/exercises/{path.name}:{key.lineno}: "
+                        f"{key.value!r} is already set on line "
+                        f"{seen[key.value]}, and only the later one is used")
+                seen[key.value] = key.lineno
+    return found
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit non-zero on failure")
     a = ap.parse_args()
 
-    problems, happy_path_only, total = [], [], 0
+    problems, happy_path_only, total = duplicate_keys(), [], 0
     # Which lessons are off the full template, and which sections they drop.
     # Printed rather than enforced: the point is that every deviation is
     # visible in one place, so a section quietly disappearing from a hundred
@@ -315,10 +344,10 @@ def main() -> int:
         page_f = PAGES / f"{sid}.html"
         if has_lab(sid):
             # Function A is read on its hands-on lab page, where the steps run
-            # in the browser and the lesson's own parts are folded beneath them
+            # in the browser and the lesson's own parts sit around them
             # (build_lab.py, from build_site.lab_sections). Its contract there:
-            # the skill is offered, the idea is present, and every part the
-            # lesson declares is folded on the page, by its fold's heading.
+            # the skill is offered, and every part the lesson declares is on
+            # the page, open and in order.
             page_f = ROOT / "site" / "lab" / f"{sid}.html"
             if not page_f.is_file():
                 problems.append(f"{sid}: lab page not built — run build_lab.py")
@@ -328,14 +357,26 @@ def main() -> int:
             if name not in page or f"scripts/lesson.py {sid}" not in page:
                 problems.append(f"{sid}: no skill: the lab page does not offer "
                                 f"{name} and `scripts/lesson.py {sid}`")
-            if page.count('<details class="lfold">') != 1:
-                problems.append(f"{sid}: the lab page should fold the lesson "
-                                f"into one Full walkthrough")
-            for part, head in LAB_FOLD.items():
-                if part == "idea" or part in parts:
-                    if f"<h4>{head}</h4>" not in page:
-                        problems.append(f"{sid}: the walkthrough has no "
-                                        f"\"{head}\" section")
+            # Every part the lesson declares is on the page, once, and in the
+            # order it is read: why and the risk before the lab, the idea
+            # after it. Only the longer walkthrough may be folded, so a part
+            # that slipped inside that fold is a part most readers never see.
+            fold = page.find('<details class="lfold"')
+            end = page.find("</details>", fold) if fold >= 0 else -1
+            at = []
+            for part, mark in LAB_PARTS.items():
+                if part not in ("why", "lab", "idea") and part not in parts:
+                    continue
+                n = page.count(mark)
+                if n != 1:
+                    problems.append(f"{sid}: the lab page shows its "
+                                    f"\"{part}\" part {n} times, wanted once")
+                    continue
+                at.append(page.find(mark))
+                if fold < at[-1] < end:
+                    problems.append(f"{sid}: the \"{part}\" part is inside the fold")
+            if at != sorted(at):
+                problems.append(f"{sid}: the lab page's parts are out of order")
             if last and track not in BRIDGES:
                 problems.append(f"{sid}: last lesson of {track} with no chapter bridge")
             check_anchor(sid, fn, page, problems, seen_anchors)

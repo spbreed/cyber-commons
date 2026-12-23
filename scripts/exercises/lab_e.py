@@ -1,4 +1,4 @@
-"""Function E as a hands-on lab: the agentic SOC, one stage per lesson.
+"""Track E as a hands-on lab: the agentic SOC, one stage per lesson.
 
 Same contract as `lab_a.py`. Each lab drives the module its lesson adds under
 `cybertravels/soc/`, the way `cybertravels/tests/smoke_test.py` does. Four

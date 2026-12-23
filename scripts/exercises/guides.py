@@ -1,6 +1,6 @@
-"""Course-guide narrative for Functions B to F — the teaching notes only.
+"""Course-guide narrative for Tracks B to F — the teaching notes only.
 
-**How this differs from `guide_a.py`, and why it has to.** Function A has
+**How this differs from `guide_a.py`, and why it has to.** Track A has
 sixteen lessons and its guide carries a hand-verified expected output for every
 one, because every one was run and the printed result copied down. B to F are
 133 lessons. Hand-verifying 133 outputs is not something this file can honestly
@@ -22,19 +22,19 @@ So the split is different, and the pages say so:
   cannot drift away from the skill the way a transcription would.
 
 `who`, `day0`, `day1` and `day2` are not here either: `days.FUNCTION_DAYS`
-already holds them per function and the lesson pages render them, so repeating
+already holds them per track and the lesson pages render them, so repeating
 them would be a second copy to correct.
 
-The taught duration is derived rather than typed. Function A is sixteen lessons
+The taught duration is derived rather than typed. Track A is sixteen lessons
 in about four hours, which is the only measured pace this curriculum has; every
 other function states its own estimate at that pace and prints the derivation,
 because a guide that asserts "about nine hours" with no arithmetic behind it is
 a number a reader cannot check.
 """
 
-# ---------------------------------------------------------------- per function
+# ---------------------------------------------------------------- per track
 #
-# `board`  — the one sentence to hold for the whole function, as A has.
+# `board`  — the one sentence to hold for the whole track, as A has.
 # `framing`— the opening module: the idea the rest hangs off, for a reader who
 #            has nobody at the front of a room to say it.
 # `solo` / `room` — how to work through it, per reader.
@@ -49,7 +49,7 @@ FUNCTIONS = {
  "board": "Name the risk before you choose the control",
  "entry": "B1.0",
  "framing": [
-  "Function A built the platform. **This function is the one that asks what "
+  "Track A built the platform. **This track is the one that asks what "
   "can go wrong with it**, and it spends its whole first chapter — twenty "
   "lessons — doing nothing but naming risks against components you already "
   "wrote. That order is the argument: a control chosen before the risk is "
@@ -65,7 +65,7 @@ FUNCTIONS = {
   "B2–B3 the reassuring one**. B1.18's register is a scorecard with a column "
   "for the owning control, and most of that column is empty when you first "
   "fill it in. The empty cells are the backlog, in the same units as "
-  "everything else — that is what makes this function usable rather than "
+  "everything else — that is what makes this track usable rather than "
   "alarming.",
  ],
  "solo": "Do B1 in order but do not try to do it in one sitting — twenty "
@@ -112,7 +112,7 @@ FUNCTIONS = {
   ("Reaching for a control in the middle of B1",
    "Write it in the parking lot and carry on. The control index is B1.19 and "
    "it is better for having been earned.",
-   "This is the single most common interruption in this function. A visible "
+   "This is the single most common interruption in this track. A visible "
    "parking lot is what keeps B1 on time."),
   ("Reading B2 as \"identity solves it\"",
    "B3 exists because identity gets defeated. The two chapters are layers, "
@@ -170,7 +170,7 @@ FUNCTIONS = {
   "B1": {
    "intro":
     "Twenty lessons, each one risk, each attached to a component you built in "
-    "Function A. The chapter is front-loaded on purpose: B1.0 says what "
+    "Track A. The chapter is front-loaded on purpose: B1.0 says what "
     "securing an architecture means and B1.1 draws the reference architecture, "
     "and everything from B1.2 to B1.17 hangs off that drawing.\n\n"
     "**B1.18 and B1.19 are not optional.** The register turns eighteen "
@@ -217,7 +217,7 @@ FUNCTIONS = {
  "entry": "C2.0",
  "framing": [
   "**One chapter, twenty lessons, one pipeline built end to end.** C2.0 splits "
-  "it the way the function is organised: what runs *before* a deploy, and what "
+  "it the way the track is organised: what runs *before* a deploy, and what "
   "runs *after*. Everything else is one stage of that pipeline, in the order "
   "it runs.",
   "The spine is: threat model from what the estate already knows → "
@@ -237,7 +237,7 @@ FUNCTIONS = {
          "and C2.4's deduplication is meaningless before C2.3 has produced "
          "duplicates. The two Bonus lessons (C2.14, C2.19) can be read at any "
          "point.",
- "room": "This is the function that works best with one shared screen and the "
+ "room": "This is the track that works best with one shared screen and the "
          "pipeline drawn across a whiteboard, one stage added per lesson, "
          "because the value is the shape of the whole thing rather than any "
          "single stage.",
@@ -324,7 +324,7 @@ FUNCTIONS = {
  "chapters": {
   "C2": {
    "intro":
-    "One chapter and the whole function. Twenty lessons in pipeline order, "
+    "One chapter and the whole track. Twenty lessons in pipeline order, "
     "from the threat model to the attestation, with the before-deploy and "
     "after-deploy split named in C2.0 and held for the rest.\n\n"
     "Two of the twenty are marked **Bonus** — C2.14 on the controls an "
@@ -345,22 +345,22 @@ FUNCTIONS = {
   "**One red-team lifecycle, twelve lessons, start to finish.** Not a catalogue "
   "of attacks — a single engagement run end to end, from the ingestion path "
   "through to the governance record it leaves behind.",
-  "The thing that makes this function different from the usual red-team "
+  "The thing that makes this track different from the usual red-team "
   "material is D1.0's subject: **non-deterministic threat simulation**. An "
   "attack that works once against a model is not a finding. Most of this "
-  "function is about the arithmetic of that — rates with intervals, seed "
+  "track is about the arithmetic of that — rates with intervals, seed "
   "spread beside the rate, floors, and what a swarm does to a triage queue "
   "that was built for individual alerts.",
   "The second half turns around. D1.4 onwards is the defender's side of the "
   "same lifecycle: telemetry, high-concurrency detection, triaging the swarm, "
   "deception and threshold failures, machine-speed containment, forensic "
   "replay, and the compliance record. **Red and blue are the same twelve "
-  "lessons read from two ends**, which is why the function is one chapter.",
+  "lessons read from two ends**, which is why the track is one chapter.",
  ],
  "solo": "Twelve lessons in order, and do not skip the arithmetic ones (D1.3, "
-         "D1.7). They are the reason the findings in this function are "
+         "D1.7). They are the reason the findings in this track are "
          "reportable.",
- "room": "The shortest function in the curriculum and the one that fits a "
+ "room": "The shortest track in the curriculum and the one that fits a "
          "single session most comfortably. Run it as one engagement with the "
          "room as the team.",
  "short": "D1.0, D1.2, D1.3, D1.7 and D1.9 — the framing, the weaponised "
@@ -392,10 +392,10 @@ FUNCTIONS = {
   ("Letting the swarm lessons become a discussion about model capability",
    "D1.5 and D1.6 are about concurrency and detection engineering. The "
    "capability question belongs in D1.3.",
-   "Park it. This is the most common derail in this function."),
+   "Park it. This is the most common derail in this track."),
   ("Skipping D1.11 because the engagement is over",
    "The institutional record is what makes the next engagement cheaper, and "
-   "it is the only lesson in the function that an auditor will read.",
+   "it is the only lesson in the track that an auditor will read.",
    ""),
   ("Running offensive tooling outside a replica",
    "C2.14 and D1.8 both cover the controls. An engagement against something "
@@ -424,7 +424,7 @@ FUNCTIONS = {
   ("Containment at machine speed: what does a fleet revocation leave behind?",
    "Tokens already issued, and evidence the stop itself destroyed"),
   ("Who reads the output of D1.11?",
-   "An auditor — it is the only lesson in the function written for one"),
+   "An auditor — it is the only lesson in the track written for one"),
  ],
  "handover": [
   ("The detections you wrote", "E2.2",
@@ -458,7 +458,7 @@ FUNCTIONS = {
  "entry": "E1.0",
  "framing": [
   "**Five chapters that are five intervals of one clock.** E1.0 sets it up and "
-  "every lesson in the function is anchored back to it: discover, detect, "
+  "every lesson in the track is anchored back to it: discover, detect, "
   "understand, respond, recover. Each chapter shortens one interval, and the "
   "anchor line on every page says which.",
   "The agent-shaped problem runs through all five. A sensor estate built for "
@@ -473,12 +473,12 @@ FUNCTIONS = {
   "the actor turns out to be an agent rather than a person.",
  ],
  "solo": "Chapter by chapter, in order, and re-read E1.0 before each one — the "
-         "anchor on every page refers back to it and the function stops "
+         "anchor on every page refers back to it and the track stops "
          "cohering if the clock is not in mind. E3 is the longest chapter and "
          "splits naturally after E3.4.",
  "room": "Put the five intervals on the board on the first slide and mark "
          "which one each lesson shortens. A room that loses the clock reads "
-         "this function as thirty-one separate detections.",
+         "this track as thirty-one separate detections.",
  "short": "E1.0 and E1.1, then E2.1 and E2.2, E3.1 and E3.4, E4.3 and E4.4, "
           "and E5.2. That is one lesson or two per interval and the clock "
           "still closes.",
@@ -504,7 +504,7 @@ FUNCTIONS = {
    ["E5.2", "E5.4"], "A control, and the indicators the fix moved"),
  ],
  "pitfalls": [
-  ("Reading the function as thirty-one detections",
+  ("Reading the track as thirty-one detections",
    "It is five intervals. The anchor line on every page names which one, and "
    "E1.0 is the lesson that makes the rest add up.",
    "Keep the five intervals visible for the whole session."),
@@ -562,12 +562,12 @@ FUNCTIONS = {
  "chapters": {
   "E1": {
    "intro":
-    "Four lessons. E1.0 sets up the clock the whole function is anchored to, "
+    "Four lessons. E1.0 sets up the clock the whole track is anchored to, "
     "and the other three are the discover interval: what an EDR, DLP, CSPM or "
     "CNAPP estate actually sees when the actor is an agent, what drift does to "
     "a control that was signed off against behaviour that no longer exists, "
     "and how to find the agents nobody registered.\n\n"
-    "**E1.0 is the most load-bearing lesson in Function E.** Every later page "
+    "**E1.0 is the most load-bearing lesson in Track E.** Every later page "
     "carries an anchor line back to it.",
    "teach":
     "Do not shorten E1.0. The anchors on the other thirty pages stop meaning "
@@ -588,7 +588,7 @@ FUNCTIONS = {
   },
   "E3": {
    "intro":
-    "Ten lessons, the longest chapter in the function, on the understand "
+    "Ten lessons, the longest chapter in the track, on the understand "
     "interval. It splits cleanly: **E3.1–E3.4** are the operator's shift — "
     "going from an alert queue to running a loop, bounding what the "
     "investigating agent may touch, the context that makes triage work, and "
@@ -621,7 +621,7 @@ FUNCTIONS = {
     "belongs in, re-measuring the indicators the incident moved, proposing the "
     "policy change and saying what it does not fix, and the regulatory clock — "
     "which starts at **awareness**, not confirmation.\n\n"
-    "E5.6 is where Function E hands over to Function F, and the awareness "
+    "E5.6 is where Track E hands over to Track F, and the awareness "
     "point is the one that surprises people.",
    "teach": "",
   },
@@ -636,7 +636,7 @@ FUNCTIONS = {
   "programme.** F1 turns framework controls into indicators somebody can "
   "compute. F2 maps those outward to the regulations that apply. F3 is the "
   "CISO office — sequencing, org design, metrics, and how to say no.",
-  "F1.1 is the hinge of the whole function and every F page anchors back to "
+  "F1.1 is the hinge of the whole track and every F page anchors back to "
   "it: **from framework control to key control indicator**. A control in a "
   "framework is a sentence. An indicator is a number with a date on it, "
   "computed from an artefact, which is the only form in which a control "
@@ -651,7 +651,7 @@ FUNCTIONS = {
          "other pages refer to it. F2 reads as reference material and can be "
          "taken by the regimes that apply to you. F3 is the one to read last "
          "and twice.",
- "room": "The function most likely to have a mixed room — risk, audit, legal "
+ "room": "The track most likely to have a mixed room — risk, audit, legal "
          "and engineering. F1.10's stakeholder map is worth doing early rather "
          "than in sequence, because it tells the room who owns what before "
          "they argue about it.",
@@ -784,7 +784,7 @@ FUNCTIONS = {
 
 # ------------------------------------------------------------------ the index
 #
-# The guide index page. One line per function saying who it is for in the
+# The guide index page. One line per track saying who it is for in the
 # fewest words that are still true; the long version is in days.FUNCTION_DAYS
 # and the generator renders it from there.
 
@@ -928,7 +928,7 @@ INTRO = {
 # One recording per course guide: what the function is for, before anybody
 # commits several hours to it. The substance comes from `days.FUNCTION_DAYS`
 # and the narrative above, so an overview cannot describe a function that has
-# changed. These two lines per function are the only part written here.
+# changed. These two lines per track are the only part written here.
 
 # Written to be read aloud, by somebody who has not rehearsed it. That is a
 # different job from writing for a page, and the first version of these did the
@@ -956,10 +956,10 @@ OVERVIEW = {
 
 "A": {
  "who": [
-  "This is Function A. It is called Getting Started, Building Agentic AI.",
+  "This is Track A. It is called Build an Agentic System.",
   "It is for everyone, whatever your job.",
   "You do not need a security background. It helps if you can read a little Python.",
-  "Do this one first. The other five functions are all about the system you build here.",
+  "Do this one first. The other five tracks are all about the system you build here.",
  ],
  "problem": [
   "An agent is a program that does things, not just a program that answers.",
@@ -989,14 +989,14 @@ OVERVIEW = {
 
 "B": {
  "who": [
-  "This is Function B. It is called Securing AI Architectures.",
+  "This is Track B. It is called Architecture and Infrastructure Security.",
   "It is for security architects, and for the engineers who build agent features.",
   "If you have ever been asked whether something is safe to ship, this is for you.",
  ],
  "problem": [
   "Before you pick any control, you need to know what can go wrong, and where.",
   "If you pick controls first, you tend to buy the ones that are easy to buy.",
-  "This function gives you the full list of risks. It ties each one to the part of the system it hits.",
+  "This track gives you the full list of risks. It ties each one to the part of the system it hits.",
  ],
  "what": [
   "So you start by drawing the architecture.",
@@ -1019,7 +1019,7 @@ OVERVIEW = {
 
 "C": {
  "who": [
-  "This is Function C. It is called Application Security with an AI SDLC.",
+  "This is Track C. It is called Application Security and the AI SDLC.",
   "It is for application security engineers, code reviewers and penetration testers.",
   "You already run a security check on every release. Now you have to keep up with code that an agent wrote.",
  ],
@@ -1043,14 +1043,14 @@ OVERVIEW = {
   "Hold back a fix until it shows evidence that it works.",
  ],
  "chapters": {
-  "C2": "The whole function is this one chapter. It follows the pipeline in order, from the threat model to the final fix. Two of the lessons are bonus lessons.",
+  "C2": "The whole track is this one chapter. It follows the pipeline in order, from the threat model to the final fix. Two of the lessons are bonus lessons.",
  },
  "start": "Start at C2.0.",
 },
 
 "D": {
  "who": [
-  "This is Function D. It is called Agentic Evaluation and Red Teaming.",
+  "This is Track D. It is called Offensive Security and Evaluation.",
   "It is for red team operators and AI security researchers. It is also for the defenders who receive what they find.",
   "What changes is what counts as a finding. It has to happen again. It is not enough that it worked once.",
  ],
@@ -1079,9 +1079,9 @@ OVERVIEW = {
 
 "E": {
  "who": [
-  "This is Function E. It is called The Agentic SOC.",
+  "This is Track E. It is called Security Operations.",
   "SOC means security operations centre. It is the team that watches for attacks.",
-  "This function is for analysts, detection engineers, incident responders and threat hunters.",
+  "This track is for analysts, detection engineers, incident responders and threat hunters.",
   "Your SOC now has agents in it, and agents to watch. What changes is the analyst's job. You direct a loop. You stop reading alerts one at a time.",
  ],
  "problem": [
@@ -1107,12 +1107,12 @@ OVERVIEW = {
   "E4": "Respond. Contain an attack, and decide who is allowed to stop it.",
   "E5": "Recover. Find the root cause, and fix it for good.",
  },
- "start": "Start at E1.0. It sets up the clock that the rest of the function uses.",
+ "start": "Start at E1.0. It sets up the clock that the rest of the track uses.",
 },
 
 "F": {
  "who": [
-  "This is Function F. It is called AI Governance for Agentic Systems.",
+  "This is Track F. It is called Governance, Risk and Compliance.",
   "It is for risk and compliance teams, control owners, privacy engineers and the CISO office.",
   "It is for anyone who has to answer for the system, rather than build it.",
   "What changes is what you hand over. It is a number that someone can check, with a date on it. It is no longer just a sentence saying a control exists.",
@@ -1140,6 +1140,6 @@ OVERVIEW = {
   "F2": "Build the platform. Map your controls to the rules that apply.",
   "F3": "Run the programme. Report to leaders, set priorities, and say yes or no with conditions.",
  },
- "start": "Start at F1.0. Lesson F1.1 is the one the rest of the function builds on.",
+ "start": "Start at F1.0. Lesson F1.1 is the one the rest of the track builds on.",
 },
 }

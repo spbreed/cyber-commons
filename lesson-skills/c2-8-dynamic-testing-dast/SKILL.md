@@ -15,7 +15,7 @@ metadata:
 
 # C2.8 — Dynamic testing (DAST)
 
-An investigation lands — somebody else's, into somebody else's incident. The research function's job is not to summarise it. It is to index it so each finding can be cited alone, type every control, and give each one an owner who will test it.
+A scan says a search looks open to SQL injection. One engineer calls it serious, another says it could never happen, and the meeting ends with no decision. Run the attack against a safe copy and the argument is over: a search that should return one booking returns four.
 
 ## When to use this
 

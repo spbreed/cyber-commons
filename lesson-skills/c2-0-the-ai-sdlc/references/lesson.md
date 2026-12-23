@@ -4,7 +4,7 @@
 
 CyberTravels ships faster than Alex can read. The Coding Agent opens pull
 requests that touch a hundred files, and the review that used to be a careful
-hour is now a scroll. Function C is what he builds instead of scrolling.
+hour is now a scroll. Track C is what he builds instead of scrolling.
 
 It is one pipeline, built in order, and the first thing to get straight is
 **where each piece of it can run at all** — because half of what is sold as AI

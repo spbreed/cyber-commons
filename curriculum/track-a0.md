@@ -9,7 +9,7 @@
 
 **Autonomy focus:** Read it once and run it once before opening a second lesson.
 
-**Deliverable:** A machine that can run any lesson in the commons — a model endpoint configured and proven — a route through it chosen for your role, and the vocabulary Function A builds in.
+**Deliverable:** A machine that can run any lesson in the commons — a model endpoint configured and proven — a route through it chosen for your role, and the vocabulary Track A builds in.
 
 > Every session below ships a runnable agent skill that actually executes on your own machine — against open-weight models and open-source tooling. `python3 scripts/install_skills.py --all` links them into whichever agent CLI you use; see [MODELS.md](../MODELS.md) for getting the models free.
 

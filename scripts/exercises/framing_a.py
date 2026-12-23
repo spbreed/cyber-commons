@@ -255,7 +255,7 @@ DIAGRAMS: dict[str, str] = {
 }
 
 # The chapter bridge — what the reader gained, what they still cannot do, and
-# which lesson answers it. A2's bridge is the handover into Function B and is
+# which lesson answers it. A2's bridge is the handover into Track B and is
 # the most load-bearing one in the commons: it is where the reader stops being
 # the builder.
 BRIDGES: dict[str, dict] = {
