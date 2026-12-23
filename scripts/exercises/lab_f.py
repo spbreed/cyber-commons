@@ -1,4 +1,4 @@
-"""Function F as a hands-on lab: governance as numbers you can compute.
+"""Track F as a hands-on lab: governance as numbers you can compute.
 
 Same contract as `lab_a.py`. Each lab drives the module its lesson adds under
 `cybertravels/governance/`, the way `cybertravels/tests/smoke_test.py` does.

@@ -27,7 +27,7 @@ something to read. An investigation needs a record that can answer a question
 nobody asked in advance. A red-team finding needs a regression case to become a
 control rather than a memory.
 
-That is the argument for this chapter sitting before Function B rather than
+That is the argument for this chapter sitting before Track B rather than
 inside it: **the security work in the rest of the commons assumes these exist.**
 Build them while the system is small enough that adding them is an afternoon.
 

@@ -15,7 +15,7 @@ metadata:
 
 # B1.1 — A reference architecture for AI agents
 
-"Secure the agent" is not an instruction. It becomes one the moment you can point at a component and a boundary — and every risk in this chapter, every control in the next two, and every detection in Function E names something on the picture you are about to draw.
+"Secure the agent" is not an instruction. It becomes one the moment you can point at a component and a boundary — and every risk in this chapter, every control in the next two, and every detection in Track E names something on the picture you are about to draw.
 
 ## When to use this
 

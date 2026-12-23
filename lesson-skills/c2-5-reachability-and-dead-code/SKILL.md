@@ -15,7 +15,7 @@ metadata:
 
 # C2.5 — Reachability and dead code
 
-A model, a dataset, an adapter and an MCP server all arrive the way any dependency arrives — from someone else, usually unsigned, usually pinned to a tag that can move. Provenance questions produce real answers only when they are specific.
+A scan finds two real bugs. One is in a function nothing calls. The other is on the path every customer uses. They arrive with the same severity and take the same hour to look into. Until you know which code an outsider can reach, you cannot tell which hour is worth spending first.
 
 ## When to use this
 

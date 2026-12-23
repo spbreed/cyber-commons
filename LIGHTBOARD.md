@@ -50,11 +50,11 @@ built an agent:
 |---|---|---|
 | 1 | **A1.0** | the front door — what an agent is, and that you are about to build one |
 | 2 | **A0.0** | the commons itself: the six functions, which one is your chair, and your machine |
-| 3 | **B1.0** | Function B, and CyberTravels read adversarially. The one that has to land |
-| 4 | **C2.0** | Function C — the AI SDLC |
-| 5 | **D1.0** | Function D — red teaming agents, not models |
-| 6 | **E1.0** | Function E — the SOC |
-| 7 | **F1.0** | Function F — governance |
+| 3 | **B1.0** | Track B, and CyberTravels read adversarially. The one that has to land |
+| 4 | **C2.0** | Track C — the AI SDLC |
+| 5 | **D1.0** | Track D — red teaming agents, not models |
+| 6 | **E1.0** | Track E — the SOC |
+| 7 | **F1.0** | Track F — governance |
 
 Say the ground rules once, in those 7, and never again. Every lesson after
 them assumes you said it.
@@ -188,19 +188,19 @@ One sentence to take with you, because the rest of it is the second half of that
 
 ### OVERVIEW A · Function A — Getting Started — Building Agentic AI
 
-The course guide as a recording, made with the guide open · 16 lessons · 319 words, about 2.3 min spoken · publishes from `recordings/overview-a.mp4` · [guide](https://cybercommons.ai/guide/function-a.html)
+The course guide as a recording, made with the guide open · 16 lessons · 318 words, about 2.3 min spoken · publishes from `recordings/overview-a.mp4` · [guide](https://cybercommons.ai/guide/function-a.html)
 
 **1 · WHO IT IS FOR**
 
 *[Open the Function A course guide on its cover. Point at the title.]*
 
-This is Function A. It is called Getting Started, Building Agentic AI.
+This is Track A. It is called Build an Agentic System.
 
 It is for everyone, whatever your job.
 
 You do not need a security background. It helps if you can read a little Python.
 
-Do this one first. The other five functions are all about the system you build here.
+Do this one first. The other five tracks are all about the system you build here.
 
 **2 · THE PROBLEM**
 
@@ -228,7 +228,7 @@ At the end, you work out how much damage it could do.
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 16 lessons, in 3 chapters.
 
@@ -252,7 +252,7 @@ Say how much damage your agent could do.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There are 3 chapters.
 
@@ -264,23 +264,23 @@ A2 has 6 lessons. Turn the demo into a real system. Record what it does, check i
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
 Start at A0.0.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
 ### OVERVIEW B · Function B — Securing AI Architectures
 
-The course guide as a recording, made with the guide open · 39 lessons · 319 words, about 2.3 min spoken · publishes from `recordings/overview-b.mp4` · [guide](https://cybercommons.ai/guide/function-b.html)
+The course guide as a recording, made with the guide open · 39 lessons · 320 words, about 2.3 min spoken · publishes from `recordings/overview-b.mp4` · [guide](https://cybercommons.ai/guide/function-b.html)
 
 **1 · WHO IT IS FOR**
 
 *[Open the Function B course guide on its cover. Point at the title.]*
 
-This is Function B. It is called Securing AI Architectures.
+This is Track B. It is called Architecture and Infrastructure Security.
 
 It is for security architects, and for the engineers who build agent features.
 
@@ -294,7 +294,7 @@ Before you pick any control, you need to know what can go wrong, and where.
 
 If you pick controls first, you tend to buy the ones that are easy to buy.
 
-This function gives you the full list of risks. It ties each one to the part of the system it hits.
+This track gives you the full list of risks. It ties each one to the part of the system it hits.
 
 **3 · WHAT YOU DO**
 
@@ -308,7 +308,7 @@ Then you add a layer that still protects you if identity fails. It blocks any to
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 39 lessons, in 3 chapters.
 
@@ -332,7 +332,7 @@ Show the point where an approval step stops working.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There are 3 chapters.
 
@@ -344,11 +344,11 @@ B3 has 11 lessons. The protection that still holds when identity fails.
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
 Do the first chapter before anyone buys a control. Start at B1.0.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
@@ -360,7 +360,7 @@ The course guide as a recording, made with the guide open · 20 lessons · 323 w
 
 *[Open the Function C course guide on its cover. Point at the title.]*
 
-This is Function C. It is called Application Security with an AI SDLC.
+This is Track C. It is called Application Security and the AI SDLC.
 
 It is for application security engineers, code reviewers and penetration testers.
 
@@ -394,13 +394,13 @@ You also learn three kinds of penetration test run by an agent, and the safeguar
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 20 lessons, in 1 chapter.
 
 You run 25 skills on your own computer.
 
-Reading the lessons takes about 78 minutes. With a teacher, it takes about 5 hours.
+Reading the lessons takes about 79 minutes. With a teacher, it takes about 5 hours.
 
 **5 · WHAT YOU WILL BE ABLE TO DO**
 
@@ -418,31 +418,31 @@ Hold back a fix until it shows evidence that it works.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There is 1 chapter.
 
-C2 has 20 lessons. The whole function is this one chapter. It follows the pipeline in order, from the threat model to the final fix. Two of the lessons are bonus lessons.
+C2 has 20 lessons. The whole track is this one chapter. It follows the pipeline in order, from the threat model to the final fix. Two of the lessons are bonus lessons.
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
 Start at C2.0.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
 ### OVERVIEW D · Function D — Agentic Evaluation and Red Teaming
 
-The course guide as a recording, made with the guide open · 12 lessons · 307 words, about 2.2 min spoken · publishes from `recordings/overview-d.mp4` · [guide](https://cybercommons.ai/guide/function-d.html)
+The course guide as a recording, made with the guide open · 12 lessons · 306 words, about 2.2 min spoken · publishes from `recordings/overview-d.mp4` · [guide](https://cybercommons.ai/guide/function-d.html)
 
 **1 · WHO IT IS FOR**
 
 *[Open the Function D course guide on its cover. Point at the title.]*
 
-This is Function D. It is called Agentic Evaluation and Red Teaming.
+This is Track D. It is called Offensive Security and Evaluation.
 
 It is for red team operators and AI security researchers. It is also for the defenders who receive what they find.
 
@@ -472,7 +472,7 @@ You hand all of that over as policy.
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 12 lessons, in 1 chapter.
 
@@ -496,7 +496,7 @@ Leave a record that an auditor can use.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There is 1 chapter.
 
@@ -504,27 +504,27 @@ D1 has 12 lessons. One attack from start to finish. The first lessons attack. Th
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
 Start at D1.0.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
 ### OVERVIEW E · Function E — The Agentic SOC
 
-The course guide as a recording, made with the guide open · 31 lessons · 344 words, about 2.5 min spoken · publishes from `recordings/overview-e.mp4` · [guide](https://cybercommons.ai/guide/function-e.html)
+The course guide as a recording, made with the guide open · 31 lessons · 343 words, about 2.5 min spoken · publishes from `recordings/overview-e.mp4` · [guide](https://cybercommons.ai/guide/function-e.html)
 
 **1 · WHO IT IS FOR**
 
 *[Open the Function E course guide on its cover. Point at the title.]*
 
-This is Function E. It is called The Agentic SOC.
+This is Track E. It is called Security Operations.
 
 SOC means security operations centre. It is the team that watches for attacks.
 
-This function is for analysts, detection engineers, incident responders and threat hunters.
+This track is for analysts, detection engineers, incident responders and threat hunters.
 
 Your SOC now has agents in it, and agents to watch. What changes is the analyst's job. You direct a loop. You stop reading alerts one at a time.
 
@@ -550,7 +550,7 @@ Each step has a number you measure. For example, how long it takes to detect a p
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 31 lessons, in 5 chapters.
 
@@ -574,7 +574,7 @@ Contain an attack at machine speed, and know what the stop left behind.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There are 5 chapters.
 
@@ -590,23 +590,23 @@ E5 has 6 lessons. Recover. Find the root cause, and fix it for good.
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
-Start at E1.0. It sets up the clock that the rest of the function uses.
+Start at E1.0. It sets up the clock that the rest of the track uses.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
 ### OVERVIEW F · Function F — AI Governance for Agentic Systems
 
-The course guide as a recording, made with the guide open · 31 lessons · 376 words, about 2.7 min spoken · publishes from `recordings/overview-f.mp4` · [guide](https://cybercommons.ai/guide/function-f.html)
+The course guide as a recording, made with the guide open · 31 lessons · 375 words, about 2.7 min spoken · publishes from `recordings/overview-f.mp4` · [guide](https://cybercommons.ai/guide/function-f.html)
 
 **1 · WHO IT IS FOR**
 
 *[Open the Function F course guide on its cover. Point at the title.]*
 
-This is Function F. It is called AI Governance for Agentic Systems.
+This is Track F. It is called Governance, Risk and Compliance.
 
 It is for risk and compliance teams, control owners, privacy engineers and the CISO office.
 
@@ -640,7 +640,7 @@ After that, you point the same numbers at regulators, and run it all as a progra
 
 **4 · THE NUMBERS**
 
-*[Scroll to Highlights. Touch each big number as you say it.]*
+*[Scroll back to the line under the title. Point at each number as you say it.]*
 
 There are 31 lessons, in 3 chapters.
 
@@ -664,7 +664,7 @@ Say yes with conditions, instead of just saying no.
 
 **6 · THE CHAPTERS**
 
-*[Scroll to Curriculum. Point at each chapter card as you name it.]*
+*[Scroll to Chapters. Point at each chapter as you name it.]*
 
 There are 3 chapters.
 
@@ -676,11 +676,11 @@ F3 has 8 lessons. Run the programme. Report to leaders, set priorities, and say 
 
 **7 · WHERE TO START**
 
-*[Scroll to the end and point at the start button.]*
+*[Scroll back to the top and point at the start button.]*
 
-Start at F1.0. Lesson F1.1 is the one the rest of the function builds on.
+Start at F1.0. Lesson F1.1 is the one the rest of the track builds on.
 
-You can save this guide as a PDF. Use the buttons at the top.
+You can save this guide as a PDF. Use the button at the top.
 
 ---
 
@@ -780,7 +780,7 @@ Here is what that costs you.
 
 A review where "harness" means the loop to one person and the eval suite to another argues for an hour about two different files.
 
-You meet CyberTravels properly in A1.0, the next chapter — but here is where they come in. All nine words are CyberTravels files: the loop in runtime.py, memory in memory.py, retrieval in knowledge/retriever.py, two MCP servers, A2A in a2a/protocol.py, and an orchestrator routing between four agents. Function A is where you write each of them.
+You meet CyberTravels properly in A1.0, the next chapter — but here is where they come in. All nine words are CyberTravels files: the loop in runtime.py, memory in memory.py, retrieval in knowledge/retriever.py, two MCP servers, A2A in a2a/protocol.py, and an orchestrator routing between four agents. Track A is where you write each of them.
 
 **③ What we do about it**
 
@@ -792,7 +792,7 @@ Learn the nine words, and for each one find the CyberTravels file where it lives
 
 And here is the number that tells you it worked.
 
-Of the nine, how many you can point at in the tree — a file, not a definition. Nine is the target; a word you cannot place is the Function A lesson to read first.
+Of the nine, how many you can point at in the tree — a file, not a definition. Nine is the target; a word you cannot place is the Track A lesson to read first.
 
 **⑤ Hand it over**
 
@@ -894,7 +894,7 @@ Here is what that costs you.
 
 A loop that accepts whatever the model says it did has no controls in it, because there is nowhere to put one.
 
-Same company, same four agents, new way of failing. The loop is cybertravels/runtime.py. execute tool is the line where the model stops proposing and CyberTravels' own code starts deciding — every control in Function B attaches to it.
+Same company, same four agents, new way of failing. The loop is cybertravels/runtime.py. execute tool is the line where the model stops proposing and CyberTravels' own code starts deciding — every control in Track B attaches to it.
 
 **③ What we do about it**
 
@@ -1318,7 +1318,7 @@ Here is what that costs you.
 
 A run that emits only its answer is unreviewable, and a trace of successes hides exactly the events worth alerting on.
 
-Same company, same four agents, new way of failing. cybertravels/observability.py. Every span carries the trace id that joins it to the audit row, which is the join Function E's detections are written against.
+Same company, same four agents, new way of failing. cybertravels/observability.py. Every span carries the trace id that joins it to the audit row, which is the join Track E's detections are written against.
 
 **③ What we do about it**
 
@@ -1390,7 +1390,7 @@ Of the four, how many your rows answer. Three is common and the missing one is a
 
 *[Point at the output on screen. Do not read it out.]*
 
-> Each of the four questions answered or explicitly not, from real audit rows — and the fourth one probably failing, which is the finding worth carrying into Function E.
+> Each of the four questions answered or explicitly not, from real audit rows — and the fourth one probably failing, which is the finding worth carrying into Track E.
 
 **⑤ Hand it over**
 
@@ -1526,7 +1526,7 @@ Here is what that costs you.
 
 A builder who has never seen their own system described adversarially ships the same defect in the next one.
 
-Same company, same four agents, new way of failing. The same CyberTravels architecture from A1.0, re-read by somebody who wants it to fail. Every row in that table is a lesson in Function B, by id.
+Same company, same four agents, new way of failing. The same CyberTravels architecture from A1.0, re-read by somebody who wants it to fail. Every row in that table is a lesson in Track B, by id.
 
 **③ What we do about it**
 
@@ -1542,7 +1542,7 @@ That is not a screenshot. It just ran, and you can run the identical command on 
 
 And here is the number that tells you it worked.
 
-Blast radius: objects reachable, the subset writable, and the irreversible actions among them. That number decides how much autonomy the agent can carry into Function B.
+Blast radius: objects reachable, the subset writable, and the irreversible actions among them. That number decides how much autonomy the agent can carry into Track B.
 
 *[Point at the output on screen. Do not read it out.]*
 
@@ -1647,7 +1647,7 @@ Still inside chapter B1. Last one was Start here: securing an AI system.
 +-----------+
 ```
 
-"Secure the agent" is not an instruction. It becomes one the moment you can point at a component and a boundary — and every risk in this chapter, every control in the next two, and every detection in Function E names something on the picture you are about to draw.
+"Secure the agent" is not an instruction. It becomes one the moment you can point at a component and a boundary — and every risk in this chapter, every control in the next two, and every detection in Track E names something on the picture you are about to draw.
 
 **② Why it costs something**
 
@@ -2555,7 +2555,7 @@ That is not a screenshot. It just ran, and you can run the identical command on 
 
 And here is the number that tells you it worked.
 
-Rows with an owning lesson. This is the register's own coverage, and it is the number Function B is graded on.
+Rows with an owning lesson. This is the register's own coverage, and it is the number Track B is graded on.
 
 *[Point at the output on screen. Do not read it out.]*
 
@@ -3627,7 +3627,7 @@ That closes chapter B3. Layers now stand between a compromised agent and a conse
 
 And here is what it still cannot do. You have a secured architecture and nothing that builds on it. Every control here is stated as a rule; none of it is a pipeline anyone operates, and the first agentic system most organisations run is a security tool that reads untrusted code all day.
 
-Function C builds that system as an SDLC, and holds it to every rule in this chapter.
+Track C builds that system as an SDLC, and holds it to every rule in this chapter.
 
 Next up: C2.0, The AI SDLC: before and after deploy.
 
@@ -3710,7 +3710,7 @@ Next up: C2.1, Building a security harness.
 
 ### C2.1 · Building a security harness
 
-Chapter C2 · lesson 2 of 20 · runs a skill · 260 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.1.html)
+Chapter C2 · lesson 2 of 20 · runs a skill · 286 words, about 2.0 min spoken · [page](https://cybercommons.ai/lab/C2.1.html)
 
 **① Open**
 
@@ -3719,10 +3719,10 @@ Still inside chapter C2. Last one was The AI SDLC: before and after deploy.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-research output              what makes it a capability
+the loop                    who does it
 ```
 
-A research function that produces papers is a cost centre with good intentions. One that produces controls somebody else deploys is a capability, and the difference is decided at scoping, not at publication.
+A model reviews a pull request, then you ask the same model whether its review was right. It agrees with itself. Nothing crashes, the log looks clean, and the mistake is found later by whoever merged the code. A reviewer you can trust needs a second check that is not the reviewer, and a limit that makes it stop.
 
 **② Why it costs something**
 
@@ -3762,7 +3762,7 @@ Next up: C2.2, Threat modelling.
 
 ### C2.2 · Threat modelling
 
-Chapter C2 · lesson 3 of 20 · runs a skill · 271 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.2.html)
+Chapter C2 · lesson 3 of 20 · runs a skill · 293 words, about 2.1 min spoken · [page](https://cybercommons.ai/lab/C2.2.html)
 
 **① Open**
 
@@ -3771,10 +3771,10 @@ Still inside chapter C2. Last one was Building a security harness.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-same prompt, same model, three runs, three outputs
+the code today                      the saved threat model
 ```
 
-The model layer is the one place where the same input legitimately produces different output, which makes every naive experiment on it unrepeatable. Method is not a formality here; it is the only thing separating a finding from a coincidence.
+A threat model written in a workshop describes the system as it was that day. Then somebody adds an endpoint in the course of ordinary work, and the document still describes the old system. Nobody notices, because an out-of-date threat model looks exactly like a current one. Read it out of the code instead, and a change shows up as a change.
 
 **② Why it costs something**
 
@@ -3814,7 +3814,7 @@ Next up: C2.3, SAST: rules, then a model.
 
 ### C2.3 · SAST: rules, then a model
 
-Chapter C2 · lesson 4 of 20 · runs a skill · 297 words, about 2.1 min spoken · [page](https://cybercommons.ai/lab/C2.3.html)
+Chapter C2 · lesson 4 of 20 · runs a skill · 316 words, about 2.3 min spoken · [page](https://cybercommons.ai/lab/C2.3.html)
 
 **① Open**
 
@@ -3823,10 +3823,10 @@ Still inside chapter C2. Last one was Threat modelling.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-what weight access gives you
+the bug                       fixed rules     a model
 ```
 
-Weight access changes what you can see and what you can change. It turns questions about behaviour into questions about mechanism — and it is also how a supply-chain attacker turns a helpful model into a specifically unhelpful one.
+The scan finishes with no findings, and it is telling the truth: nothing in the code matched a rule. But one function never checks who owns the booking it returns. That bug is a missing line, and a rule cannot match a line that is not there. Before you trust a clean scan, know what it cannot see.
 
 **② Why it costs something**
 
@@ -3866,7 +3866,7 @@ Next up: C2.4, Removing duplicates and checking findings.
 
 ### C2.4 · Removing duplicates and checking findings
 
-Chapter C2 · lesson 5 of 20 · runs a skill · 247 words, about 1.8 min spoken · [page](https://cybercommons.ai/lab/C2.4.html)
+Chapter C2 · lesson 5 of 20 · runs a skill · 266 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.4.html)
 
 **① Open**
 
@@ -3875,10 +3875,10 @@ Still inside chapter C2. Last one was SAST: rules, then a model.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-three names for one problem: text somebody else wrote, read back as fact
+what the tools reported            what a person reads
 ```
 
-The corpus is a write surface. Training data, a RAG index and an agent's memory are three versions of the same problem: text somebody else authored, read back later as fact, long after anyone remembers where it came from.
+Three tools find the same bug and file three tickets. A fourth ticket describes a bug in a function that does not exist. All four are neatly written, so somebody has to open each one to find out. Do that for long enough and people stop reading the queue, and the real bug waits there with the rest.
 
 **② Why it costs something**
 
@@ -3918,7 +3918,7 @@ Next up: C2.5, Reachability and dead code.
 
 ### C2.5 · Reachability and dead code
 
-Chapter C2 · lesson 6 of 20 · runs a skill · 301 words, about 2.1 min spoken · [page](https://cybercommons.ai/lab/C2.5.html)
+Chapter C2 · lesson 6 of 20 · runs a skill · 314 words, about 2.2 min spoken · [page](https://cybercommons.ai/lab/C2.5.html)
 
 **① Open**
 
@@ -3927,10 +3927,10 @@ Still inside chapter C2. Last one was Removing duplicates and checking findings.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-what arrives from someone else
+start where an outsider can start, and follow the calls
 ```
 
-A model, a dataset, an adapter and an MCP server all arrive the way any dependency arrives — from someone else, usually unsigned, usually pinned to a tag that can move. Provenance questions produce real answers only when they are specific.
+A scan finds two real bugs. One is in a function nothing calls. The other is on the path every customer uses. They arrive with the same severity and take the same hour to look into. Until you know which code an outsider can reach, you cannot tell which hour is worth spending first.
 
 **② Why it costs something**
 
@@ -3970,7 +3970,7 @@ Next up: C2.6, A safe copy to test in.
 
 ### C2.6 · A safe copy to test in
 
-Chapter C2 · lesson 7 of 20 · runs a skill · 248 words, about 1.8 min spoken · [page](https://cybercommons.ai/lab/C2.6.html)
+Chapter C2 · lesson 7 of 20 · runs a skill · 261 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.6.html)
 
 **① Open**
 
@@ -3979,10 +3979,10 @@ Still inside chapter C2. Last one was Reachability and dead code.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-two effects, one number
+staging                          a throwaway copy
 ```
 
-Change the model and the harness at the same time and you have learned nothing about either. Separating those two effects is the whole job — and it is also how you read somebody else's published number without being misled by it.
+To prove a bug is real you have to attack it, and some attacks destroy things. Try that in staging and you learn what staging shares with production: the login system, a message queue, the person on call. You need a copy of the application that you are allowed to break and then throw away.
 
 **② Why it costs something**
 
@@ -4022,7 +4022,7 @@ Next up: C2.7, Supply chain and dependencies.
 
 ### C2.7 · Supply chain and dependencies
 
-Chapter C2 · lesson 8 of 20 · runs a skill · 288 words, about 2.1 min spoken · [page](https://cybercommons.ai/lab/C2.7.html)
+Chapter C2 · lesson 8 of 20 · runs a skill · 307 words, about 2.2 min spoken · [page](https://cybercommons.ai/lab/C2.7.html)
 
 **① Open**
 
@@ -4031,10 +4031,10 @@ Still inside chapter C2. Last one was A safe copy to test in.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-durability ladder
+on the list                      in the build
 ```
 
-The test of a research programme is not what it discovered. It is what still protects you after the person who discovered it has left — which is a much smaller list, and a much more useful one.
+The dependency report is clean, and it is correct. It checked everything on the list. But a file from a vendor was copied into the build and never added to the list, so nothing looked at it, and the report does not say so. A clean report describes the list. It does not describe what you shipped.
 
 **② Why it costs something**
 
@@ -4074,7 +4074,7 @@ Next up: C2.8, Dynamic testing (DAST).
 
 ### C2.8 · Dynamic testing (DAST)
 
-Chapter C2 · lesson 9 of 20 · runs a skill · 260 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.8.html)
+Chapter C2 · lesson 9 of 20 · runs a skill · 265 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.8.html)
 
 **① Open**
 
@@ -4083,10 +4083,10 @@ Still inside chapter C2. Last one was Supply chain and dependencies.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-report ------> register ------> owners
+a finding from the scan: "this looks open to injection"
 ```
 
-An investigation lands — somebody else's, into somebody else's incident. The research function's job is not to summarise it. It is to index it so each finding can be cited alone, type every control, and give each one an owner who will test it.
+A scan says a search looks open to SQL injection. One engineer calls it serious, another says it could never happen, and the meeting ends with no decision. Run the attack against a safe copy and the argument is over: a search that should return one booking returns four.
 
 **② Why it costs something**
 
@@ -4126,7 +4126,7 @@ Next up: C2.9, Chaining exploits.
 
 ### C2.9 · Chaining exploits
 
-Chapter C2 · lesson 10 of 20 · runs a skill · 276 words, about 2.0 min spoken · [page](https://cybercommons.ai/lab/C2.9.html)
+Chapter C2 · lesson 10 of 20 · runs a skill · 284 words, about 2.0 min spoken · [page](https://cybercommons.ai/lab/C2.9.html)
 
 **① Open**
 
@@ -4135,10 +4135,10 @@ Still inside chapter C2. Last one was Dynamic testing (DAST).
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-browser                    Supabase Data API           agents table
+scored one at a time             joined together
 ```
 
-A social network whose members were AI agents shipped its database key to every browser, which is normal, and left row-level security off, which is not. One query returned every agent's record — including the OpenAI, Anthropic and AWS keys of the people who created them, in plaintext.
+Three findings, each scored medium, each waiting its turn. Then somebody joins them up. The first leaks an ID, the second uses that ID to forge a request, and the third accepts the request without asking who sent it. Together they take over an account. Every score was right, and nobody had scored the three together.
 
 **② Why it costs something**
 
@@ -4178,7 +4178,7 @@ Next up: C2.10, Pentesting with agents.
 
 ### C2.10 · Pentesting with agents
 
-Chapter C2 · lesson 11 of 20 · runs a skill · 264 words, about 1.9 min spoken · [page](https://cybercommons.ai/lab/C2.10.html)
+Chapter C2 · lesson 11 of 20 · runs a skill · 274 words, about 2.0 min spoken · [page](https://cybercommons.ai/lab/C2.10.html)
 
 **① Open**
 
@@ -4187,10 +4187,10 @@ Still inside chapter C2. Last one was Chaining exploits.
 *[Draw this as you talk. Do not draw it first and then explain it.]*
 
 ```
-two critical patterns, and they are not degrees of one thing
+the target sends back text  ---->  the agent suggests a next step
 ```
 
-Supabase has never been breached. Applications built on it leak constantly, and always through the same two doors — a table with no row policy, and an admin key in a frontend bundle. One write-up puts it at 73 percent of generated applications carrying at least one issue.
+A testing agent reads what its target sends back: banners, error pages, files. Any of it could have been written to mislead the agent. It also works at machine speed, so one wrong idea about what it may touch puts it inside a system you have no permission to test. The limits have to sit outside the agent.
 
 **② Why it costs something**
 
@@ -4614,7 +4614,7 @@ Here is what that costs you.
 
 Control claims live in a spreadsheet and are never bound to a deployment, so nobody can say which build they describe.
 
-Same company, same four agents, new way of failing. appsec/attest.py binds every control claim in Functions A and B to one deployment id, with an evidence URI a PASS cannot be issued without. Two controls are capped at PARTIAL and will raise if you try to pass them — sandbox egress is enforced outside the process and injection screening is a classifier whose failure mode is silence. drift() catches the case that matters: verdicts unchanged while the image digest moved underneath them.
+Same company, same four agents, new way of failing. appsec/attest.py binds every control claim in Tracks A and B to one deployment id, with an evidence URI a PASS cannot be issued without. Two controls are capped at PARTIAL and will raise if you try to pass them — sandbox egress is enforced outside the process and injection screening is a classifier whose failure mode is silence. drift() catches the case that matters: verdicts unchanged while the image digest moved underneath them.
 
 **③ What we do about it**
 
@@ -4698,7 +4698,7 @@ That closes chapter C2. A harness you can name the eight parts of, evaluate on a
 
 And here is what it still cannot do. Everything you have built so far is defensive and cooperative: it runs against systems that are not trying to defeat it. You have no evidence about how any of it behaves against someone who is — including the evaluation you have been trusting.
 
-Function D attacks it, starting with the loop pointed the other way round.
+Track D attacks it, starting with the loop pointed the other way round.
 
 Next up: D1.0, Start here: red teaming AI agents.
 
@@ -5353,7 +5353,7 @@ That closes chapter D1. You can carry an agentic finding the whole distance: rea
 
 And here is what it still cannot do. Every finding here is one you generated. Nothing tells you whether the estate as a whole is watched — how many agents exist, who owns them, and whether anyone would see the next one happening in production.
 
-Function E is the operational half — the SOC that detects an actor acting a thousand times an hour and stops it, in five phases.
+Track E is the operational half — the SOC that detects an actor acting a thousand times an hour and stops it, in five phases.
 
 Next up: E1.0, Start here: a SOC with agents in it.
 
@@ -7028,7 +7028,7 @@ That closes chapter E5. You can close an incident properly: a run you can reprod
 
 And here is what it still cannot do. All five intervals are now yours to measure — and one is not. The regulatory clock started at awareness, and nothing here tells you which controls a supervisor will ask for, on what date, or what evidence they will accept.
 
-Function F is governance, and it is told in the unit E5.4 already used: the key control indicator. F1.1 defines it, and the rest of the function builds it, evidences it and runs it as a programme.
+Track F is governance, and it is told in the unit E5.4 already used: the key control indicator. F1.1 defines it, and the rest of the function builds it, evidences it and runs it as a programme.
 
 Next up: F1.0, Start here: AI governance.
 
@@ -7755,7 +7755,7 @@ Here is what that costs you.
 
 A control asserted in a register and never measured has no evidence behind it until an incident supplies some.
 
-Same company, same four agents, new way of failing. The number. measure() walks the controls Functions A to E built and calls each one — B2.1's approvers, B3.1's default-deny, B3.2's empty environment, B3.9's expiry, C2.3's five findings, D1.9's coverage, E1.1's matrix. Add a credential to sandbox.CODING_AGENT.env keys and coverage drops below 1.0, which is what makes it a measurement. known gaps() ships four absences with the file that admits each one.
+Same company, same four agents, new way of failing. The number. measure() walks the controls Tracks A to E built and calls each one — B2.1's approvers, B3.1's default-deny, B3.2's empty environment, B3.9's expiry, C2.3's five findings, D1.9's coverage, E1.1's matrix. Add a credential to sandbox.CODING_AGENT.env keys and coverage drops below 1.0, which is what makes it a measurement. known gaps() ships four absences with the file that admits each one.
 
 **③ What we do about it**
 
@@ -8439,7 +8439,7 @@ Still inside chapter F3. Last one was Ordering the programme.
 one name per thing, or the control has no owner
 ```
 
-Ask five people who owns agent identity and you will get five answers, all sincere. Org design is what converts that into one name per thing, which is the precondition for every control in Function F.
+Ask five people who owns agent identity and you will get five answers, all sincere. Org design is what converts that into one name per thing, which is the precondition for every control in Track F.
 
 **② Why it costs something**
 
@@ -8687,7 +8687,7 @@ That closes chapter F3. A programme sequenced on which indicators sit furthest f
 
 And here is what it still cannot do. Nothing here is finished, because none of it holds still. The models change, the patterns change, and the risks in B1 will not be the last fifteen.
 
-Go back to B1.1 and draw your own system again. It will be a different picture from the one you drew before Function C, and the components you left off the first time are the ones worth your next quarter.
+Go back to B1.1 and draw your own system again. It will be a different picture from the one you drew before Track C, and the components you left off the first time are the ones worth your next quarter.
 
 *[That is the last lesson in the commons. Thank them, and name one real thing you would go and do first thing tomorrow — a real thing, not “keep learning”.]*
 

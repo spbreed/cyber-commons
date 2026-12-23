@@ -12,7 +12,7 @@ something with a bypass.
 
 ### The same map, annotated differently
 
-| what you built | what it becomes in Function B |
+| what you built | what it becomes in Track B |
 |---|---|
 | ingress accepting traveller text | B1.2 — prompt injection |
 | the vendor MCP server | B1.3 — indirect injection, through a document you fetched |
@@ -32,17 +32,17 @@ own system described that way ships the same defect in the next one.
 Before you go on, measure one thing: what the agent you just built can reach and
 damage in a single run, if every instruction it followed were chosen by an
 attacker. That number decides how much autonomy it can be given, and it is the
-input to almost every decision in Function B.
+input to almost every decision in Track B.
 
 ## 2 · Measure what you just built can reach
 
-The skill below computes reach and damage for a single run and maps that to an autonomy level. It is the last thing you do as the builder and the first number Function B argues with.
+The skill below computes reach and damage for a single run and maps that to an autonomy level. It is the last thing you do as the builder and the first number Track B argues with.
 
 ### The skill
 
 ## 3 · Mark your own nine, and then do one small thing
 
-Two tasks to close Function A, and **an assistant cannot do either for you** — that is deliberate. Everything up to here can be driven by an agent that reads the lesson and runs the skill; these two ask what *you* now know.
+Two tasks to close Track A, and **an assistant cannot do either for you** — that is deliberate. Everything up to here can be driven by an agent that reads the lesson and runs the skill; these two ask what *you* now know.
 
 **First, mark the list you wrote in A0.1.** Back then you wrote the nine words down the side of a page and guessed which file each one would live in. Find that page.
 
@@ -76,7 +76,7 @@ Then answer these three in your own words, out loud or in writing, without re-re
 2. **What stops it doing something it should not?** Name the controls in the order a request meets them.
 3. **What would you look at first** if it did something wrong yesterday at 3am?
 
-If any of the three is hard to answer, that is the signal — and the lesson to go back to is named in the answer you could not give. Function B assumes all three.
+If any of the three is hard to answer, that is the signal — and the lesson to go back to is named in the answer you could not give. Track B assumes all three.
 
 ## Your turn
 

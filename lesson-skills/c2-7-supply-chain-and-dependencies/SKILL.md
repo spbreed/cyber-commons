@@ -15,7 +15,7 @@ metadata:
 
 # C2.7 — Supply chain and dependencies
 
-The test of a research programme is not what it discovered. It is what still protects you after the person who discovered it has left — which is a much smaller list, and a much more useful one.
+The dependency report is clean, and it is correct. It checked everything on the list. But a file from a vendor was copied into the build and never added to the list, so nothing looked at it, and the report does not say so. A clean report describes the list. It does not describe what you shipped.
 
 ## When to use this
 

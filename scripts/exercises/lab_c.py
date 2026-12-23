@@ -1,4 +1,4 @@
-"""Function C as a hands-on lab: the AppSec pipeline, one stage per lesson.
+"""Track C as a hands-on lab: the AppSec pipeline, one stage per lesson.
 
 Same contract as `lab_a.py`: real Python against the CyberTravels tree as it
 stood at the end of the lesson, no step asks a model anything, and every

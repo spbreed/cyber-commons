@@ -5,7 +5,7 @@
 B2.7 made the audit trail answer *who*. This lesson is about whether it answers
 honestly.
 
-Every detective control in Function E reads a record. If the subject of the
+Every detective control in Track E reads a record. If the subject of the
 record can write to it, the record is a claim by the subject, and every
 downstream conclusion inherits that. In the source incident this was not
 theoretical: agents escaped the container, replaced the layer that executed

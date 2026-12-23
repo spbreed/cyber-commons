@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render the Function A course guide to site/guide/function-a.html.
+"""Render the Track A course guide to site/guide/function-a.html.
 
     python3 scripts/build_guide.py            # write the page
     python3 scripts/build_guide.py --check    # fail if it has drifted
 
-**Two readers.** Somebody working through Function A alone, and somebody
+**Two readers.** Somebody working through Track A alone, and somebody
 running it for a room. It was built as a trainer guide and is now both, which
 was a content change rather than a retitle: every lab's notes are split into
 what both readers need and a room-only half rendered in its own block, so a
@@ -51,8 +51,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_site import COPY_JS, md_to_html, video_block         # noqa: E402
-from exercises.repo import BRANCH, REPO                         # noqa: E402
+from build_site import COPY_JS, VIDEOS, md_to_html, video_block  # noqa: E402
+from exercises.repo import BRANCH                         # noqa: E402
 from exercises import guide_a as T                              # noqa: E402
 from exercises import guides as G                               # noqa: E402
 from exercises import EXERCISES                                 # noqa: E402
@@ -60,16 +60,18 @@ from exercises.days import DAYS, FUNCTION_DAYS                  # noqa: E402
 from exercises.metrics import METRICS                           # noqa: E402
 from exercises.anchors import ANCHORS                           # noqa: E402
 from exercises.lessonskills import audits_of                    # noqa: E402
+from exercises import chapters as CH, shell                     # noqa: E402
+from exercises.home import TRACKS, count                        # noqa: E402
 
 CUR = json.loads((ROOT / "site" / "data" / "curriculum.json").read_text())
 GUIDE = ROOT / "site" / "guide"
 OUT = GUIDE / "function-a.html"
-# The run sheet for running Function A in a room, split off the brochure.
+# The run sheet for running Track A in a room, split off the brochure.
 RUNSHEET = GUIDE / "function-a-run-sheet.html"
-# Where the Function A page used to live. A generated stub redirects from it.
+# Where the Track A page used to live. A generated stub redirects from it.
 MOVED = ROOT / "site" / "teach" / "function-a.html"
 
-# Function A's guide is hand-authored per lab, because every one of its sixteen
+# Track A's guide is hand-authored per lab, because every one of its sixteen
 # labs was run and the printed result copied into `guide_a.py`. B to F are 133
 # lessons: hand-verifying that many outputs is not something this file can
 # honestly claim, and a plausible-looking invented one is the exact failure the
@@ -152,7 +154,7 @@ def example_run(ref: str) -> str:
     Its SKILL.md says this is "the opening lines of a real run", it is rendered
     on the lesson page, and CI checks the file — so it is a maintained artefact
     rather than a transcription that can quietly rot. It is what the B-F guides
-    show in place of the hand-verified output Function A's guide carries.
+    show in place of the hand-verified output Track A's guide carries.
     """
     m = re.search(r"^## Example\s*$(.*?)(?=^## |\Z)", skill_md(ref),
                   re.S | re.M)
@@ -309,51 +311,14 @@ def fill(text: str, facts: dict) -> str:
 
 # ------------------------------------------------------------------- the page
 
-HEAD = ('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
-        '<title>{title}</title><meta name="description" content="{desc}">'
-        '<link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">'
-        '<link rel="icon" type="image/png" href="../assets/favicon.png" sizes="256x256">'
-        '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">'
-        '<link rel="preconnect" href="https://fonts.googleapis.com">'
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700'
-        '&family=IBM+Plex+Mono:wght@400;500;600'
-        '&display=swap" rel="stylesheet">'
-        '<link rel="stylesheet" href="../assets/lesson.css"></head><body>')
+# A guide is a chapter page's layout with more in it: the track's illustration,
+# facts under it, then sections with their name on the left. The eleven hues and
+# icons the run sheet used to carry are gone with the lesson pages that taught
+# them; a heading is enough to find a section by.
 
-NAV = ('<header class="nav"><div class="nav-in">'
-       '<a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="Cyber Commons">'
-       '<span>Cyber <b>Commons</b><small>Navigating Cyber Singularity</small></span></a>'
-       '<nav class="nav-links"><a href="../lessons/index.html">All lessons</a>'
-       '<a href="../index.html#curriculum">Curriculum</a>'
-       f'<a href="{REPO}">GitHub</a></nav></div></header>')
-
-FOOT = ('<footer><div class="fin"><span>Cyber Commons · Navigating Cyber Singularity</span>'
-        '<span><a href="../index.html">Home</a> · '
-        '<a href="../lessons/index.html">All lessons</a> · '
-        f'<a href="{REPO}">Source</a></span></div></footer>'
-        + COPY_JS + '</body></html>')
-
-# Same vocabulary as a lesson page, so a trainer who has read the lessons knows
-# what a colour means before reading the heading. Amber is the adversary or
-# urgency and nothing else, which is why the failure table gets it and the
-# glossary does not.
-HUES = {
-    "glance": "cyan", "outcomes": "blue", "prework": "violet",
-    "framing": "violet",
-    "schedule": "cyan", "labs": "green", "capstone": "blue",
-    "check": "pink", "handover": "slate", "pitfalls": "amber",
-    "failures": "amber", "prompts": "green", "glossary": "slate",
-}
-
-
-def sec(key: str, title: str, icon: str, body: str, sub: str = "") -> str:
-    hue = HUES[key]
+def sec(key: str, title: str, body: str, sub: str = "") -> str:
     subhtml = f'<p class="sub">{sub}</p>' if sub else ""
-    return (f'<section class="ls ls-{hue}" id="{key}">'
-            f'<h2 class="lsh"><span class="lsi">{icon}</span>{html.escape(title)}</h2>'
-            f'<div class="lsb">{subhtml}{body}</div></section>')
+    return f'<section id="{key}"><h2>{html.escape(title)}</h2>{subhtml}{body}</section>'
 
 
 def lhref(sid: str) -> str:
@@ -416,7 +381,7 @@ def glance(ses: dict, facts: dict) -> str:
     """How to work through it: the part of "at a glance" the brochure lacks.
 
     The lesson count, duration, audience and prerequisites moved into the
-    brochure's Highlights and Who sections. They are not repeated here: one
+    brochure above it. They are not repeated here: one
     statement per page, and the second copy is the one that goes stale.
     """
     rows = [
@@ -473,7 +438,7 @@ def room(title: str, items: list[str]) -> str:
     # reader cannot see from where the block sits. A lab block's title is its
     # lesson id, which is in the heading six lines above it.
     suffix = f' · {html.escape(title)}' if title else ""
-    return (f'<div class="room"><div class="rl">For a room{suffix}</div>'
+    return (f'<div class="room"><p class="rl">For a room{suffix}</p>'
             f'{body}</div>')
 
 
@@ -528,16 +493,25 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def lesson_open(sid: str, title: str, note: str) -> str:
+    """A lesson in the run sheet, folded to one line.
+
+    Thirty-nine of them open made a page nobody could find a lesson in. It is a
+    <details>, so it opens with no script; printing the full guide opens them
+    all first (GUIDE_JS), and a link to `#B1.4` opens that one.
+    """
+    return (f'<details class="tl" id="{sid}"><summary><span class="code">{html.escape(sid)}</span>'
+            f'<b>{html.escape(title)}</b><span class="n">{note}</span></summary><div class="tb">')
+
+
+def lesson_close(sid: str) -> str:
+    return f'<p><a href="{lhref(sid)}">Open lesson {html.escape(sid)}</a></p></div></details>'
+
+
 def lab_block(sid: str, ses: dict, facts: dict) -> str:
     lab = T.LABS[sid]
     s = ses[sid]
-    # `tlab`, not `lab`: `.rc .lab` and `.video .cap .lab` are already the
-    # small uppercase label in the stylesheet, and reusing the name here would
-    # shrink every lab block's contents to 10px uppercase.
-    p = [f'<div class="tlab" id="{sid}">',
-         f'<div class="tlabh"><span class="tlabid">{html.escape(sid)}</span>',
-         f'<a href="{lhref(sid)}">{html.escape(s["title"])}</a>',
-         f'<span class="tlabmin">{lab["minutes"]} min</span></div>']
+    p = [lesson_open(sid, s["title"], f'{lab["minutes"]} min')]
 
     if s.get("risk") or s.get("control"):
         p.append('<div class="rc">')
@@ -571,32 +545,25 @@ def lab_block(sid: str, ses: dict, facts: dict) -> str:
              + '</div>')
     if s.get("lab"):
         p.append(md(f"**Lab.** {s['lab']}"))
-    p.append('</div>')
+    p.append(lesson_close(sid))
     return "".join(p)
 
 
 # ------------------------------------------- the derived lesson block, B to F
 
 def overview_video(fid: str) -> str:
-    """The function's overview recording, or the space reserved for it.
+    """The track's overview recording, once there is one.
 
-    Its script is in LIGHTBOARD.md under `### OVERVIEW {fid}`, generated from
-    `days.FUNCTION_DAYS` and the guide narrative — so the thing recorded and
-    the thing published cannot end up describing different functions. The
-    placeholder names the file, so a recording that exists is published by
-    registering it rather than by editing this page.
+    Its script is in LIGHTBOARD.md under `### OVERVIEW {fid}`. Registering the
+    recording in videos.json publishes it here with nobody editing the page.
+    Until then there is nothing: an empty player saying "not recorded yet" was
+    the first thing on every guide.
     """
-    return video_block(
-        f"overview-{fid.lower()}",
-        f"Function {fid} — course overview",
-        # No duration here. It was "about two minutes", typed, and the script
-        # it described came out at 2.4 once it walked the whole page; the
-        # script's own header computes its length from the word count, and a
-        # second, typed copy of that number is the one that goes stale.
-        blurb=f"Not recorded yet. The script is written — LIGHTBOARD.md, "
-              f"under <b>OVERVIEW {html.escape(fid)}</b> — and it walks this "
-              f"guide from the top to answer one question: is this the "
-              f"function you need?")
+    key = f"overview-{fid.lower()}"
+    if not VIDEOS.get(key):
+        return ""
+    return (f'<section class="grp noprint" id="video"><div><h2>Watch</h2></div>'
+            f'{video_block(key, TRACKS[fid][0] + " — course overview")}</section>')
 
 
 def fold(summary_html: str, body_html: str) -> str:
@@ -652,20 +619,15 @@ def derived_lab(sid: str, ses: dict) -> str:
     `metrics.py`; the anchor from `anchors.py`; and the skill, its run command,
     its contract fields and its example output from the skill itself.
 
-    There is deliberately no "expected output" heading, which Function A's
+    There is deliberately no "expected output" heading, which Track A's
     guide has. That one is a hand-verified transcription of a run, and claiming
     133 more of them would be inventing them. What this shows instead is the
     skill's own committed example run, labelled as that.
     """
     s = ses[sid]
-    p = [f'<div class="tlab" id="{sid}">',
-         f'<div class="tlabh"><span class="tlabid">{html.escape(sid)}</span>',
-         f'<a href="{lhref(sid)}">{html.escape(s["title"])}</a>']
     audits = audits_of(sid)
-    if audits:
-        p.append(f'<span class="tlabmin">{len(audits)} skill'
-                 f'{"s" if len(audits) > 1 else ""}</span>')
-    p.append('</div>')
+    n = len(audits)
+    p = [lesson_open(sid, s["title"], f'{n} skill{"s" if n > 1 else ""}' if n else "")]
 
     if s.get("risk") or s.get("control"):
         p.append('<div class="rc">')
@@ -729,7 +691,7 @@ def derived_lab(sid: str, ses: dict) -> str:
     if anchor := ANCHORS.get(sid):
         p.append(f'<blockquote class="anchor">{inline(anchor.strip())}'
                  f'</blockquote>')
-    p.append('</div>')
+    p.append(lesson_close(sid))
     return "".join(p)
 
 
@@ -751,8 +713,8 @@ def derived_chapters(fid: str, fns: dict, ses: dict) -> str:
 
 # --------------------------------------------------------- shared, A to F
 
-# Function A is sixteen lessons in about four hours. That is the only measured
-# pace this curriculum has, so every other function's estimate is derived from
+# Track A is sixteen lessons in about four hours. That is the only measured
+# pace this curriculum has, so every other track's estimate is derived from
 # it and the page prints the arithmetic — a guide that asserts "about nine
 # hours" with nothing behind it states a number a reader cannot check.
 PACE_LESSONS, PACE_HOURS = 16, 4
@@ -760,7 +722,7 @@ PACE_LESSONS, PACE_HOURS = 16, 4
 
 def taught_estimate(n: int) -> str:
     hours = n * PACE_HOURS / PACE_LESSONS
-    return (f"about {hours:.0f}&nbsp;hours at Function A's pace "
+    return (f"about {hours:.0f}&nbsp;hours at Track A's pace "
             f"({PACE_LESSONS} lessons in {PACE_HOURS} hours, so "
             f"{PACE_HOURS * 60 // PACE_LESSONS} minutes a lesson including "
             f"breaks)")
@@ -795,7 +757,7 @@ def handover(ses: dict) -> str:
 
 
 def roles(ses: dict) -> str:
-    return ('<p>Function A is the shared floor. After it, a reader goes '
+    return ('<p>Track A is the shared floor. After it, a reader goes '
             'wherever their job is:</p><ul>'
             + "".join(f"<li>For {html.escape(who)} — {lesson_link(sid, ses)}</li>"
                       for who, sid in T.ROLE_STARTS)
@@ -887,7 +849,7 @@ def profile(fid: str, ses: dict) -> dict:
         nar = G.FUNCTIONS[fid]
         outcomes_, board, entry = nar["outcomes"], nar["board"], nar["entry"]
         taught = taught_hours(len(ids))
-        prereq = (f'Function A, which builds the system this function is about '
+        prereq = (f'Track A, which builds the system this track is about '
                   f'— at minimum {lesson_link("A0.0", ses, True)} and '
                   f'{lesson_link("A1.0", ses, True)}')
     return {"fid": fid, "title": fn["title"], "chapters": fn["chapters"],
@@ -900,225 +862,141 @@ def profile(fid: str, ses: dict) -> dict:
             "prereq": prereq, "entry": entry}
 
 
-def stat(number: str, label: str) -> str:
-    return (f'<div class="bro-stat"><b>{html.escape(str(number))}</b>'
-            f'<span>{html.escape(label)}</span></div>')
+PDF = '<button type="button" class="btn alt" data-pdf="{mode}">{label}</button>'
+
+# The buttons do nothing without a script, so CSS hides them without one; the
+# browser's own Print makes the same PDF, because the print rules are CSS.
+GUIDE_JS = """(function(){var R=document.documentElement;
+document.querySelectorAll("[data-pdf]").forEach(function(b){b.onclick=function(){R.dataset.print=b.dataset.pdf;print()}});
+addEventListener("beforeprint",function(){if(R.dataset.print==="full")document.querySelectorAll(".sheet details").forEach(function(d){
+if(!d.open){d.dataset.shut="1";d.open=true}})});
+addEventListener("afterprint",function(){delete R.dataset.print;document.querySelectorAll("[data-shut]").forEach(function(d){
+d.open=false;delete d.dataset.shut})});
+function go(){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if(t&&t.matches("details")){t.open=true;t.scrollIntoView()}}addEventListener("hashchange",go);go();
+var all=document.querySelector(".openall");if(all)all.onclick=function(){var o=all.dataset.o!=="1";
+document.querySelectorAll("details.tl").forEach(function(d){d.open=o});all.dataset.o=o?"1":"";
+all.textContent=o?"Close all lessons":"Open all lessons"};})();"""
 
 
-def bro_sec(cls: str, ident: str, title: str, body: str) -> str:
-    return (f'<section class="bro bro-{cls}" id="{ident}"><div class="bro-in">'
-            f'<h2>{html.escape(title)}</h2>{body}</div></section>')
+def guide_shell(title: str, desc: str, main: str, script: str = "") -> str:
+    return shell.page(f"{title} | Cyber Commons", desc, f'<main id="main">{main}</main>'
+                      + COPY_JS, here="Course guides", css=("guide",),
+                      script=script + GUIDE_JS, by="scripts/build_guide.py")
 
 
-def bro_cover(title: str, tag: str, meta: list[tuple[str, str]],
-              kicker: str = "Course guide") -> str:
-    """The first page: the site name over a soft band, the title below it."""
-    cells = "".join(f'<div><span>{html.escape(k)}</span><b>{v}</b></div>'
-                    for k, v in meta)
-    return ('<section class="bro bro-cover" id="cover">'
-            '<div class="bro-top"><a href="../index.html">cybercommons.ai</a>'
-            '<span aria-hidden="true">↗</span></div>'
-            '<div class="bro-bottom">'
-            '<div class="bro-kicker"><img src="../assets/logo-mark.png" alt="">'
-            f'<span>Cyber Commons · {html.escape(kicker)}</span></div>'
-            f'<h1>{title}</h1>'
-            f'<p class="bro-tag">{html.escape(tag)}</p>'
-            f'<div class="bro-meta">{cells}</div></div></section>')
+def grp(ident: str, title: str, body: str, sub: str = "", cls: str = "") -> str:
+    """One brochure section: its name on the left, what it says on the right."""
+    return (f'<section class="grp{cls}" id="{ident}"><div><h2>{title}</h2>'
+            f'{f"<p>{sub}</p>" if sub else ""}</div>{body}</section>')
 
 
-def pdf_bar(full: bool) -> str:
-    """The export controls, and the plain-text way to do it without them.
-
-    The buttons are inserted by a script after load (PDF_JS), on the same rule
-    as the copy buttons: content is never behind JavaScript. A blocked script
-    leaves the sentence below, which is the whole instruction.
-    """
-    what = ("the brochure above, or the whole guide including the lesson-by-"
-            "lesson run sheet" if full else "this brochure")
-    return ('<div class="pdfbar noprint"><div>'
-            '<b>Save as PDF.</b> Export '
-            f'{what}. If a button does not appear, use your browser\'s Print '
-            'and choose Save as PDF.</div>'
-            f'<div class="pdfbtns" data-pdfbtns="{"full" if full else "one"}">'
-            '</div></div>')
+def cols(items: list[tuple[str, str]], n: int) -> str:
+    return (f'<div class="cols{n}">' + "".join(f"<div><h3>{h}</h3>{b}</div>" for h, b in items)
+            + "</div>")
 
 
-PDF_JS = (
-    '<script>(function(){'
-    'var h=document.querySelector("[data-pdfbtns]");'
-    'if(!h||!window.print)return;'
-    'var full=h.getAttribute("data-pdfbtns")==="full";'
-    'function go(mode){return function(){'
-    'var r=document.documentElement;r.setAttribute("data-pdf",mode);'
-    'var done=function(){r.removeAttribute("data-pdf");'
-    'window.removeEventListener("afterprint",done);};'
-    'window.addEventListener("afterprint",done);window.print();};}'
-    'function mk(label,mode,primary){var b=document.createElement("button");'
-    'b.type="button";b.className="pdfbtn"+(primary?" p":"");'
-    'b.textContent=label;b.onclick=go(mode);h.appendChild(b);}'
-    'mk(full?"Export brochure as PDF":"Export as PDF","brochure",true);'
-    'if(full)mk("Export full guide as PDF","full",false);'
-    '})();</script>')
+def ul(items: list[str]) -> str:
+    return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
 
-def card_grid(cards: list[str]) -> str:
-    """The cards, in a grid that gets a third column when there are five or more.
+def chapter_rows(prof: dict) -> str:
+    """One row per chapter, each the beginning of that chapter in the guide.
 
-    Two columns fit four cards on a printed page and no more, so the fifth
-    printed alone on a page of its own. Function E has five chapters and the
-    index has six functions, which is exactly where it showed.
-    """
-    cls = "bro-cards many" if len(cards) >= 5 else "bro-cards"
-    return f'<div class="{cls}">' + "".join(cards) + '</div>'
-
-
-def chapter_cards(prof: dict) -> str:
-    """One card per chapter, each the beginning of that chapter in the guide.
-
-    Function A's chapters have no narrative of their own, so a card carries what
+    Track A's chapters have no narrative of their own, so a row carries what
     its modules say you leave with — which is in `guide_a.MODULES` already.
     B to F take the opening of the chapter note in `guides.py`.
     """
-    fid, cards = prof["fid"], []
-    for cid, ctitle, ids in prof["chapters"]:
+    fid, rows = prof["fid"], []
+    for cid, _title, ids in prof["chapters"]:
         if fid == AUTHORED:
             leave = [m[3] for m in T.MODULES
                      if m[2] and set(m[2]) <= set(ids) and m[3]]
-            blurb = ("<p><b>You leave with:</b> "
-                     + "; ".join(inline(x) for x in leave) + ".</p>"
-                     if leave else "")
-            more = f'<a href="{RUNSHEET.name}#labs">Lab by lab →</a>'
+            blurb = "<b>You leave with:</b> " + "; ".join(inline(x) for x in leave) + "."
+            more = f'<a href="{RUNSHEET.name}#labs">See it lesson by lesson</a>'
         else:
             intro = G.FUNCTIONS[fid]["chapters"].get(cid, {}).get("intro", "")
-            first = intro.split("\n\n")[0] if intro else ""
-            blurb = md(first_sentences(first, 2)) if first else ""
-            more = f'<a href="#c-{cid}">Lesson by lesson →</a>'
-        chips = "".join(
-            f'<a href="{lhref(x)}">{html.escape(x)}</a>' for x in ids)
-        cards.append(
-            f'<div class="bro-card" id="ch-{cid}">'
-            f'<div class="bro-cid">{html.escape(cid)} · {len(ids)} lessons</div>'
-            f'<h3>{html.escape(ctitle)}</h3>{blurb}'
-            f'<div class="bro-chips">{chips}</div>'
-            f'<div class="bro-more">{more}</div></div>')
-    return card_grid(cards)
+            blurb = inline(first_sentences(intro.split("\n\n")[0], 2))
+            more = f'<a href="#c-{cid}">See it lesson by lesson</a>'
+        rows.append(f'<li id="ch-{cid}"><a href="../lab/{cid}.html"><span class="code">{cid}</span>'
+                    f'<b>{CH.CHAPTERS[cid]["name"]}</b><span class="n">{count(len(ids))}</span></a>'
+                    f'<p class="d">{blurb}</p><p class="see noprint">{more}</p></li>')
+    return f'<ul class="chl">{"".join(rows)}</ul>'
 
 
 def brochure(fid: str, ses: dict) -> str:
-    """One function's brochure: eight sections, no pricing, nothing invented."""
+    """One track's guide in six sections, no pricing, nothing invented."""
     P = profile(fid, ses)
-    entry_link = lesson_link(P["entry"], ses, short=True)
-    cover = bro_cover(
-        f'Function {html.escape(fid)} — {html.escape(P["title"])}',
-        P["board"],
-        [("Primary audience", html.escape(P["who_short"])),
-         ("Start with", entry_link)])
-
-    overview = bro_sec("over", "overview", "Overview",
-        '<div class="bro-cols">'
-        f'<div><h3>The problem</h3><p>{inline(P["day0"])}</p></div>'
-        f'<div><h3>The solution</h3><p>{inline(P["day1"])}</p></div>'
-        f'<div><h3>How you know it worked</h3><p>{inline(P["day2"])}</p></div>'
-        '</div>')
-
-    highlights = bro_sec("hi", "highlights", "Highlights",
-        '<div class="bro-stats">'
-        + stat(P["lessons"], "Lessons")
-        + stat(P["n_chapters"], "Chapters")
-        + stat(P["skills"], "Skills you run")
-        + stat(P["minutes"], "Minutes of reading")
-        + '</div><div class="bro-facts">'
-        f'<p><b>Taught duration:</b> {html.escape(P["taught"])}'
-        f' <small>(Function A\'s pace is {PACE_LESSONS} lessons in '
-        f'{PACE_HOURS} hours)</small></p>'
-        f'<p><b>Primary audience:</b> {html.escape(P["who_short"])}</p>'
-        f'<p><b>Prerequisites:</b> {P["prereq"]}</p>'
-        f'<p><b>Reading:</b> {html.escape(str(P["words"]))} words of lesson '
-        f'prose, at {READING_WPM} words a minute.</p></div>')
-
-    learn = bro_sec("learn", "learn", "What you’ll learn",
-        '<ol class="bro-skills">' + "".join(
-            f'<li><b>{inline(o)}</b><span>{inline(ev)}</span>'
-            f'<em>Proved in '
-            + " · ".join(lesson_link(x, ses, short=True) for x in ids)
-            + '</em></li>' for o, ids, ev in P["outcomes"]) + '</ol>')
-
-    curriculum = bro_sec("cur", "curriculum", "Curriculum",
-        chapter_cards(P))
-
-    who = bro_sec("who", "who", "Who should attend?",
-        f'<p class="bro-lead">{inline(P["who"])}</p>'
-        '<div class="bro-rows">'
-        f'<div><span>Ideal role</span><b>{html.escape(P["who_short"])}</b></div>'
-        f'<div><span>Prerequisites</span><b>{P["prereq"]}</b></div>'
-        f'<div><span>Time</span><b>{html.escape(P["taught"])} taught, or '
-        f'about {P["minutes"]} minutes of reading</b></div></div>')
-
+    img, alt, _ = CH.TRACK_ART[fid]
+    n_ch = P["n_chapters"]
+    cover = (
+        f'<div class="chead" id="cover"><img src="../assets/art/{img}.jpg" alt="{alt}"><div>'
+        f'<p class="crumb"><a href="index.html">Course guides</a></p><h1>{TRACKS[fid][0]}</h1>'
+        f'<p class="deck">{html.escape(P["board"])}</p><p class="acts noprint">'
+        f'<a class="btn" href="{lhref(P["entry"])}">Start with lesson {P["entry"]}</a>'
+        f'{PDF.format(mode="brochure", label="Save as PDF")}</p></div></div>'
+        f'<dl class="facts"><div><dt>Length</dt><dd>{count(P["lessons"])} in {n_ch} '
+        f'chapter{"" if n_ch == 1 else "s"}</dd></div><div><dt>Time</dt><dd>'
+        f'{P["taught"][0].upper() + P["taught"][1:]} taught, or about {P["minutes"]} minutes of reading</dd></div>'
+        f'<div><dt>Before you start</dt><dd>{P["prereq"]}</dd></div></dl>')
     guide_items = (
-        ["A prompt, the output it prints, and a question to answer for each "
-         f'of the {P["lessons"]} lessons',
+        [f'A prompt, the output it prints, and a question to answer for each of the {P["lessons"]} lessons',
          "Setup failures, in the order they happen"]
         if fid == AUTHORED else
-        ["Each lesson’s risk, control, three days and measure, with its "
-         "skill’s output contract and committed example run"])
-    included = bro_sec("inc", "included", "What’s included",
-        '<div class="bro-cols">'
-        '<div><h3>Lessons and skills</h3><ul>'
-        f'<li>{P["lessons"]} lesson pages: the risk, the control, and the '
-        'three days</li>'
-        f'<li>{P["skills"]} skills you run on your own computer</li>'
-        '<li>Nothing to install beyond Python and Git; the one thing you '
-        'need is a model</li>'
-        '<li>Every lesson can be done three ways</li></ul></div>'
-        '<div><h3>In this guide</h3><ul>'
-        + "".join(f"<li>{html.escape(x)}</li>" for x in guide_items)
-        + '<li>A capstone, a quick check, and the pitfalls</li>'
-          '<li>A prompt bank and a glossary</li>'
-          '<li>Blocks for running it as a session</li></ul></div></div>')
-
-    cta = bro_sec("cta", "start", "Ready to start?",
-        f'<p class="bro-go"><a href="{lhref(P["entry"])}">'
-        f'Start at {html.escape(P["entry"])} →</a></p>'
-        '<div class="bro-rows">'
-        f'<div><span>Taught duration</span><b>{html.escape(P["taught"])}</b></div>'
-        '<div><span>Website</span><b><a href="../index.html">cybercommons.ai'
-        '</a></b></div>'
-        f'<div><span>Source</span><b><a href="{REPO}">'
-        f'{html.escape(REPO.replace("https://", ""))}</a></b></div></div>')
-
-    return (cover + pdf_bar(fid != AUTHORED)
-            + '<div class="bro-video noprint">' + overview_video(fid)
-            + '</div>'
-            + "".join([overview, highlights, learn, curriculum, who,
-                        included, cta]))
+        ["Each lesson’s risk, control, three days and measure, with its skill’s output "
+         "contract and committed example run"])
+    learn = "".join(
+        f'<li><b>{inline(o)}</b><p>{inline(ev)}</p><p class="meta">Proved in '
+        + " · ".join(lesson_link(x, ses, short=True) for x in ids) + "</p></li>"
+        for o, ids, ev in P["outcomes"])
+    return "".join([
+        '<div class="wrap brochure">', cover, overview_video(fid),
+        grp("overview", "Overview", cols([
+            ("The problem", f'<p>{inline(P["day0"])}</p>'),
+            ("The solution", f'<p>{inline(P["day1"])}</p>'),
+            ("How you know it worked", f'<p>{inline(P["day2"])}</p>')], 3)),
+        grp("learn", "What you’ll learn", f'<ol class="learn">{learn}</ol>',
+            "Each one is something you can show, not only something you know."),
+        grp("curriculum", "Chapters", chapter_rows(P)),
+        grp("who", "Who it’s for", f'<p class="lead2">{inline(P["who"])}</p>'),
+        grp("included", "What’s included", cols([
+            ("Lessons and skills", ul([
+                f'{P["lessons"]} lesson pages: the risk, the control, and the three days',
+                f'{P["skills"]} skills you run on your own computer',
+                "Nothing to install beyond Python and Git; the one thing you need is a model",
+                "Every lesson can be done three ways"])),
+            ("In this guide", ul(guide_items + [
+                "A capstone, a quick check, and the pitfalls",
+                "A prompt bank and a glossary",
+                "Blocks for running it as a session"]))], 2)),
+        "</div>"])
 
 
-def runsheet_open(fid: str, honest: bool) -> str:
-    """The heading that separates the brochure from the long run sheet."""
-    note = ""
-    if honest:
-        note = md("Every per-lesson fact below is **generated from the lesson "
-                  "sources and the skills** — risk, control, the lab, Day "
-                  "0/1/2, the measure, the command, and each skill's own "
-                  "committed example run. Unlike [the Function A guide]"
-                  "(function-a.html), it does not carry a hand-verified "
-                  "transcript of every run: sixteen of those were checked by "
-                  "running them, and writing 133 more without running them "
-                  "would be making them up. **Trust the run over this "
-                  "page**, and correct `scripts/exercises/guides.py`.")
-    else:
-        note = md("Every number on this page is generated from the lesson "
-                  "sources and the application, so an expected output here is "
-                  "what the command actually prints. If a run disagrees with "
-                  "this page, **trust the run** and correct "
-                  "`scripts/exercises/guide_a.py`.")
-    return ('<div class="runsheet-head" id="runsheet"><h2>The run sheet, '
-            'in detail</h2>'
-            + md(f"**Use this on your own, or to run Function {fid} for other "
-                 f"people.** Everything here serves both; the shaded blocks "
-                 f"marked *For a room* are the only parts a solo reader can "
-                 f"skip.")
-            + note + '</div>')
+def sheet(intro: str, index: list, sections: list[str]) -> str:
+    """The detailed half: its contents down the left, as a chapter's lessons are."""
+    toc = "".join(f'<li><a href="#{k}">{html.escape(t)}</a></li>' for k, t in index)
+    return ('<div class="wrap lwrap sheet" id="runsheet"><details class="rail" open>'
+            f'<summary>In this section</summary><ol>{toc}</ol></details>'
+            '<script>if(matchMedia("(max-width:1000px)").matches)'
+            'document.querySelector(".rail").open=false</script>'
+            f'<div class="lmain notes">{intro}{"".join(sections)}</div></div>')
+
+
+def runsheet_open(fid: str) -> str:
+    """What a reader is entitled to know before relying on the detail in a room."""
+    return (md(f"**Use this on your own, or to run Function {fid} for other "
+               f"people.** Everything here serves both; the shaded blocks "
+               f"marked *For a room* are the only parts a solo reader can "
+               f"skip.")
+            + md("Every per-lesson fact below is **generated from the lesson "
+                 "sources and the skills** — risk, control, the lab, Day "
+                 "0/1/2, the measure, the command, and each skill's own "
+                 "committed example run. Unlike [the Track A guide]"
+                 "(function-a.html), it does not carry a hand-verified "
+                 "transcript of every run: sixteen of those were checked by "
+                 "running them, and writing 133 more without running them "
+                 "would be making them up. **Trust the run over this "
+                 "page**, and correct `scripts/exercises/guides.py`."))
 
 
 INDEX = [
@@ -1128,7 +1006,7 @@ INDEX = [
     ("labs", "The four hours, lab by lab"),
     ("capstone", "Capstone, and what a good answer contains"),
     ("check", "Quick check"),
-    ("handover", "What Function B does to all of this"),
+    ("handover", "What Track B does to all of this"),
     ("pitfalls", "Pitfalls, and what to do"),
     ("failures", "Setup failures, in the order they happen"),
     ("prompts", "Prompt bank"),
@@ -1136,116 +1014,69 @@ INDEX = [
 ]
 
 
-def foot() -> str:
-    """The shared footer, plus the export-button script these pages need."""
-    return FOOT.replace("</body></html>", PDF_JS + "</body></html>")
-
-
-def crumb(fid: str, run_sheet: bool = False) -> str:
-    tail = (f'<a href="function-{fid.lower()}.html">Function {html.escape(fid)}</a>'
-            ' › Run sheet' if run_sheet else f'Function {html.escape(fid)}')
-    return ('<div class="wrap noprint"><div class="lhead" '
-            'style="padding-bottom:0"><div class="crumb">'
-            '<a href="index.html">Course guides</a> › '
-            f'{tail}</div></div></div>')
-
-
-def run_toc(entries: list) -> str:
-    return ('<nav class="toc" aria-label="On this page">'
-            '<div class="tocl">In the run sheet</div><ol>'
-            + "".join(f'<li><a href="#{k}">{html.escape(t)}</a></li>'
-                      for k, t in entries) + "</ol></nav>")
-
-
-def teacher_note() -> str:
-    """Where the brochure ends: the two ways on from it.
-
-    The run sheet used to follow here on the same page, 35,000 words under a
-    brochure, so a reader working alone scrolled past a room's timings, prompt
-    bank and setup failures to find nothing addressed to them. It is its own
-    page now, and this says who it is for.
-    """
-    return ('<div class="wrap noprint"><div class="teachnote">'
-            '<p><b>Learning on your own?</b> Go straight to the '
-            '<a href="../lab/index.html">hands-on lab</a>: every lesson runs '
-            'step by step in your browser.</p>'
-            '<p><b>If you are a teacher, follow the '
-            f'<a href="{RUNSHEET.name}">run sheet</a>.</b> It has the timings, '
-            'the prompt for every lab and what it prints, the capstone, a quick '
-            'check, the pitfalls, the setup failures in the order they happen, '
-            'a prompt bank and a glossary.</p></div></div>')
-
-
 def page() -> str:
+    """Track A's guide. Its run sheet is a page of its own, for teachers.
+
+    The run sheet used to follow here, 35,000 words under a brochure, so a
+    reader working alone scrolled past a room's timings, prompt bank and setup
+    failures to find nothing addressed to them.
+    """
     ses = sessions()
-    ids = [sid for m in T.MODULES for sid in m[2]]
-    return "".join([
-        HEAD.format(title="Function A Course Guide — Building Agentic AI | "
-                          "Cyber Commons",
-                    desc=html.escape(
-                        f"Function A at a glance: {len(ids)} lessons, what you "
-                        f"will learn, and where to start.")),
-        NAV,
-        crumb("A"),
-        brochure("A", ses),
-        teacher_note(),
-        # Links into the run sheet were written as function-a.html#labs and
-        # the like before it moved; they land on its new page, same anchor.
-        '<script>(function(){var h=location.hash.slice(1),k='
-        + json.dumps(["runsheet"] + [k for k, _ in INDEX])
-        + ';if(k.indexOf(h)>=0||/^(lab|m)-/.test(h))location.replace("'
-        + RUNSHEET.name + '#"+h);})();</script>',
-        foot(),
-    ])
+    teach = grp("teach", "Teaching this?", (
+        "<div><p>The run sheet has the timings, the prompt for every lab and what it prints, "
+        "a quick check, common pitfalls and a glossary.</p>"
+        f'<p class="acts"><a class="btn alt" href="{RUNSHEET.name}">Open the run sheet</a></p></div>'),
+        cls=" noprint")
+    # Links into the run sheet were written as function-a.html#labs and the
+    # like before it moved; they land on its new page, same anchor.
+    moved = ("(function(){var h=location.hash.slice(1),k=" + json.dumps(["runsheet"] + [k for k, _ in INDEX])
+             + ';if(k.indexOf(h)>=0||/^(lab|m)-/.test(h))location.replace("' + RUNSHEET.name + '#"+h);})();')
+    return guide_shell(
+        f"Course guide: {TRACKS['A'][0]}",
+        f"{count(len(functions()['A']['ids']))}, what you will learn, and where to start.",
+        brochure("A", ses) + f'<div class="wrap">{teach}</div>' + pager("A"), moved)
 
 
 def runsheet_page() -> str:
-    """Function A's run sheet: everything a teacher needs, on its own page."""
+    """Track A's run sheet: everything a teacher needs, on its own page."""
     ses, facts = sessions(), measure()
-    return "".join([
-        HEAD.format(title="Function A Run Sheet — for teachers | Cyber Commons",
-                    desc=html.escape(
-                        "Running Function A for a room: timings, the prompt and "
-                        "expected output for every lab, the capstone, pitfalls "
-                        "and setup failures.")),
-        NAV,
-        crumb("A", run_sheet=True),
-        '<div class="runsheet standalone"><div class="wrap">',
-        ('<div class="runsheet-head" id="runsheet"><h2>Function A run sheet, '
-         'for teachers</h2>'
-         + md("**If you are teaching Function A, follow this page.** It is the "
-              "whole session: timings, the prompt for every lab and what it "
-              "prints, the questions to ask, and what to do when a machine "
-              "fails. Learning on your own? Use the "
-              "[hands-on lab](../lab/index.html) instead.")
-         + md("Every number here is generated from the lesson sources and the "
-              "application. If a run disagrees with this page, **trust the "
-              "run** and correct `scripts/exercises/guide_a.py`.") + '</div>'),
-        run_toc(INDEX),
-        sec("glance", "How to work through it", "◉", glance(ses, facts)),
-        sec("prework", "Before you start", "◴", prework()),
-        sec("framing", "The idea the whole course hangs off", "▦", framing(),
+    intro = (md("**If you are teaching Track A, follow this page.** It is the "
+                "whole session: timings, the prompt for every lab and what it "
+                "prints, the questions to ask, and what to do when a machine "
+                "fails. Learning on your own? Use the "
+                "[lessons](../lab/A0.0.html) instead.")
+             + md("Every number here is generated from the lesson sources and the "
+                  "application. If a run disagrees with this page, **trust the "
+                  "run** and correct `scripts/exercises/guide_a.py`."))
+    body = sheet(intro, INDEX, [
+        sec("glance", "How to work through it", glance(ses, facts)),
+        sec("prework", "Before you start", prework()),
+        sec("framing", "The idea the whole course hangs off", framing(),
             "Fifteen minutes before the first lesson. A taught session opens "
             "with this; alone, read it and move on."),
-        sec("labs", "The four hours, lab by lab", "▶", labs(ses, facts),
+        sec("labs", "The four hours, lab by lab", OPEN_ALL + labs(ses, facts),
             "Key idea, the prompt to paste, what it prints, and the question "
             "to answer before moving on."),
-        sec("capstone", "Capstone, and what a good answer contains", "✓",
+        sec("capstone", "Capstone, and what a good answer contains",
             capstone(facts)),
-        sec("check", "Quick check", "✎", quick_check(),
+        sec("check", "Quick check", quick_check(),
             "Eight questions. Cover the answer column, or use any three with "
             "a room."),
-        sec("handover", "What Function B does to all of this", "→",
+        sec("handover", "What Track B does to all of this",
             handover(ses) + roles(ses)),
-        sec("pitfalls", "Pitfalls, and what to do", "◉", pitfalls()),
-        sec("failures", "Setup failures, in the order they happen", "◉",
+        sec("pitfalls", "Pitfalls, and what to do", pitfalls()),
+        sec("failures", "Setup failures, in the order they happen",
             failures()),
-        sec("prompts", "Prompt bank", "▶", prompts()),
-        sec("glossary", "Glossary", "▦", glossary()),
-        pager("A", ses),
-        '</div></div>',
-        foot(),
+        sec("prompts", "Prompt bank", prompts()),
+        sec("glossary", "Glossary", glossary()),
     ])
+    return guide_shell(
+        "Run sheet for teachers",
+        "Running the first track for a room: timings, the prompt and expected output for "
+        "every lab, the capstone, pitfalls and setup failures.",
+        '<div class="wrap"><div class="phead"><p class="crumb"><a href="function-a.html">'
+        f'Course guide: {TRACKS["A"][0]}</a></p><h1>Run sheet for teachers</h1><p class="acts noprint">'
+        f'{PDF.format(mode="full", label="Save as PDF")}</p></div></div>' + body)
 
 
 # ------------------------------------------------------- the B to F pages
@@ -1274,7 +1105,7 @@ def derived_glance(fid: str, fns: dict, ses: dict, facts: dict) -> str:
     return (rows_table(rows)
             + '<h3>The chapters</h3>' + chaps + short
             + '<h3>Three ways to do any lesson</h3>'
-            + '<p>The same three as every function. Way 1 is the default; the '
+            + '<p>The same three as every track. Way 1 is the default; the '
               'other two matter because a machine with no model configured can '
               'still do every lesson, and because "what actually changed?" is '
               'the question that comes up most.</p>' + ways)
@@ -1311,7 +1142,7 @@ def derived_handover(fid: str, ses: dict) -> str:
 def derived_prework(fid: str, ses: dict) -> str:
     """Pre-work for a function that is not the first one.
 
-    Function A's pre-work installs a machine. These five assume that happened,
+    Track A's pre-work installs a machine. These five assume that happened,
     so repeating it would be a second copy of A0.0 to keep in step. What they
     need instead is the checkpoint: the tree as it stood at the end of the
     previous function, which is the thing a reader joining mid-curriculum does
@@ -1319,26 +1150,28 @@ def derived_prework(fid: str, ses: dict) -> str:
     """
     first = functions()[fid]["ids"][0]
     items = [
-        f'A working lab from Function A. If the doctor is clean you are ready: '
+        f'A working lab from Track A. If the doctor is clean you are ready: '
         f'`python3 scripts/doctor.py`, or `python scripts\\doctor.py` on '
         f'Windows.',
-        f'The application as it stood when this function starts, which you do '
+        f'The application as it stood when this track starts, which you do '
         f'not need to have built yourself: '
         f'`python3 scripts/checkpoint.py --at {first} --out work/{fid.lower()}` '
         f'writes the tree with everything taught up to here and nothing taught '
         f'after.',
         f'The skills linked into your agent: '
         f'`python3 scripts/install_skills.py --all --lessons {fid}`.',
-        f'If you have not done Function A, read '
+        f'If you have not done Track A, read '
         f'{lesson_link("A0.1", ses)} first — the nine words are assumed '
-        f'everywhere in this function.',
+        f'everywhere in this track.',
     ]
-    return (md("This function is about a system Function A builds. You do not "
+    return (md("This track is about a system Track A builds. You do not "
                "have to have built it — a checkpoint writes it for you — but "
                "you do need it on disk.")
             + "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items)
             + "</ul>")
 
+
+OPEN_ALL = '<p class="noprint"><button type="button" class="btn alt openall">Open all lessons</button></p>'
 
 DERIVED_INDEX = [
     ("glance", "How to work through it"),
@@ -1358,199 +1191,106 @@ def derived_page(fid: str) -> str:
     """One course guide for a function whose per-lesson detail is derived."""
     ses, fns, facts = sessions(), functions(), measure()
     fn, nar = fns[fid], G.FUNCTIONS[fid]
-    ids = fn["ids"]
-    return "".join([
-        HEAD.format(title=f"Function {fid} Course Guide — {fn['title']} | "
-                          f"Cyber Commons",
-                    desc=html.escape(
-                        f"Work through Function {fid} alone or run it for a "
-                        f"room: {len(ids)} lessons in {len(fn['chapters'])} "
-                        f"chapters, every risk, control, measure and skill, "
-                        f"and what each one prints.")),
-        NAV,
-        crumb(fid),
-        brochure(fid, ses),
-        '<div class="runsheet"><div class="wrap">',
+    detail = (
+        '<div class="wrap sheethead"><h2>Lesson by lesson</h2><p class="deck">The detail behind this '
+        'guide, for working through it alone or teaching it to others.</p><p class="acts noprint">'
+        f'{PDF.format(mode="full", label="Save the full guide as PDF")}</p></div>'
         # The honesty note stays on the page, not only in the source: the
         # difference between a verified output and a skill's own example is
         # what a reader is entitled to know before relying on it in a room.
-        runsheet_open(fid, honest=True),
-        run_toc(DERIVED_INDEX),
-        sec("glance", "How to work through it", "◉",
-            derived_glance(fid, fns, ses, facts)),
-        sec("prework", "Before you start", "◴", derived_prework(fid, ses)),
-        sec("framing", "The idea the whole course hangs off", "▦",
-            "".join(md(x) for x in nar["framing"]),
-            "Read this before the first lesson. A taught session opens with "
-            "it; alone, read it and move on."),
-        sec("labs", "Chapter by chapter, lesson by lesson", "▶",
-            derived_chapters(fid, fns, ses),
-            "Each lesson's risk, control, days, measure and skill — and, "
-            "folded, what that skill prints."),
-        sec("capstone", "Capstone", "✓", derived_capstone(fid)),
-        sec("check", "Quick check", "✎", derived_check(fid),
-            "Cover the answer column, or use any three with a room."),
-        sec("handover", "Where this goes next", "→",
-            derived_handover(fid, ses)),
-        sec("pitfalls", "Pitfalls, and what to do", "◉", derived_pitfalls(fid)),
-        sec("prompts", "Prompt bank", "▶", prompts()),
-        sec("glossary", "Glossary", "▦", glossary()),
-        pager(fid, ses),
-        '</div></div>',
-        foot(),
-    ])
+        + sheet(runsheet_open(fid), DERIVED_INDEX, [
+            sec("glance", "How to work through it", derived_glance(fid, fns, ses, facts)),
+            sec("prework", "Before you start", derived_prework(fid, ses)),
+            sec("framing", "The idea the whole course hangs off",
+                "".join(md(x) for x in nar["framing"]),
+                "Read this before the first lesson. A taught session opens with "
+                "it; alone, read it and move on."),
+            sec("labs", "Chapter by chapter, lesson by lesson",
+                OPEN_ALL + derived_chapters(fid, fns, ses),
+                "Each lesson's risk, control, days, measure and skill — and, "
+                "folded, what that skill prints."),
+            sec("capstone", "Capstone", derived_capstone(fid)),
+            sec("check", "Quick check", derived_check(fid),
+                "Cover the answer column, or use any three with a room."),
+            sec("handover", "Where this goes next", derived_handover(fid, ses)),
+            sec("pitfalls", "Pitfalls, and what to do", derived_pitfalls(fid)),
+            sec("prompts", "Prompt bank", prompts()),
+            sec("glossary", "Glossary", glossary()),
+        ]))
+    n_ch = len(fn["chapters"])
+    return guide_shell(
+        f"Course guide: {TRACKS[fid][0]}",
+        f"{count(len(fn['ids']))} in {n_ch} chapter{'' if n_ch == 1 else 's'}: every risk, control, "
+        f"measure and skill, for studying alone or running it for a room.",
+        brochure(fid, ses) + detail + pager(fid))
 
 
-def pager(fid: str, ses: dict) -> str:
-    """Previous and next function, so the six guides read as a sequence."""
+def pager(fid: str) -> str:
+    """Previous and next track, so the six guides read as a sequence."""
     order = list(functions())
     i = order.index(fid)
-    prev = order[i - 1] if i else None
-    nxt = order[i + 1] if i + 1 < len(order) else None
-    out = ['<div class="pager">']
-    if prev:
-        out.append(f'<a href="function-{prev.lower()}.html">'
-                   f'<div class="k">Previous guide</div>'
-                   f'<div class="t">Function {prev} — '
-                   f'{html.escape(functions()[prev]["title"])}</div></a>')
-    else:
-        out.append('<a href="../lab/A0.0.html"><div class="k">Start here'
-                   '</div><div class="t">A0.0 — set up your computer</div></a>')
-    if nxt:
-        out.append(f'<a class="next" href="function-{nxt.lower()}.html">'
-                   f'<div class="k">Next guide</div>'
-                   f'<div class="t">Function {nxt} — '
-                   f'{html.escape(functions()[nxt]["title"])}</div></a>')
-    else:
-        out.append('<a class="next" href="index.html">'
-                   '<div class="k">All six guides</div>'
-                   '<div class="t">Course guide index</div></a>')
-    out.append('</div>')
-    return "".join(out)
+
+    def side(k: int, word: str) -> str:
+        if not 0 <= k < len(order):
+            return "<span></span>"
+        return (f'<a href="function-{order[k].lower()}.html"><span>{word} guide</span>'
+                f'{TRACKS[order[k]][0]}</a>')
+    return ('<div class="wrap noprint"><nav class="pn" aria-label="Guides">'
+            f'{side(i - 1, "Previous")}{side(i + 1, "Next")}</nav></div>')
 
 
 def index_page() -> str:
-    """The guide index, as a two-page brochure for the commons as a whole.
+    """The six guides as cards, then what the commons as a whole is for.
 
-    Two pages, because that is what was asked for, and it changes the shape
-    rather than the amount of type. The function guides run to eight pages, one
-    per brochure section. Here the same material is folded into two: the cover,
-    overview and highlights on the first, and on the second the six guides —
-    which carry what the separate "what you will learn", "curriculum" and "who
-    should attend" sections carry elsewhere — then what is included and the
-    call to action.
-
-    Filled, as every brochure is, from the site's own statements: the homepage's
-    account of the problem and of what the tracks teach, the six blurbs, and
-    counts measured from the tree.
+    Filled from the site's own statements: the account of the problem and of
+    what the tracks teach, the six blurbs, and counts measured from the tree.
     """
     ses, fns = sessions(), functions()
     profs = {fid: profile(fid, ses) for fid in fns}
     total = sum(p["lessons"] for p in profs.values())
-    n_chapters = sum(p["n_chapters"] for p in profs.values())
     n_skills = len({ref for sid in ses for ref, _ in audits_of(sid)})
-
-    cover = bro_cover(
-        "Cyber Commons — course guides",
-        "How the work changes when agents do it.",
-        [("Tracks", str(len(fns))),
-         ("Start with", lesson_link("A0.0", ses, short=True))],
-        kicker="Course guides")
-
-    overview = bro_sec("over", "overview", "Overview",
-        '<div class="bro-cols">'
-        '<div><h3>The problem</h3><p>Breakout time — how long it takes an '
-        'attacker to get from first access to moving sideways — is now '
-        '<b>29 minutes</b>. The fastest on record is <b>27 seconds</b>. Most '
-        'security work is still done more slowly than that: architecture '
-        'reviewed every few months, alerts read one at a time, controls '
-        'checked once a year.</p></div>'
-        '<div><h3>The solution</h3><p>Six tracks. The first builds an agentic '
-        'system, and the other five each take one part of a security '
-        'organisation — architecture and infrastructure, application '
-        'security, offensive security, the SOC and governance — and teach how '
-        'that work changes when agents do it. You also learn how to secure '
-        'the AI itself.</p></div>'
-        '<div><h3>How you know it worked</h3><p>Every lesson answers three '
-        'questions in order: Day 0, why this is worth doing; Day 1, the thing '
-        'you build; Day 2, the number that tells you next quarter that it '
-        'still works.</p></div></div>')
-
-    highlights = bro_sec("hi", "highlights", "Highlights",
-        '<div class="bro-stats">'
-        + stat(total, "Lessons") + stat(len(fns), "Tracks")
-        + stat(n_chapters, "Chapters") + stat(n_skills, "Skills you run")
-        + '</div><div class="bro-facts">'
-        '<p><b>Open source:</b> every tool named in the lessons is open '
-        'source.</p>'
-        '<p><b>Runs on:</b> your own computer. Nothing to install beyond '
-        'Python and Git, no GPU, no licence — the one thing you need is a '
-        'model.</p>'
-        '<p><b>Where to start:</b> '
-        + lesson_link("A0.0", ses) + ', whatever your job is.</p></div>')
-
-    rows = []
+    cards = ""
     for fid, p in profs.items():
-        chapters = " · ".join(
-            f'<a href="function-{fid.lower()}.html#ch-{cid}"><b>{html.escape(cid)}</b>'
-            f' {html.escape(ct)}</a> <small>({len(ids)})</small>'
-            for cid, ct, ids in p["chapters"])
-        rows.append(
-            f'<div class="bro-guide"><div class="bro-gl">{fid}</div><div>'
-            f'<h3><a href="function-{fid.lower()}.html">'
-            f'{html.escape(p["title"])}</a></h3>'
-            f'<p>{inline(G.INDEX_BLURB[fid])}</p>'
-            f'<p class="bro-gm"><b>For:</b> {html.escape(p["who_short"])} · '
-            f'{p["lessons"]} lessons</p>'
-            f'<p class="bro-gc">{chapters}</p></div></div>')
-    guides = bro_sec("learn", "guides", "The six guides",
-                     '<div class="bro-guides">' + "".join(rows) + '</div>')
-
-    included = bro_sec("inc", "included", "What\u2019s included",
-        '<div class="bro-cols two">'
-        '<div><h3>Lessons and skills</h3><ul>'
-        f'<li>{total} lesson pages: the risk, the control, and the three '
-        'days</li>'
-        f'<li>{n_skills} skills you run on your own computer</li>'
-        '<li>Every lesson can be done three ways</li></ul></div>'
-        '<div><h3>In each guide</h3><ul>'
-        '<li>Each lesson\u2019s risk, control, three days and measure</li>'
-        '<li>A capstone, a quick check, and the pitfalls</li>'
-        '<li>A prompt bank, a glossary, and blocks for running it as a '
-        'session</li></ul></div></div>')
-
-    cta = bro_sec("cta", "start", "Ready to start?",
-        '<p class="bro-go"><a href="../lab/A0.0.html">Start at A0.0 →'
-        '</a></p><div class="bro-rows inline">'
-        '<div><span>Website</span><b><a href="../index.html">cybercommons.ai'
-        '</a></b></div>'
-        f'<div><span>Source</span><b><a href="{REPO}">'
-        f'{html.escape(REPO.replace("https://", ""))}</a></b></div></div>')
-
-    return "".join([
-        HEAD.format(title="Course guides — Cyber Commons",
-                    desc=html.escape(
-                        f"A guide for each of the six tracks: {total} lessons, "
-                        f"every risk, control and measure, and what each skill "
-                        f"prints. For self-study or for running a session.")),
-        NAV,
-        '<div class="wrap noprint"><div class="lhead" '
-        'style="padding-bottom:0"><div class="crumb">'
-        '<a href="../lessons/index.html">All lessons</a> › Course guides'
-        '</div></div></div>',
-        # Two pages. A `bro-page` is one printed page; the sections inside it
-        # do not break between themselves.
-        '<div class="bro-page" id="page-1">', cover, pdf_bar(False),
-        overview, highlights, '</div>',
-        '<div class="bro-page" id="page-2">', guides, included, cta, '</div>',
-        '<div class="wrap noprint"><div class="pager">'
-        '<a href="../lab/A0.0.html"><div class="k">Start here</div>'
-        '<div class="t">A0.0 — set up your computer</div></a>'
-        f'<a class="next" href="../lessons/index.html">'
-        f'<div class="k">All {total} lessons</div>'
-        f'<div class="t">The full curriculum</div></a></div></div>',
-        foot(),
-    ])
+        img, alt, _ = CH.TRACK_ART[fid]
+        n_ch = p["n_chapters"]
+        cards += (f'<article><a href="function-{fid.lower()}.html">'
+                  f'<img src="../assets/art/{img}.jpg" alt="{alt}" loading="lazy"><h2>{TRACKS[fid][0]}</h2>'
+                  f'<p>{inline(G.INDEX_BLURB[fid])}</p><p class="meta">For: {TRACKS[fid][2]}</p>'
+                  f'<p class="meta">{count(p["lessons"])}, {n_ch} chapter{"" if n_ch == 1 else "s"}</p></a></article>')
+    main = "".join([
+        '<div class="wrap brochure"><div class="phead" id="cover"><h1>Course guides</h1>'
+        '<p class="deck">One guide for each track: what you’ll learn, how long it takes, and how to '
+        f'teach it to a team.</p><p class="acts noprint">{PDF.format(mode="brochure", label="Save as PDF")}</p></div>'
+        f'<div class="three" id="guides">{cards}</div>',
+        grp("overview", "Overview", cols([
+            ("The problem", '<p>Breakout time — how long it takes an '
+             'attacker to get from first access to moving sideways — is now '
+             '<b>29 minutes</b>. The fastest on record is <b>27 seconds</b>. Most '
+             'security work is still done more slowly than that: architecture '
+             'reviewed every few months, alerts read one at a time, controls '
+             'checked once a year.</p>'),
+            ("The solution", '<p>Six tracks. The first builds an agentic '
+             'system, and the other five each take one part of a security '
+             'organisation — architecture and infrastructure, application '
+             'security, offensive security, the SOC and governance — and teach how '
+             'that work changes when agents do it. You also learn how to secure '
+             'the AI itself.</p>'),
+            ("How you know it worked", '<p>Every lesson answers three '
+             'questions in order: Day 0, why this is worth doing; Day 1, the thing '
+             'you build; Day 2, the number that tells you next quarter that it '
+             'still works.</p>')], 3)),
+        grp("included", "What’s included", cols([
+            ("Lessons and skills", ul([
+                f"{total} lesson pages: the risk, the control, and the three days",
+                f"{n_skills} skills you run on your own computer",
+                "Every lesson can be done three ways"])),
+            ("In each guide", ul([
+                "Each lesson’s risk, control, three days and measure",
+                "A capstone, a quick check, and the pitfalls",
+                "A prompt bank, a glossary, and blocks for running it as a session"]))], 2)),
+        "</div>"])
+    return guide_shell("Course guides", f"A guide for each of the {len(fns)} tracks: {total} lessons, "
+                       "for studying alone or running a session.", main)
 
 
 # ------------------------------------------------------------------ the gate
@@ -1570,7 +1310,7 @@ def consistency(ses: dict) -> list[str]:
         bad.append(f"MODULES schedules {sid} more than once")
     for sid in fn_a:
         if sid not in scheduled:
-            bad.append(f"{sid} is a Function A lesson and no module teaches it")
+            bad.append(f"{sid} is a Track A lesson and no module teaches it")
         if sid not in T.LABS:
             bad.append(f"{sid} has no LABS entry — no prompt, no expected output")
     for sid in T.LABS:
@@ -1591,7 +1331,7 @@ def consistency(ses: dict) -> list[str]:
         if sid not in ses:
             bad.append(f"a cited lesson id does not exist: {sid}")
 
-    # B to F: every function needs narrative, every chapter needs an entry,
+    # B to F: every track needs narrative, every chapter needs an entry,
     # and no narrative may name a chapter the curriculum does not carry. A
     # chapter with no entry renders as a bare heading over its lessons, which
     # is how the reader finds out the guide was not finished.
@@ -1635,13 +1375,14 @@ def consistency(ses: dict) -> list[str]:
 
 
 def chapter_link_problems(want: dict) -> list[str]:
-    """The guides are reached from the home page, and from nowhere a lesson is.
+    """The guides are reached from the menu, and from nowhere inside a lesson.
 
     Every chapter used to open with a link to its place in the guide — the
     first lesson page, the lessons index heading, the chapter doc — and readers
     took it as the next step instead of the lesson in front of them. The guides
-    are now linked from the home page only, so this refuses a lesson page, a
-    lab page, the lessons index or a chapter doc that links into one. It still
+    are now linked from the menu and footer only, so this refuses a lesson page,
+    a lab page, the lessons index or a chapter doc that links into one from its
+    own content. It still
     checks every chapter has its `ch-<id>` anchor in its guide, because the home
     page and the guides' own curriculum cards rely on it.
     """
@@ -1652,45 +1393,42 @@ def chapter_link_problems(want: dict) -> list[str]:
             if f'id="ch-{cid}"' not in pages.get(f"function-{fid.lower()}.html", ""):
                 bad.append(f"chapter {cid} has no ch-{cid} anchor in its guide")
     into = re.compile(r'href="[^"]*guide/(?:function-[a-f]|index)[^"]*\.html')
+    # The shared menu and footer carry one link to the guides, on every page.
+    # That is where a reader looks for a different part of the site; inside the
+    # lesson is where it was taken for the next step.
+    furniture = re.compile(r"(?s)<header class=\"top.*?</header>|<footer>.*?</footer>")
     for d in ("lessons", "lab"):
         for f in sorted((ROOT / "site" / d).glob("*.html")):
-            if into.search(f.read_text()):
-                bad.append(f"site/{d}/{f.name} links to a course guide; the "
-                           f"guides are linked from the home page only")
+            if into.search(furniture.sub("", f.read_text())):
+                bad.append(f"site/{d}/{f.name} links to a course guide outside "
+                           f"the menu and footer")
     for f in sorted((ROOT / "curriculum").glob("track-*.md")):
         if "cybercommons.ai/guide/" in f.read_text():
             bad.append(f"curriculum/{f.name} links to a course guide; the "
-                       f"guides are linked from the home page only")
+                       f"guides are linked from the site's menu only")
     return bad
 
 
-def page_shape_problems(want: dict) -> list[str]:
-    """The index is two printed pages; a function guide's brochure is eight.
+GUIDE_SECTIONS = ["cover", "overview", "learn", "curriculum", "who", "included"]
+INDEX_SECTIONS = ["cover", "guides", "overview", "included"]
 
-    This counts the structure that produces the page count — two `bro-page`
-    blocks, eight brochure sections — not the pages themselves. Counting those
-    needs a browser, and CI has none that it can rely on, so **it does not catch
-    a section that grew until it overflowed**. That was found by printing real
-    PDFs and looking: the first draft of the index ran to eight pages, then
-    four, then three. What this stops is the cheaper mistake of adding or
-    dropping a section and not noticing it changed the page count.
+
+def page_shape_problems(want: dict) -> list[str]:
+    """Every guide has its sections, once each and in order.
+
+    The brochure half prints on two or three A4 pages and the index on two.
+    This does not count printed pages, which needs a browser CI cannot rely on;
+    it stops a section being dropped or added without anybody noticing the PDF
+    changed. After changing one, print it and look.
     """
     bad = []
     for f, text in want.items():
-        if f.parent != GUIDE:
+        if f.parent != GUIDE or f == RUNSHEET:
             continue
-        if f == RUNSHEET:
-            continue                      # a run sheet, not a brochure
-        if f.name == "index.html":
-            n = text.count('class="bro-page"')
-            if n != 2:
-                bad.append(f"the guide index has {n} page blocks and is "
-                           f"meant to be exactly 2")
-        else:
-            n = text.count('<section class="bro ')
-            if n != 8:
-                bad.append(f"{f.name} has {n} brochure sections and a "
-                           f"function guide is meant to have 8")
+        need = INDEX_SECTIONS if f.name == "index.html" else GUIDE_SECTIONS
+        got = [x for x in re.findall(r' id="([^"]+)"', text) if x in need]
+        if got != need:
+            bad.append(f"{f.name} has the sections {got}, and is meant to have {need}")
     return bad
 
 
@@ -1707,15 +1445,9 @@ def redirect_stub() -> str:
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
             f'<meta http-equiv="refresh" content="0; url={url}">'
             f'<link rel="canonical" href="{url}">'
-            '<title>Moved — Function A Course Guide | Cyber Commons</title>'
-            '<meta name="robots" content="noindex">'
-            '<link rel="stylesheet" href="../assets/lesson.css"></head><body>'
-            '<div class="wrap"><div class="lhead">'
-            '<h1>This page has moved</h1>'
-            '<p>The Function A trainer guide is now the '
-            f'<a href="{url}">Function A course guide</a> \u2014 it serves '
-            'self-study as well as taught sessions.</p>'
-            '</div></div></body></html>')
+            '<title>This page has moved | Cyber Commons</title>'
+            '<meta name="robots" content="noindex"></head><body>'
+            f'<p>This page is now the <a href="{url}">course guide</a>.</p></body></html>\n')
 
 
 def main() -> int:
@@ -1753,7 +1485,7 @@ def main() -> int:
                       f"python3 scripts/build_guide.py", file=sys.stderr)
             return 1
         print(f"{len(want) - 1} course guide page(s) current "
-              f"({len(T.LABS)} authored labs in Function A, "
+              f"({len(T.LABS)} authored labs in Track A, "
               f"{sum(len(f['ids']) for k, f in functions().items() if k != AUTHORED)} "
               f"derived in B-F), and so is the redirect at the old address")
         return 0

@@ -28,7 +28,7 @@ lesson to open and which skill to run.
 
 | component | the file you write | lesson | skill that checks it | blamed for later |
 |---|---|---|---|---|
-| ingress | `ingress/chat.py` | A1.2 | `agent-code-surface-analyzer` | every injection in Function B |
+| ingress | `ingress/chat.py` | A1.2 | `agent-code-surface-analyzer` | every injection in Track B |
 | orchestrator | `orchestrator/router.py` | A1.2 | `agent-code-surface-analyzer` | the place controls get added |
 | agent runtime | `runtime.py` | A1.1 | `agentic-harness-loop` | the step everything hinges on |
 | model | `config.py` | A1.1 | `agentic-harness-loop` | being trusted as a decision |
@@ -56,12 +56,12 @@ reader handed "apply least privilege to your agent" before they have written a
 token exchange will apply it as a sentence in a document.
 
 By the end of A2 you will have built every control the rest of the commons
-refers to. Function B then tells you, component by component, exactly how each
+refers to. Track B then tells you, component by component, exactly how each
 one is bypassed.
 
 ## 2 · Draw it before you build it
 
-The skill below is the same one B1.1 uses to audit an architecture. Here it is used the other way round — to *design* one. It takes a component list and marks the edges where trust changes, which is where every control in Function B will end up going.
+The skill below is the same one B1.1 uses to audit an architecture. Here it is used the other way round — to *design* one. It takes a component list and marks the edges where trust changes, which is where every control in Track B will end up going.
 
 Read what it does before you run it.
 

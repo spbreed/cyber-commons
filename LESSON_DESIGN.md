@@ -257,8 +257,8 @@ until it stopped carrying a Day table at all.
 
 `FUNCTION_DAYS` carries the same three at function scale, plus **who** the
 function is for in job titles. It renders twice: in the function's own
-introduction lesson, and as the homepage's "How to use this" section, generated
-from the same data so the homepage cannot advertise a curriculum the lessons do
+introduction lesson, and as the Overview of that track's course guide, generated
+from the same data so the guide cannot advertise a curriculum the lessons do
 not deliver.
 
 Each of those lessons also declares its **metrics** in

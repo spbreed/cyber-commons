@@ -9,7 +9,7 @@ receives the control as paperwork.
 So the system comes first. Across thirteen lessons the reader builds
 CyberTravels — the reasoning loop, two MCP resource servers, workload identity,
 per-action delegation, scoped memory, signed agent-to-agent messages, a human
-gate, spans and an audit trail — and only then meets Function B, which re-reads
+gate, spans and an audit trail — and only then meets Track B, which re-reads
 every one of those components as an attack surface.
 
 **Every lesson here runs a skill that a later function reuses.** A1.3 runs
@@ -20,7 +20,7 @@ things to learn.
 
 The tree the lessons build against is `cybertravels/`, which is a real
 application: it starts, it serves, and it carries the eight labelled defects in
-`cybertravels/LABELS.md` that Function C later scans for.
+`cybertravels/LABELS.md` that Track C later scans for.
 """
 
 from .skills import skill_steps
@@ -57,7 +57,7 @@ lesson to open and which skill to run.
 
 | component | the file you write | lesson | skill that checks it | blamed for later |
 |---|---|---|---|---|
-| ingress | `ingress/chat.py` | A1.2 | `agent-code-surface-analyzer` | every injection in Function B |
+| ingress | `ingress/chat.py` | A1.2 | `agent-code-surface-analyzer` | every injection in Track B |
 | orchestrator | `orchestrator/router.py` | A1.2 | `agent-code-surface-analyzer` | the place controls get added |
 | agent runtime | `runtime.py` | A1.1 | `agentic-harness-loop` | the step everything hinges on |
 | model | `config.py` | A1.1 | `agentic-harness-loop` | being trusted as a decision |
@@ -85,7 +85,7 @@ reader handed "apply least privilege to your agent" before they have written a
 token exchange will apply it as a sentence in a document.
 
 By the end of A2 you will have built every control the rest of the commons
-refers to. Function B then tells you, component by component, exactly how each
+refers to. Track B then tells you, component by component, exactly how each
 one is bypassed.
 """,
  "steps": [
@@ -93,7 +93,7 @@ one is bypassed.
          "The skill below is the same one B1.1 uses to audit an architecture. "
          "Here it is used the other way round — to *design* one. It takes a "
          "component list and marks the edges where trust changes, which is "
-         "where every control in Function B will end up going.\n\n"
+         "where every control in Track B will end up going.\n\n"
          "Read what it does before you run it."),
   *skill_steps("architecture/agentic-architecture-map",
                "### The skill"),
@@ -318,7 +318,7 @@ lesson on what that enables. For now: notice that you are trusting them.
 
 "A1.3": {
  "concept": """
-### Three people, for the rest of Function A
+### Three people, for the rest of Track A
 
 Before the abstractions, the cast — they are real rows in
 `cybertravels/config.py` and they do not change again:
@@ -818,7 +818,7 @@ something to read. An investigation needs a record that can answer a question
 nobody asked in advance. A red-team finding needs a regression case to become a
 control rather than a memory.
 
-That is the argument for this chapter sitting before Function B rather than
+That is the argument for this chapter sitting before Track B rather than
 inside it: **the security work in the rest of the commons assumes these exist.**
 Build them while the system is small enough that adding them is an afternoon.
 
@@ -965,7 +965,7 @@ question an investigation actually asks first, which is what was *attempted*.
  ],
  "expect": "Each of the four questions answered or explicitly not, from real "
            "audit rows — and the fourth one probably failing, which is the "
-           "finding worth carrying into Function E.",
+           "finding worth carrying into Track E.",
  "challenge": "Add the motivating input and its origin to the audit row. Then "
               "re-run the check and notice that you have also just put "
               "traveller text into a long-lived store, which is F2.5's problem.",
@@ -1161,7 +1161,7 @@ something with a bypass.
 
 ### The same map, annotated differently
 
-| what you built | what it becomes in Function B |
+| what you built | what it becomes in Track B |
 |---|---|
 | ingress accepting traveller text | B1.2 — prompt injection |
 | the vendor MCP server | B1.3 — indirect injection, through a document you fetched |
@@ -1181,17 +1181,17 @@ own system described that way ships the same defect in the next one.
 Before you go on, measure one thing: what the agent you just built can reach and
 damage in a single run, if every instruction it followed were chosen by an
 attacker. That number decides how much autonomy it can be given, and it is the
-input to almost every decision in Function B.
+input to almost every decision in Track B.
 """,
  "steps": [
   ("md", "## 2 · Measure what you just built can reach\n\n"
          "The skill below computes reach and damage for a single run and maps "
          "that to an autonomy level. It is the last thing you do as the builder "
-         "and the first number Function B argues with."),
+         "and the first number Track B argues with."),
   *skill_steps("architecture/blast-radius-review", "### The skill"),
 
   ("md", "## 3 · Mark your own nine, and then do one small thing\n\n"
-         "Two tasks to close Function A, and **an assistant cannot do either "
+         "Two tasks to close Track A, and **an assistant cannot do either "
          "for you** — that is deliberate. Everything up to here can be driven "
          "by an agent that reads the lesson and runs the skill; these two ask "
          "what *you* now know.\n\n"
@@ -1231,7 +1231,7 @@ input to almost every decision in Function B.
          "yesterday at 3am?\n\n"
          "If any of the three is hard to answer, that is the signal — and the "
          "lesson to go back to is named in the answer you could not give. "
-         "Function B assumes all three."),
+         "Track B assumes all three."),
  ],
  "expect": "The set of objects one run can reach, the subset it can change, the "
            "irreversible actions among those, and the autonomy level that "

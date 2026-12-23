@@ -89,11 +89,11 @@ DEFAULT = FULL
 EXCEPTIONS: dict[str, tuple[frozenset[str], str]] = {
     "A0.1": (FULL - {"riskcontrol"},
              "A vocabulary lesson. Each of its nine words has a risk and a "
-             "control of its own, in the Function B lesson its table names; "
+             "control of its own, in the Track B lesson its table names; "
              "one Risk and one Control for all nine would be a summary of "
              "those, not a mechanism."),
     # The two function introductions whose Control was the table of contents.
-    # A1.0's read "Build it first. Every control in Function B attaches to a
+    # A1.0's read "Build it first. Every control in Track B attaches to a
     # component drawn here", and B1.0's "One picture, three chapters: the
     # architecture and its risks, then identity and ingress, then runtime and
     # the gateway" — a reading order, not a mechanism. Both also opened on the

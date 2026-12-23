@@ -11,16 +11,16 @@ customer profiles. Ordinary. Then it shipped an agentic platform, and became the
 one system this entire curriculum is taught on.
 
 Every lesson in all six functions is grounded in it. Not *illustrated with* —
-**grounded in**. When Function B names a component, it is a CyberTravels
-component. When Function D attacks something, it attacks CyberTravels. When
-Function E writes a detection, it writes it against CyberTravels' telemetry, and
-when Function F counts a control, it counts CyberTravels' controls.
+**grounded in**. When Track B names a component, it is a CyberTravels
+component. When Track D attacks something, it attacks CyberTravels. When
+Track E writes a detection, it writes it against CyberTravels' telemetry, and
+when Track F counts a control, it counts CyberTravels' controls.
 
 That is a deliberate cost. Any given lesson could find a sharper example of its
 own idea somewhere else, and several would. What you get instead is
 **accumulation**: the refund limit an attacker walks past in B1.2 is the same
-refund limit a detection watches for in Function E and a report counts in
-Function F. By the fourth function you are not learning a fourth example — you
+refund limit a detection watches for in Track E and a report counts in
+Track F. By the fourth function you are not learning a fourth example — you
 are watching a system you already understand fail in a new way.
 
 The alternative is what most security material does: a fresh example per topic,
@@ -60,8 +60,8 @@ his laptop's filesystem over standard I/O.
 Every one of those sentences is a design decision, and every one of them is
 also an attack surface. **That is the whole subject of this commons, and
 CyberTravels is the one system it is taught on.** You will attack CyberTravels in
-Function D, build the pipeline that reviews its code in Function C, detect it
-misbehaving in Function E, and govern it in Function F. It starts here, because
+Track D, build the pipeline that reviews its code in Track C, detect it
+misbehaving in Track E, and govern it in Track F. It starts here, because
 none of the rest is possible until the system is drawn.
 
 ### Zero trust, when the thing you cannot trust is the agent
@@ -93,7 +93,7 @@ when the model does the wrong thing, because sooner or later it will.
 
 ### How this function is organised: risks, then controls
 
-Function B is built out of two kinds of lesson, and the split is deliberate.
+Track B is built out of two kinds of lesson, and the split is deliberate.
 
 A **risk lesson** shows a failure happening, before anything tries to stop it.
 It names the component of CyberTravels it attacks and produces the evidence —
@@ -137,13 +137,13 @@ is not an agentic security problem; it is an ordinary one wearing a new hat.
 
 ## 5 · Where the six functions sit
 
-Function A built the system. The five after it take that same system and ask a different question of it.
+Track A built the system. The five after it take that same system and ask a different question of it.
 
 ## 6 · What the other four borrow from this one
 
 Not a claim about tidiness. It is why the map has to come first: every later function names a component of CyberTravels from it.
 
-## 7 · Function B, in order
+## 7 · Track B, in order
 
 ## Your turn
 

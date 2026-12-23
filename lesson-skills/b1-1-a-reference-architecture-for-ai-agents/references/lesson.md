@@ -161,7 +161,7 @@ And it computes something, which is the part that makes a map arguable rather th
 
 ## 3 · Read the crossings, then read what is missing
 
-Five crossings, and two of them are the whole of Function B's injection
+Five crossings, and two of them are the whole of Track B's injection
 material: **ingress → orchestrator** carries traveller text and
 **knowledge → agent runtime** carries retrieved documents, both from trust
 0 into components that hold authority. B1.2 is the first of those edges and
@@ -196,7 +196,7 @@ fifteen lessons are about.
 There is no `egress/`, for the reason above. The absence is the point, and it
 is visible in the tree rather than only in a sentence.
 
-Nine lessons later in Function C scan this tree rather than a fixture —
+Nine lessons later in Track C scan this tree rather than a fixture —
 C2.3 runs Semgrep over it, C2.4 verifies findings against it, C2.5 walks its
 call graph — and
 [`cybertravels/LABELS.md`](https://github.com/spbreed/cyber-commons/blob/master/cybertravels/LABELS.md)

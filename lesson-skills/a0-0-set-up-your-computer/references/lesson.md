@@ -19,25 +19,25 @@ not a product.
 ### Who it is for
 
 Five roles, and each one has a whole function written for it. You need one of
-them, not five — and everybody starts in Function A, which builds the system
+them, not five — and everybody starts in Track A, which builds the system
 the other five ask their questions of.
 
 - **Anyone who has never shipped an agent**, including all five roles below.
   You build CyberTravels' platform end to end before a single control is
-  argued about. → Function A.
+  argued about. → Track A.
 - **A security architect or product engineer** asked whether an agentic feature
-  is safe to ship, who needs a component map before a control list. → Function B.
+  is safe to ship, who needs a component map before a control list. → Track B.
 - **An application security engineer or penetration tester** who already runs
   SAST, DAST and manual testing, and now has to review code an agent wrote and
-  test a system that answers differently each time. → Function C.
+  test a system that answers differently each time. → Track C.
 - **A red team operator or AI security researcher** attacking a system with no
   fixed response, who has to report a result that survives being run again.
-  → Function D.
+  → Track D.
 - **A SOC analyst, detection engineer or incident responder** whose thresholds
   were tuned against a person doing twelve things an hour, now watching an agent
-  do fourteen hundred. → Function E.
+  do fourteen hundred. → Track E.
 - **A GRC lead, risk owner or somebody in the CISO's office** who has to say in
-  writing whether the estate is under control, and be right. → Function F.
+  writing whether the estate is under control, and be right. → Track F.
 
 This page asks for nothing but a computer. From A1.0 on, a lesson assumes you
 can read a Python function — not that you can write one, and not that you have
@@ -310,7 +310,7 @@ Every page is built from the same set of sections, in the same order, and the or
 1. **Risk and Control** — one sentence each, at the top: what goes wrong here, and what closes it. On the lessons that are about a system.
 2. **The hook** — a scene, before anything else. Deliberately *not* a summary: it is the consequence of not knowing the lesson. The summary is section 3.
 3. **What this lesson is** — the plain description, and the Day table.
-4. **The framework** — the concept and its diagram, plus in Functions E and F an *anchor* line saying which part of that function's single argument the lesson moves. This always comes before any code: teaching the how before the why is the most common way a good lesson lands badly.
+4. **The framework** — the concept and its diagram, plus in Tracks E and F an *anchor* line saying which part of that function's single argument the lesson moves. This always comes before any code: teaching the how before the why is the most common way a good lesson lands badly.
 5. **In CyberTravels** — the idea in the running case study.
 6. **The skill** — the `SKILL.md` as it exists in [`skills/`](https://github.com/spbreed/cyber-commons/tree/master/skills), pasted in rather than copied out, so a fix is one edit to one file.
 7. **Run it** — the run block, the same on every page.
@@ -321,7 +321,7 @@ Deciding whether to read a lesson takes section 3 alone. If you already know the
 
 A section that is present on every page regardless of whether it has anything to say stops being a heading and becomes a form. The set a given lesson renders is declared in [`scripts/exercises/layout.py`](https://github.com/spbreed/cyber-commons/blob/master/scripts/exercises/layout.py), with the reason for each omission, and a check refuses both an empty section and prose left behind for a section that no longer renders.
 
-**The hook is always CyberTravels.** It sells corporate travel, and its product is an agentic platform of four agents — a workflow agent that books and refunds, a retrieval advisor, a coding agent, and a file-system agent reading vendor documents. Alex is the product engineer who shipped it. One system, every lesson. That is a deliberate cost — a lesson could always find a sharper example of its own idea — and the payoff is cumulative: the refund limit an attacker walks past in Function B is the one a detection watches in Function E and a report counts in Function F.
+**The hook is always CyberTravels.** It sells corporate travel, and its product is an agentic platform of four agents — a workflow agent that books and refunds, a retrieval advisor, a coding agent, and a file-system agent reading vendor documents. Alex is the product engineer who shipped it. One system, every lesson. That is a deliberate cost — a lesson could always find a sharper example of its own idea — and the payoff is cumulative: the refund limit an attacker walks past in Track B is the one a detection watches in Track E and a report counts in Track F.
 
 ### The three questions every page answers
 

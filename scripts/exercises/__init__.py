@@ -24,7 +24,7 @@ from .casestudies import EXERCISES as _cases
 from .register import EXERCISES as _register
 from .incident import EXERCISES as _incident
 from .intros import EXERCISES as _intro
-from .track_a import EXERCISES as _a        # Function A — build it first
+from .track_a import EXERCISES as _a        # Track A — build it first
 from .track_a0 import EXERCISES as _a0      # how to run the commons at all
 from .track_b1 import EXERCISES as _b1
 from .track_b2 import EXERCISES as _b2

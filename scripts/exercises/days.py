@@ -65,7 +65,7 @@ FUNCTION_DAYS: dict[str, dict[str, str]] = {
          "token (one), memory entries carrying an origin (all of them), audit "
          "rows answering all four investigation questions (usually three, and "
          "the fourth is the finding), and the blast radius you carry into "
-         "Function B. None of those is 'it worked once'.",
+         "Track B. None of those is 'it worked once'.",
 },
 
 "B": {
@@ -211,7 +211,7 @@ FUNCTION_DAYS: dict[str, dict[str, str]] = {
 
 # The lesson that opens each function, and therefore the one that carries the
 # function-level Day 0/1/2 block. A0.0 is deliberately not here: it sets the machine up
-# and says how to use the commons, which is not Function A's argument.
+# and says how to use the commons, which is not Track A's argument.
 FUNCTION_INTRO: dict[str, str] = {
     "A": "A1.0", "B": "B1.0", "C": "C2.0", "D": "D1.0", "E": "E1.0",
     "F": "F1.0",
@@ -234,7 +234,7 @@ DAYS.update({
          "where it lives and the lesson that attacks it.",
          "Of the nine, how many you can point at in the tree — a file, not a "
          "definition. Nine is the target; a word you cannot place is the "
-         "Function A lesson to read first."),
+         "Track A lesson to read first."),
 "B1.0": ("\"Secure the agent\" has no referent until the system is drawn, so "
          "every control argument is really an argument about the picture.",
          "Read the three chapters in order: the architecture and its risks, "
@@ -367,7 +367,7 @@ DAYS.update({
           "Four columns — scene, component, control, owning lesson — and a rule "
           "that no row ships without the fourth.",
           "Rows with an owning lesson. This is the register's own coverage, and "
-          "it is the number Function B is graded on."),
+          "it is the number Track B is graded on."),
 
 "B1.19": ("A control list written after shipping agents covers the new rows "
           "and reports a number about the wrong denominator \u2014 while the "
@@ -1320,5 +1320,5 @@ DAYS.update({
    "one run can reach and damage.",
    "Blast radius: objects reachable, the subset writable, and the irreversible "
    "actions among them. That number decides how much autonomy the agent can "
-   "carry into Function B."),
+   "carry into Track B."),
 })

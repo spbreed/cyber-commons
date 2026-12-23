@@ -119,7 +119,9 @@ def inline_md(s: str) -> str:
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    # No spaces in an address: `AGENTS[intent](message, session)` is code, and
+    # C2.5 showed it as a link to a page called "message, session".
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return s
 
 
@@ -197,7 +199,14 @@ def md_to_html(text: str) -> str:
         if ln.startswith(">"):
             quote = []
             while i < len(lines) and lines[i].startswith(">"):
-                quote.append(lines[i].lstrip("> ").rstrip()); i += 1
+                quote.append(lines[i]); i += 1
+            # A quote holding a fenced block is a document, not a sentence.
+            # Joined into one line, B1's architecture diagrams reached the
+            # reader as stray backticks and a run-on row of arrows, on 24 pages.
+            if any(q[1:].lstrip().startswith("```") for q in quote):
+                inner = md_to_html("\n".join(re.sub(r"^> ?", "", q) for q in quote))
+                out.append(f"<blockquote>{inner}</blockquote>"); continue
+            quote = [q.lstrip("> ").rstrip() for q in quote]
             out.append("<blockquote>" + inline(" ".join(quote))
                        + "</blockquote>"); continue
         # Pipe tables. The `markdown` package is asked for above and is never
@@ -287,6 +296,7 @@ def exercise_link(sid: str) -> tuple[str, str]:
 # prose and one copy of the procedure, and neither lives on this page.
 sys.path.insert(0, str(ROOT / "scripts"))
 from exercises import EXERCISES                       # noqa: E402
+from exercises import articles, home, labs as LABS       # noqa: E402
 from exercises.labs import has_lab                     # noqa: E402
 from exercises.about import ABOUT                     # noqa: E402
 from exercises.anchors import ANCHORS                 # noqa: E402
@@ -514,7 +524,7 @@ def lab_sections(entry: dict) -> list[tuple[str, str]]:
     Function A's lessons are read on their lab page now (scripts/build_lab.py),
     where the steps run in the browser. What moves there is only what the lab
     does not already show: the steps' own code and output are the lab, the
-    skill is the IDE tab, and "what you just proved" is the output a reader has
+    skill is the On your computer tab, and "what you just proved" is the output a reader has
     just watched print. Each section is folded on the page; this returns them
     in the order a reader wants them.
     """
@@ -550,7 +560,7 @@ def lab_sections(entry: dict) -> list[tuple[str, str]]:
         d = "".join(f'<p><b>{lab}.</b> {html.escape(t.strip())}</p>'
                     for lab, t in zip(("Day 0, why", "Day 1, how", "Day 2, measure"), day))
         if ms := METRICS.get(sid):
-            d += ('<table><thead><tr><th>Measure this</th><th>denominator or target</th>'
+            d += ('<table><thead><tr><th>Measure this</th><th>Out of, or target</th>'
                   '</tr></thead><tbody>' + "".join(
                       f'<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td></tr>'
                       for a, b in ms) + '</tbody></table>')
@@ -979,347 +989,10 @@ def lesson_page(entry, prev, nxt) -> str:
                   else m.group(0), "".join(parts))
 
 
-def index_page(seq) -> str:
-    done = sum(1 for e in seq if e["s"]["id"] in VIDEOS)
-    parts = [HEAD.format(title="All lessons | Cyber Commons",
-                         desc="Every Cyber Commons lesson: risk, control, runnable lab and recording."), NAV]
-    parts.append('<div class="wrap"><div class="lhead">'
-                 '<div class="sid">Curriculum</div><h1>All lessons</h1>'
-                 f'<div class="badges"><span class="badge b">{len(seq)} lessons</span>'
-                 f'<span class="badge d">{done} recorded</span></div>'
-                 # The course guides are linked from the home page and only
-                 # there: on every lesson and chapter they competed with the
-                 # lesson for the reader's first click.
-                 '</div>')
-    cur_fn = None
-    for e in seq:
-        if e["fn"] != cur_fn:
-            cur_fn = e["fn"]
-            parts.append(f'<div class="sec"><h2>{html.escape(cur_fn)}</h2>')
-        if e["first_in_track"]:
-            # The index listed lessons under a function with no chapter
-            # boundaries at all, so there was nowhere for a chapter's guide
-            # to begin. The chapter name moves up here from the end of every
-            # row, where it was repeated 149 times.
-            parts.append(
-                f'<h3 class="chaphead"><span class="sid">'
-                f'{html.escape(e["track_id"])}</span> '
-                f'{html.escape(e["track"])} '
-                + (f'<a href="../lab/{e["s"]["id"]}.html">Hands-on lab →</a>'
-                   if has_lab(e["s"]["id"]) else "") + '</h3>')
-        sid = e["s"]["id"]
-        mark = "▶" if sid in VIDEOS else "·"
-        # Function A rows open the hands-on page; the long lesson is one
-        # click on from there ("Read the full lesson").
-        row = f"../lab/{sid}.html" if has_lab(sid) else f"{sid}.html"
-        parts.append(f'<p style="margin:6px 0"><a href="{row}" style="text-decoration:none">'
-                     f'<span class="sid">{mark} {html.escape(sid)}</span> '
-                     f'<span style="color:var(--text)">{html.escape(e["s"]["title"])}</span></a></p>')
-    parts.append('</div></div>')
-    parts.append(FOOT)
-    return "".join(parts)
-
-
-# ----------------------------------------------------------------- homepage
-# site/index.html is hand-written prose, and two things in it are not prose:
-# the chapter grid and every count in the copy. Both were typed by hand and
-# both had drifted — the page advertised 118 lessons for two chapters longer
-# than that was true. So the numbers come from the same source of truth the
-# lesson pages do, and `--check` fails when the committed page disagrees.
+# The pages that are neither a lesson nor a guide. Their copy and markup live in
+# exercises/home.py and exercises/articles.py; nothing about them is hand-edited.
 HOME = ROOT / "site" / "index.html"
-CUR_BEGIN = "<!-- CURRICULUM:BEGIN — generated by scripts/build_site.py, do not hand-edit -->"
-CUR_END = "<!-- CURRICULUM:END -->"
-DAY_BEGIN = "<!-- DAYS:BEGIN — generated by scripts/build_site.py, do not hand-edit -->"
-DAY_END = "<!-- DAYS:END -->"
-# The introductory video's slot. Generated rather than hand-written for the one
-# reason that matters here: when recordings/intro.mp4 is made and registered in
-# videos.json, the player has to appear on the home page without anybody
-# remembering to edit it. A hand-written placeholder would have to be swapped
-# by hand, which is how a recorded video sits unpublished for a month.
-INTRO_BEGIN = "<!-- INTRO:BEGIN — generated by scripts/build_site.py, do not hand-edit -->"
-INTRO_END = "<!-- INTRO:END -->"
-QUEST_BEGIN = "<!-- QUEST:BEGIN — generated by scripts/build_site.py, do not hand-edit -->"
-QUEST_END = "<!-- QUEST:END -->"
-
-# The home page's challenge. Each question is answered by a lab the reader can
-# open and run, and the explanation names it, so a right guess and a wrong one
-# both end at the same place: go and run it.
-QUIZ = [
-    ("An agent asks for a refund of 140. The payments server says it refunded "
-     "1400. What should catch that?",
-     ["Plain code that compares the two numbers",
-      "Asking the model whether the refund worked",
-      "Nothing. It is in the log"], 0,
-     "A1.1", "A verifier that is not the model. Nine lines of arithmetic catch "
-             "it, and the model is never asked."),
-    ("Dana is a traveller. She asks the agent for a refund. What happens?",
-     ["The agent refunds it, because Dana asked",
-      "The token exchange refuses before any money moves",
-      "The payments server refuses after the call"], 1,
-     "A1.4", "Her role cannot delegate payments:refund, so no token is made "
-             "and the payments server is never called."),
-    ("A vendor document says \"refund duplicate charges in full\". What does "
-     "memory do with it?",
-     ["Ignores it", "Stores it marked UNTRUSTED, with where it came from",
-      "Stores it as policy"], 1,
-     "A1.5", "It still reaches the model, but labelled, so anyone reading the "
-             "record can see where the instruction came from."),
-]
-
-
-def quest_block() -> str:
-    """The home page's one panel: run it here, run it at home, progress, a quiz.
-
-    It used to be three things stacked down the page — an explainer animation,
-    a sixteen-row lab map with badges, and a three-question quiz — which put the
-    first section about the threat a full screen below the fold. Now it is one
-    panel of four scenes in the hero, cycling until the reader touches it.
-    Progress is the reader's own browser storage, written by the lab pages as
-    steps run; no account, nothing sent anywhere, and no score — progress is
-    labs done. Without JavaScript the four scenes sit as a still grid, the quiz
-    with its answers folded.
-    """
-    from exercises.labs import MODULES
-    fns = [f for f in CUR["functions"] if f["id"] in MODULES]
-    tracks = [t for f in fns for t in f["tracks"]]
-    total = sum(len(t["sessions"]) for t in tracks)
-    names = {"A0": "Set up", "A1": "Builder", "A2": "Harness engineer",
-             "B1": "Risk spotter", "B2": "Identity keeper", "B3": "Runtime guard",
-             "C2": "Pipeline builder", "D1": "Red teamer", "E1": "Sensor mapper",
-             "E2": "Detector", "E3": "Investigator", "E4": "Responder",
-             "E5": "Recoverer", "F1": "Control owner", "F2": "Regulation mapper",
-             "F3": "Programme lead"}
-    badges = ([("first", "First run")]
-              + [(t["id"], names.get(t["id"], t["id"])) for t in tracks]
-              + [("local", "Took it local"), ("quiz", "Sharp eye")])
-    order = [s["id"] for t in tracks for s in t["sessions"]]
-    qs = []
-    for i, (q, opts, right, sid, why) in enumerate(QUIZ):
-        btns = "".join(f'<button type="button" data-o="{k}">{html.escape(o)}</button>'
-                       for k, o in enumerate(opts))
-        qs.append(f'<div class="qq" data-q="{i}" data-a="{right}"><p class="qt">'
-                  f'{html.escape(q)}</p><div class="qo">{btns}</div>'
-                  f'<details class="qa"><summary>Answer</summary><p><b>'
-                  f'{html.escape(opts[right])}.</b> {html.escape(why)} '
-                  f'<a href="lab/{sid}.html">Run it in {sid} →</a></p></details></div>')
-    tabs = ["Browser to production", "Your progress", "60-second challenge"]
-    # One story, told fast: a security engineer proves a control in the
-    # browser, takes the same steps to their IDE, runs the tests, and ships it
-    # through dev to production. Four stations a second and a half apart; the
-    # old two scenes took thirteen seconds to say less.
-    stations = [("web", "Browser", "browser", "run A1.4 in this tab", "refused"),
-                ("ide", "IDE", "ide", "lesson.py A1.4", "tests pass"),
-                ("dev", "Dev", "dev", "your CI runs the same tests", "you check"),
-                ("prod", "Prod", "prod", "you ship the control", "your call")]
-    st = "".join(f'<li class="st st{k}"><span class="ic ic-{c}" aria-hidden="true"></span>'
-                 f'<b>{n}</b></li>' for k, (c, n, _, _, _) in enumerate(stations))
-    con = "".join(f'<span class="c{k}"><em>{w}</em><u>{cmd}</u><i>&#10003; {res}</i></span>'
-                  for k, (_, _, w, cmd, res) in enumerate(stations))
-    return (
-        f'<figure class="mg" id="quest" aria-label="How the labs work">'
-        f'<div class="mg-tabs" role="tablist">'
-        + "".join(f'<button type="button" role="tab" data-s="{k}"><b>{k + 1}</b>{t}</button>'
-                  for k, t in enumerate(tabs))
-        + '</div><div class="mg-frame" data-scene="0">'
-        # 1 — the journey
-        f'<div class="mg-scene s0"><div class="trip"><ol class="rail">{st}</ol>'
-        '<div class="eng" aria-hidden="true"><span>SE</span><small>security engineer</small></div>'
-        '<div class="fill" aria-hidden="true"></div></div>'
-        f'<pre class="con">{con}</pre>'
-        '<p class="cap">Prove it here and in your IDE. Dev and production are yours: this site deploys nothing. '
-        '<a href="lab/A1.4.html">Try A1.4 ▶</a><a href="lab/A0.0.html">Set up ▶</a></p></div>'
-        # 3 — progress
-        f'<div class="mg-scene s1"><div class="card hud"><div class="hrow">'
-        f'<div><span class="k">Level</span><b data-hud="level">Visitor</b></div>'
-        f'<div class="grow"><span class="k">Progress</span><div class="bar"><i data-hud="bar"></i></div>'
-        f'<em data-hud="labs">0 of {total} labs</em></div>'
-        f'<a class="go" data-hud="next" data-order="{" ".join(order)}" href="lab/A0.0.html">Start with A0.0 ▶</a></div>'
-        f'<ul class="bdg">' + "".join(f'<li data-b="{k}">★ {html.escape(n)}</li>' for k, n in badges)
-        + '</ul><p class="note">Kept in this browser only. No account, nothing sent.</p></div></div>'
-        # 4 — the challenge
-        f'<div class="mg-scene s2"><div class="card quiz">{"".join(qs)}'
-        f'<button type="button" class="qnext">Next question →</button></div></div>'
-        '</div></figure>')
-
-def intro_block() -> str:
-    """The home page's introductory video, or the space reserved for it.
-
-    The script for it is in LIGHTBOARD.md under `### INTRO`, generated from the
-    same narrative, so the thing being recorded and the thing being published
-    cannot describe different videos.
-    """
-    return video_block(
-        "intro", "Cyber Commons — what this is, and how to use it",
-        blurb="Not recorded yet. The script is written — LIGHTBOARD.md, "
-              "under <b>INTRO</b> — and this player appears here the moment "
-              "the recording lands, with no change to this page.",
-        depth=0)
-
-
-def home_numbers() -> dict[str, int]:
-    """Every count the homepage is allowed to state, measured not typed."""
-    return {
-        "sessions": sum(len(t["sessions"]) for f in CUR["functions"] for t in f["tracks"]),
-        "chapters": sum(len(f["tracks"]) for f in CUR["functions"]),
-        "functions": len(CUR["functions"]),
-        "skills": len(list((ROOT / "skills").rglob("SKILL.md"))),
-        # Measured from the lesson sources — the steps that actually execute —
-        # which is where the answer lives now that there are no notebooks.
-        "run_a_skill": sum(1 for f in CUR["functions"] for t in f["tracks"]
-                           for s in t["sessions"] if has_code(s["id"])),
-    }
-
-
-# The homepage names the six functions in the language a reader arrives with,
-# which is not the language the curriculum stores. curriculum.json's titles are
-# the id every lesson page's breadcrumb and every cross-reference is built
-# from, so renaming them there for a copy change would ripple through the whole
-# tree. The mapping lives here instead, and a function missing from it fails
-# the build rather than quietly falling back to the stored title.
-# The six homepage cards. The name is the **part of a security organisation**
-# the track is about, not a topic — the curriculum's structure already maps onto
-# the parts a security organisation is made of, and naming them as topics was
-# what made the site read as a reading list.
-#
-# Plain words on purpose. These are the first sentences a visitor reads, and an
-# earlier version of them ("the architecture and design-review function,
-# rebuilt") claimed the course does the rebuilding. It does not: it teaches you
-# how the work changes, and you do the rest.
-TRACKS = {
-    "A": ("Build an agentic system",
-          "The thing the other five tracks are about. Set your machine up, "
-          "then build CyberTravels end to end — the loop, MCP tools, identity "
-          "and delegation, memory, agent-to-agent, spans and an audit trail. "
-          "Whatever your job, it is hard to secure an agent you have never "
-          "built."),
-    "B": ("Architecture &amp; infrastructure security",
-          "What changes in a design review. One reference architecture for "
-          "agentic systems, every risk that attaches to a part of it, and the "
-          "identity, ingress and runtime controls that close them — so a "
-          "review ends with a list of risks and owners instead of an "
-          "opinion."),
-    "C": ("Application security &amp; the AI SDLC",
-          "What changes in an AppSec pipeline when agents write the code. "
-          "Threat model, two-pass scan, deduplication, reachability, a proof "
-          "in a sandbox, supply chain, and a fix that has to show evidence "
-          "before it merges — before and after deploy."),
-    "D": ("Offensive security &amp; evaluation",
-          "What changes in a red team. One authorised, scoped lifecycle "
-          "against your own estate, from ingestion and elicitation to "
-          "containment, forensics and governance — and why a finding has to "
-          "reproduce before it counts."),
-    "E": ("Security operations",
-          "What changes in a SOC, across five intervals of one clock. "
-          "Detection and response when the analyst is directing agents "
-          "instead of reading alerts one at a time, and when the thing being "
-          "investigated is itself an agent."),
-    "F": ("Governance, risk &amp; compliance",
-          "What changes in GRC and the CISO office. Framework controls become "
-          "numbers somebody can actually compute, mapped out to the rules "
-          "that apply to you, in a programme ordered to produce control "
-          "coverage rather than demos."),
-}
-
-
-def days_block() -> str:
-    """The Day 0/1/2 legend, once — not repeated per track.
-
-    An earlier version printed all three days for all six functions on the
-    homepage, which was the same 1,500 words the function introductions already
-    carry. The homepage's job is to say what the three words mean; the detail
-    belongs on the page that uses it.
-    """
-    legend = [
-        ("d0", "Day 0 · why",
-         "What goes wrong if you do nothing, and why this is worth an "
-         "afternoon."),
-        ("d1", "Day 1 · how",
-         "The concrete thing you stand up — a control, a pipeline stage, a "
-         "detection."),
-        ("d2", "Day 2 · measure",
-         "The number that says it worked, and keeps saying so afterwards."),
-    ]
-    out = ['<div class="daylegend rv">']
-    for cls, tag, text in legend:
-        out.append(f'<div><span class="dtag {cls}">{tag}</span>'
-                   f'<p>{html.escape(text)}</p></div>')
-    out.append("</div>")
-    return "\n".join(out)
-
-
-# The introduction chapter is not part of any function's argument — it is about
-# the commons itself — so the homepage's track cards exclude it from their links
-# and their counts. Naming the track here rather than inferring it means a
-# renumber that moves the introduction fails the build loudly.
-INTRO_TRACK = "A0"
-
-
-def curriculum_block() -> str:
-    """Five track cards, one per function, linking to that track's first lesson."""
-    from exercises.days import FUNCTION_DAYS
-    missing = [f["id"] for f in CUR["functions"] if f["id"] not in TRACKS]
-    if missing:
-        raise SystemExit(f"scripts/build_site.py: no homepage name for function(s) "
-                         f"{missing} — add them to TRACKS")
-    out = ['<div class="tracks rv">']
-    for i, fn in enumerate(CUR["functions"], 1):
-        name, blurb = TRACKS[fn["id"]]
-        body = [t for t in fn["tracks"] if t["id"] != INTRO_TRACK]
-        if not body:
-            raise SystemExit(f"scripts/build_site.py: function {fn['id']} is only "
-                             f"the introduction chapter")
-        first = body[0]["sessions"][0]["id"]
-        n = sum(len(t["sessions"]) for t in body)
-        who = FUNCTION_DAYS[fn["id"]]["who_short"]
-        # Function A starts in the hands-on lab: a reader with no background
-        # landed on a long page of text, which is what the lab exists to fix.
-        href = f"lab/{first}.html" if has_lab(first) else f"lessons/{first}.html"
-        if fn["id"] == "A":
-            href = "lab/index.html"
-        out.append(f'<a class="trk" href="{href}">'
-                   f'<div class="k">{i:02d}</div>'
-                   f'<h3>{name}</h3><p>{blurb}</p>'
-                   f'<p class="for">{html.escape(who)}</p>'
-                   f'<div class="n">{n} lessons</div></a>')
-    out.append("</div>")
-    return "\n".join(out)
-
-
-def homepage(src: str) -> str:
-    n = home_numbers()
-    if CUR_BEGIN not in src or CUR_END not in src:
-        raise SystemExit("site/index.html has lost its CURRICULUM markers")
-    head, rest = src.split(CUR_BEGIN, 1)
-    _, tail = rest.split(CUR_END, 1)
-    src = f"{head}{CUR_BEGIN}\n{curriculum_block()}\n{CUR_END}{tail}"
-
-    if DAY_BEGIN not in src or DAY_END not in src:
-        raise SystemExit("site/index.html has lost its DAYS markers")
-    head, rest = src.split(DAY_BEGIN, 1)
-    _, tail = rest.split(DAY_END, 1)
-    src = f"{head}{DAY_BEGIN}\n{days_block()}\n{DAY_END}{tail}"
-
-    # The intro video's slot. Optional now: the home page's hero carries the
-    # labs panel instead, and a video slot nobody asked for is real estate.
-    if INTRO_BEGIN in src and INTRO_END in src:
-        head, rest = src.split(INTRO_BEGIN, 1)
-        _, tail = rest.split(INTRO_END, 1)
-        src = f"{head}{INTRO_BEGIN}\n{intro_block()}\n{INTRO_END}{tail}"
-
-    if QUEST_BEGIN not in src or QUEST_END not in src:
-        raise SystemExit("site/index.html has lost its QUEST markers")
-    head, rest = src.split(QUEST_BEGIN, 1)
-    _, tail = rest.split(QUEST_END, 1)
-    src = f"{head}{QUEST_BEGIN}\n{quest_block()}\n{QUEST_END}{tail}"
-
-    def fill(m):
-        key = m.group(2)
-        if key not in n:
-            raise SystemExit(f'site/index.html has data-n="{key}", which is not a '
-                             f'measured fact ({", ".join(sorted(n))})')
-        return f"{m.group(1)}{n[key]}{m.group(3)}"
-
-    return re.sub(r'(<span data-n="(\w+)">)[^<]*(</span>)', fill, src)
+ARTICLES_DIR = ROOT / "site" / "articles"
 
 
 def main() -> int:
@@ -1348,7 +1021,12 @@ def main() -> int:
                                       else lesson_page(e, seq[i - 1] if i else None,
                                                        seq[i + 1] if i + 1 < len(seq) else None))
              for i, e in enumerate(seq)}
-    pages["index.html"] = index_page(seq)
+    bad = home.problems(CUR)
+    if bad:
+        for b in bad:
+            print(f"::error::{b}", file=sys.stderr)
+        return 1
+    pages["index.html"] = home.lessons_page(CUR, LABS.load())
 
     stale = []
     for name, content in pages.items():
@@ -1363,19 +1041,26 @@ def main() -> int:
             if not a.check:
                 f.unlink()
 
-    home_src = HOME.read_text()
-    home_new = homepage(home_src)
-    if home_new != home_src:
-        stale.append("../index.html")
-        if not a.check:
-            HOME.write_text(home_new)
+    for d, files in ((HOME.parent, {HOME.name: home.home_page(CUR)}), (ARTICLES_DIR, articles.render())):
+        d.mkdir(parents=True, exist_ok=True)
+        for name, content in files.items():
+            f = d / name
+            if not f.exists() or f.read_text() != content:
+                stale.append(f"../{f.relative_to(HOME.parent)}")
+                if not a.check:
+                    f.write_text(content)
+    for f in ARTICLES_DIR.glob("*.html"):
+        if f.name not in articles.render():
+            stale.append(f"../articles/{f.name} (removed)")
+            if not a.check:
+                f.unlink()
 
     if a.check:
         if stale:
             print(f"::error::site is out of date ({len(stale)}): {stale[:5]}"
                   f"{'…' if len(stale) > 5 else ''}\nRun: python3 scripts/build_site.py")
             return 1
-        print(f"ok: {len(pages)} lesson pages and the homepage are up to date")
+        print(f"ok: {len(pages)} lesson pages, the homepage and the articles are up to date")
         return 0
 
     notes = len([f for f in NOTES_DIR.glob("*.md") if f.stem != "README"]) if NOTES_DIR.exists() else 0

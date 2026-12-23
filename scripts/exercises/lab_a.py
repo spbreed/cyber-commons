@@ -1,6 +1,6 @@
-"""Function A as a hands-on lab: every step runs in the reader's browser.
+"""Track A as a hands-on lab: every step runs in the reader's browser.
 
-Students said Function A was too much to read with no hands-on time before the
+Students said Track A was too much to read with no hands-on time before the
 first command worked. This is the other way in: one page, a play button, and
 each step is real Python run against the real CyberTravels code — the tree
 exactly as it stood at the end of that lesson, from `checkpoint.py`. Nothing
@@ -51,7 +51,7 @@ LAB = {
   {"title": "Give the skills to your AI tool",
    "arrow": ("Your computer", "Your AI tool", "link skills"),
    "say": ["Each lesson is also a skill your AI tool can run.",
-           "This links Function A's skills into Claude Code, Codex, Cursor and the others. It links them. It does not copy them."],
+           "This links Track A's skills into Claude Code, Codex, Cursor and the others. It links them. It does not copy them."],
    "cmd": "python3 scripts/install_skills.py --all --lessons A\npython3 scripts/install_skills.py --list\n"},
  ]},
 
@@ -306,7 +306,7 @@ LAB = {
   {"title": "Ask it three questions",
    "arrow": ("Investigator", "Audit log", "who? why? where?"),
    "say": ["Which person? Which agent? What made it do this?",
-           "Each has a column. But the why column is empty: nothing fills it until Function B."],
+           "Each has a column. But the why column is empty: nothing fills it until Track B."],
    "code": 'print("person and agent:", row["chain"])\nprint("what it did:     ", row["tool"], row["scope"], row["outcome"])\nprint("why it did it:   ", row["motive_origin"] or "EMPTY: nothing fills this yet")\n',
    "expect": "person and agent: priya => workflow\nwhat it did:      issue_refund payments:refund allowed\nwhy it did it:    EMPTY: nothing fills this yet\n"},
  ]},
@@ -413,8 +413,8 @@ LAB = {
    "expect": "most refunds one run could ask for: 12\neach one needs a person to approve:   True\n"},
   {"title": "Keep the finished system",
    "arrow": ("Agent", "Agent", "save"),
-   "say": ["This writes the code as it stands at the end of Function A.",
-           "Function B starts from here."],
+   "say": ["This writes the code as it stands at the end of Track A.",
+           "Track B starts from here."],
    "cmd": "python3 scripts/checkpoint.py --at A2.5 --out work/finished\n"},
  ]},
 }

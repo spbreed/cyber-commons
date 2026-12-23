@@ -4,7 +4,7 @@
 
 Nine words carry most conversations about agents, and most arguments about
 agent security are two people using one of them for different things. This
-lesson fixes the nine before Function A builds them, so that when A1.2 says
+lesson fixes the nine before Track A builds them, so that when A1.2 says
 *MCP server* or A1.6 says *A2A* you already know what the box is.
 
 They are not nine separate ideas. They stack:
@@ -26,7 +26,7 @@ They are not nine separate ideas. They stack:
   another's.
 
 That last point is the reason for the list. Each of the nine is a component
-you build in Function A and a surface an attacker reaches for in Function B, so
+you build in Track A and a surface an attacker reaches for in Track B, so
 learning them once, here, is learning the map both functions are drawn on.
 
 Three of them are also **open standards** — MCP, A2A and the Agent Skills
@@ -41,7 +41,7 @@ One card per word: what it is in a line, and a picture of the mechanism, which i
 
 ## 3 · Where each one lives, and where it goes wrong
 
-Every one of the nine is a real file in CyberTravels by the end of Function A, and every one has a lesson in Function B or D about breaking it. The right-hand column is the reason the commons teaches the words at all.
+Every one of the nine is a real file in CyberTravels by the end of Track A, and every one has a lesson in Track B or D about breaking it. The right-hand column is the reason the commons teaches the words at all.
 
 ## Your turn
 
